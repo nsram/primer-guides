@@ -24,11 +24,12 @@ path,line,rect{pointer-events:none}
 table,thead,tbody,tr{display:block}table{table-layout:fixed;border-spacing:0;border-collapse:collapse}
 td,th{display:block;position:absolute;padding:0;border:none;font:inherit}
 textarea{background:transparent;border:none;padding:1px 4px;resize:none;font:10pt/1.2 Arial,sans-serif}
-@media screen{body{padding:20px 0}.page{margin:0 auto 20px;box-shadow:0 1px 8px #0002}}
-@media print{body{background:white}.page{margin:0}}
+@media screen{body{padding:0 0 20px}.page{margin:0 auto 20px;box-shadow:0 1px 8px #0002}.guide-nav{position:sticky;top:0;z-index:100;background:rgba(249,248,242,.95);backdrop-filter:blur(6px);border-bottom:1px solid #c9cdc2;padding:10px 16px;margin-bottom:20px;font-family:Arial,"Helvetica Neue",sans-serif}.guide-nav-inner{max-width:8.5in;margin:0 auto;display:flex;align-items:center}.guide-back{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border-radius:99px;background:#152520;color:#f9f8f2;text-decoration:none;font-size:13px;font-weight:600;letter-spacing:.02em}.guide-back:hover{background:#e34a26}}
+@media print{body{background:white}.page{margin:0}.guide-nav{display:none!important}}
 </style>
 </head>
 <body>
+<nav class="guide-nav" aria-label="Guide navigation"><div class="guide-nav-inner"><a class="guide-back" href="../">&larr; All Field Guides</a></div></nav>
 <section class="page" data-page="1">
 <div class="sheet" style="left:1.127451%;top:2.035985%;width:97.745098%;height:94.412879%">
 <svg viewBox="0 0 2000 2500" preserveAspectRatio="none">
