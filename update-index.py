@@ -12,7 +12,7 @@ from html import escape, unescape
 from urllib.parse import quote
 
 ROOT = Path(__file__).resolve().parent
-# file stem, title, topic (thinking, strategy, behavior, health, more), artwork (1–10)
+# file stem, title, topic (thinking, strategy, behavior, health, more), artwork (1–11)
 GUIDES = [
     ("high-agency", "High Agency", "behavior", 1),
     ("first-principles-thinking", "First Principles Thinking", "thinking", 2),
@@ -24,6 +24,7 @@ GUIDES = [
     ("increase-your-aura", "How to Increase Your Aura", "behavior", 8),
     ("the-hidden-psychology-of-addictive-apps", "The Hidden Psychology of Addictive Apps", "behavior", 9),
     ("reverse-type-2-diabetes", "Type 2 Diabetes and Remission", "health", 10),
+    ("economics-explained", "Economics Explained", "thinking", 11),
 ]
 TOPICS = {"thinking", "strategy", "behavior", "health", "more"}
 
@@ -36,7 +37,7 @@ def display_name(raw, stem):
 
 
 def render_card(num, title, topic, art, pages, html_path, pdf_path):
-    if topic not in TOPICS or art not in range(1, 11):
+    if topic not in TOPICS or art not in range(1, 12):
         raise ValueError(f"Check topic or illustration for {title!r}")
     caption = f"<span>{pages} page{'s' if pages != 1 else ''}</span>" if pages else ""
     title = escape(title)
