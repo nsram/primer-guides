@@ -26,6 +26,9 @@ GUIDES = [
     ("reverse-type-2-diabetes", "Type 2 Diabetes and Remission", "health", 10),
     ("economics-explained", "Economics Explained", "thinking", 11),
     ("sql-from-zero-to-pro", "SQL from Zero to Pro 2027", "engineering", 12),
+    ("forward-deployed-engineer", "How to Become a Forward Deployed Engineer in 2027", "engineering", 12),
+    ("system-design-playbook", "The System Design Playbook 2027", "engineering", 12),
+    ("dsa-roadmap", "The DSA Roadmap: From Zero to OA Ready for 2027", "engineering", 12),
 ]
 TOPICS = {"thinking", "strategy", "behavior", "health", "engineering", "more"}
 

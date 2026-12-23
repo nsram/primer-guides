@@ -1,0 +1,1133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=816">
+<title>How to Become a Forward Deployed Engineer in 2027</title>
+<style>
+@page{size:8.5in 11in;margin:0}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:#ececeb;color:#161616;font-family:"Liberation Serif","Times New Roman",Times,serif;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+.page{position:relative;background:#fff;width:8.5in;height:11in;margin:0 auto;break-after:page;break-inside:avoid;overflow:hidden}
+.page:last-of-type{break-after:auto}
+.inner{position:absolute;left:0.56in;right:0.56in;top:0.42in;bottom:0.52in;display:flex;flex-direction:column}
+.cover-page .inner{top:0.46in}
+.runhead{display:flex;justify-content:space-between;align-items:center;font-family:"Liberation Sans",Arial,sans-serif;font-size:7.6pt;letter-spacing:.12em;color:#4a5568;margin-bottom:0.18in;flex:none}
+.cover-bar{height:5pt;background:#161616;margin-bottom:0.2in}
+.cover-title{margin:0;font-size:35pt;line-height:1.05;font-weight:700;letter-spacing:-0.015em;color:#111}
+.cover-sub{margin:0.1in 0 0.12in;font-size:19pt;line-height:1.15;font-weight:400;font-style:italic;color:#1e3a63}
+.cover-meta{border-top:0.8pt solid #9ca3af;padding-top:0.08in;margin-bottom:0.18in;font-family:"Liberation Sans",Arial,sans-serif;font-size:7.6pt;letter-spacing:.14em;color:#4a5568;display:flex;align-items:center;gap:0.06in}
+.x-mark{display:inline-block;width:0.85em;height:0.85em;vertical-align:-0.08em;margin-right:1pt}
+.cols{display:grid;grid-template-columns:1fr 1fr;column-gap:0.36in;position:relative;flex:1;min-height:0}
+.cols::after{content:"";position:absolute;top:0;bottom:0;left:50%;width:0.8pt;background:#2d3748;transform:translateX(-0.4pt)}
+.col{min-width:0;display:flex;flex-direction:column}
+.eyebrow{font-family:"Liberation Sans",Arial,sans-serif;font-size:7.4pt;font-weight:400;letter-spacing:.16em;color:#4a5568;text-transform:uppercase;margin:0 0 0.06in}
+h2.sec{margin:0 0 0.1in;font-size:15.5pt;line-height:1.14;font-weight:700;letter-spacing:-0.01em;color:#111}
+.col > .eyebrow:not(:first-child){margin-top:0.16in}
+h3.sub{margin:0.13in 0 0.06in;font-size:11.6pt;line-height:1.2;font-weight:700;color:#111}
+p{margin:0 0 0.095in;font-size:9.6pt;line-height:1.38;color:#181818;text-align:left}
+p.tight{margin-bottom:0.07in}
+p.lead{font-size:9.7pt;line-height:1.4}
+b,strong{font-weight:700}
+.dropcap{float:left;font-weight:700;color:#111;font-size:40pt;line-height:0.78;padding:0.03in 0.08in 0 0;font-family:"Liberation Serif",Georgia,serif}
+code{font-family:"Liberation Mono","Courier New",monospace;font-size:8.4pt;background:#eef2f7;padding:0.5pt 3pt;border-radius:2pt;color:#16243b}
+pre.sql{margin:0.04in 0 0.1in;background:#eef2f8;border-left:2.4pt solid #1e3a63;padding:0.08in 0.1in;font-family:"Liberation Mono","Courier New",monospace;font-size:7.9pt;line-height:1.38;color:#1a202c;white-space:pre;overflow:hidden}
+pre.sql .kw{font-weight:700;color:#1e3a63}
+pre.sql .cm{font-style:italic;color:#64748b}
+.res-cap{font-size:8pt;font-style:italic;color:#4a5568;margin:0.02in 0 0.03in}
+table.tbl{width:100%;border-collapse:collapse;margin:0.04in 0 0.1in;font-size:8.6pt;line-height:1.32}
+table.tbl th{font-family:"Liberation Sans",Arial,sans-serif;font-size:7pt;font-weight:400;letter-spacing:.12em;text-transform:uppercase;color:#4a5568;text-align:left;padding:0.04in 0.05in 0.05in 0;border-bottom:1.1pt solid #1e293b}
+table.tbl td{padding:0.055in 0.05in 0.055in 0;border-bottom:0.5pt solid #cbd5e1;vertical-align:top}
+table.tbl.mono-tbl th{font-family:"Liberation Mono","Courier New",monospace;font-size:7.5pt;text-transform:none;letter-spacing:0;color:#334155}
+table.tbl.mono-tbl td{font-family:"Liberation Mono","Courier New",monospace;font-size:7.7pt;padding:0.04in 0.05in 0.04in 0}
+table.tbl.compact td{padding:0.04in 0.04in 0.04in 0;font-size:8.3pt}
+.box{border:0.9pt solid #2c4a70;border-radius:3.5pt;margin:0.06in 0 0.1in;overflow:hidden;background:#fff}
+.box-head{font-family:"Liberation Sans",Arial,sans-serif;font-size:6.8pt;letter-spacing:.14em;text-transform:uppercase;color:#2c4a70;padding:0.055in 0.1in;border-bottom:0.7pt solid #2c4a70;background:#fff}
+.box.try .box-head{background:#e4ebf5;color:#1e3a63;font-weight:700}
+.box.learn{padding:0.08in 0.1in}
+.box.learn .learn-head{font-family:"Liberation Sans",Arial,sans-serif;font-size:6.8pt;letter-spacing:.14em;text-transform:uppercase;color:#4a5568;margin:0 0 0.06in}
+.box-body{padding:0.075in 0.1in;font-size:8.7pt;line-height:1.36}
+.box-body p:last-child{margin-bottom:0}
+.learn-list{list-style:none;margin:0;padding:0;font-size:8.4pt;line-height:1.35}
+.learn-list li{margin-bottom:0.055in;padding-left:0.11in;text-indent:-0.11in}
+.learn-list li:last-child{margin-bottom:0}
+.learn-list .arr{color:#1e3a63;font-weight:700;margin-right:3pt}
+.learn-list em{color:#334155}
+.arrow-list{list-style:none;margin:0;padding:0;font-size:8.6pt;line-height:1.38}
+.arrow-list li{margin-bottom:0.06in;padding-left:0.16in;text-indent:-0.16in}
+.arrow-list li:last-child{margin-bottom:0}
+.arrow-list .a{color:#1e3a63;margin-right:4pt}
+.rule{background:#eef2f8;padding:0.09in 0.12in;margin:0.06in 0 0.1in}
+.rule .rk{font-family:"Liberation Sans",Arial,sans-serif;font-size:6.8pt;letter-spacing:.15em;text-transform:uppercase;color:#4a5568;margin:0 0 0.04in;display:block}
+.rule p{margin:0;font-size:9pt;line-height:1.36;font-style:italic;color:#111}
+.fig{margin:0.05in 0 0.09in;text-align:center}
+.fig svg{display:block;width:100%;height:auto;overflow:visible}
+.figcap{font-size:7.8pt;font-style:italic;color:#4a5568;margin-top:0.04in;line-height:1.3}
+.bad{color:#b91c1c;font-weight:700}
+.good{color:#1e3a63;font-weight:700}
+.qa-item{margin:0 0 0.075in;font-size:8.6pt;line-height:1.34}
+.qa-item b{color:#111}
+.chk-list{list-style:none;margin:0.06in 0 0.1in;padding:0;font-size:8.9pt;line-height:1.38}
+.chk-list li{display:flex;align-items:flex-start;gap:0.08in;margin-bottom:0.075in}
+.chk-box{flex:none;width:8.5pt;height:8.5pt;border:0.9pt solid #2c4a70;margin-top:2pt;display:inline-block}
+.rule-list{list-style:none;margin:0.06in 0 0;padding:0;font-size:8.9pt;line-height:1.4}
+.rule-list li{display:flex;gap:0.09in;margin-bottom:0.07in}
+.rule-list .rn{flex:none;width:0.18in;font-family:"Liberation Sans",Arial,sans-serif;font-weight:700;font-size:8.3pt;color:#1e3a63;text-align:right}
+.full-top{margin-bottom:0.14in;flex:none}
+footer.foot{position:absolute;left:0.56in;right:0.56in;bottom:0.24in;text-align:center;font-family:"Liberation Sans",Arial,sans-serif;font-size:7.5pt;letter-spacing:.14em;color:#4a5568}
+@media screen{body{padding:0 0 20px}.page{margin:0 auto 20px;box-shadow:0 1px 8px #0002}.guide-nav{position:sticky;top:0;z-index:100;background:rgba(249,248,242,.95);backdrop-filter:blur(6px);border-bottom:1px solid #c9cdc2;padding:10px 16px;margin-bottom:20px;font-family:Arial,"Helvetica Neue",sans-serif}.guide-nav-inner{max-width:8.5in;margin:0 auto;display:flex;align-items:center}.guide-back{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border-radius:99px;background:#152520;color:#f9f8f2;text-decoration:none;font-size:13px;font-weight:600;letter-spacing:.02em}.guide-back:hover{background:#e34a26}}
+@media print{body{background:white}.page{margin:0}.guide-nav{display:none!important}}
+
+/* r06 additions */
+.stack{display:flex;flex-direction:column;gap:0.045in;margin:0.06in 0 0.02in}
+.stack .sb{border:1pt solid #1f2937;border-radius:4pt;text-align:center;font-family:"Liberation Sans",Arial,sans-serif;font-size:7.6pt;padding:0.045in 0.04in;background:#fff}
+.stack .sb.hl{border:1.6pt solid #1e3a63;background:#dce5f3;font-weight:700;color:#1e3a63}
+.note{font-size:7.7pt;font-style:italic;color:#4a5568;margin:0.02in 0 0.08in;line-height:1.3}
+.note.c{text-align:center}
+hr.sep{border:0;border-top:0.8pt solid #64748b;margin:0.08in 0}
+hr.sep2{border:0;border-top:0.8pt solid #64748b;margin:0.02in 0 0.08in}
+.dash-list{list-style:none;margin:0.05in 0 0.09in;padding:0;font-size:8.7pt;line-height:1.36}
+.dash-list li{margin-bottom:0.06in;padding-left:0.15in;text-indent:-0.15in}
+.dash-list li::before{content:"\2192";color:#1e3a63;margin-right:4pt}
+.lbl-list{margin:0.04in 0 0.09in;font-size:8.4pt;line-height:1.34}
+.lbl-list div{margin-bottom:0.045in}
+.t-label{font-family:"Liberation Sans",Arial,sans-serif;font-size:6.8pt;letter-spacing:.14em;text-transform:uppercase;color:#4a5568;margin:0.1in 0 0.05in}
+table.tbl td.n{font-family:"Liberation Sans",Arial,sans-serif;font-weight:700;color:#1e3a63;width:0.2in}
+.mono-block{margin:0.04in 0 0.1in;background:#eef2f8;border-left:2.4pt solid #1e3a63;padding:0.08in 0.1in;font-family:"Liberation Mono","Courier New",monospace;font-size:7.6pt;line-height:1.42;white-space:pre;overflow:hidden}
+.mono-block b{color:#1e3a63}
+.tmpl{display:grid;grid-template-columns:auto 1fr;column-gap:0.12in;row-gap:0.02in}
+.closing{margin-top:0.25in;text-align:center;font-size:15pt;color:#111}
+.closing i{color:#1e3a63}
+.src-list{margin:0.04in 0 0.08in;padding:0 0 0 0.2in;font-size:8pt;line-height:1.34}
+.src-list li{margin-bottom:0.05in}
+</style>
+</head>
+<body>
+<nav class="guide-nav" aria-label="Guide navigation"><div class="guide-nav-inner"><a class="guide-back" href="../">&larr; All Field Guides</a></div></nav>
+<section class="page cover-page" data-page="1">
+<div class="inner">
+<div class="cover-bar"></div>
+<h1 class="cover-title">How to Become<br><span style="font-style:italic;font-weight:400;color:#1e3a63">a Forward Deployed Engineer</span><br>in 2027</h1>
+<div class="cover-meta" style="margin-top:0.55in"><span>A WORKBOOK BY SHUBH JAIN</span><span>&middot;</span><span><svg class="x-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" fill="currentColor"/></svg>@SHUBH19</span><span>&middot;</span><span>2027 EDITION</span></div>
+<div class="cols">
+  <div class="col">
+    <p class="lead"><span class="dropcap">M</span>ost engineers think the hard part of AI is the model. They take courses on transformers, fine-tune something on a laptop and wait for the right job to appear. For learning, this works, and it feels like progress.</p>
+    <p>It stops working the day a real company tries to use AI. The model works in the demo and breaks on the customer's messy data, old systems and security rules. Someone has to sit with that customer, understand the real problem, connect the pieces and stay until it works in production. That person is the Forward Deployed Engineer, or FDE.</p>
+    <p>This workbook is a path to that role, for students and for software engineers who want to switch, in the order that makes each step easier. There are five skill stages, then five portfolio projects, who hires and what they pay, the interview loop and a month-by-month plan. Each stage ends with a rule.</p>
+  </div>
+  <div class="col">
+    <div class="eyebrow">SECTION 01</div>
+    <h2 class="sec">What an FDE Actually Is</h2>
+    <p>A <b>Forward Deployed Engineer</b> is a software engineer who works directly with one customer, inside their world, to make a product solve that customer's real problem. Palantir created the role. Its product engineers build one capability for many customers; its FDEs take many capabilities to one customer.</p>
+    <figure class="fig">
+      <svg viewBox="0 0 340 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Product engineer vs Forward Deployed Engineer diagram">
+        <g font-family="Liberation Serif,serif" font-size="8" fill="#1e293b" text-anchor="middle">
+          <text x="82" y="12">Product engineer</text>
+          <text x="252" y="12" fill="#1e3a63">Forward Deployed Engineer</text>
+        </g>
+        <rect x="52" y="22" width="60" height="24" rx="4" fill="#fff" stroke="#1f2937" stroke-width="1.3"/>
+        <text x="82" y="37" font-family="Liberation Sans,Arial,sans-serif" font-size="7.6" fill="#111" text-anchor="middle">1 capability</text>
+        <g stroke="#1f2937" stroke-width="1">
+          <line x1="82" y1="46" x2="82" y2="62"/><line x1="30" y1="62" x2="134" y2="62"/>
+          <line x1="30" y1="62" x2="30" y2="76"/><line x1="82" y1="62" x2="82" y2="76"/><line x1="134" y1="62" x2="134" y2="76"/>
+        </g>
+        <g fill="#fff" stroke="#1f2937" stroke-width="1.2">
+          <rect x="6" y="76" width="48" height="22" rx="4"/><rect x="58" y="76" width="48" height="22" rx="4"/><rect x="110" y="76" width="48" height="22" rx="4"/>
+        </g>
+        <g font-family="Liberation Sans,Arial,sans-serif" font-size="7.4" fill="#111" text-anchor="middle">
+          <text x="30" y="90">customer</text><text x="82" y="90">customer</text><text x="134" y="90">customer</text>
+        </g>
+        <g fill="#fff" stroke="#1f2937" stroke-width="1.2">
+          <rect x="196" y="22" width="34" height="24" rx="4"/><rect x="236" y="22" width="32" height="24" rx="4"/><rect x="274" y="22" width="34" height="24" rx="4"/>
+        </g>
+        <g font-family="Liberation Sans,Arial,sans-serif" font-size="7.4" fill="#111" text-anchor="middle">
+          <text x="213" y="37">data</text><text x="252" y="37">AI</text><text x="291" y="37">apps</text>
+        </g>
+        <g stroke="#1f2937" stroke-width="1">
+          <line x1="213" y1="46" x2="245" y2="76"/><line x1="252" y1="46" x2="252" y2="76"/><line x1="291" y1="46" x2="259" y2="76"/>
+        </g>
+        <rect x="222" y="76" width="60" height="22" rx="4" fill="#dce5f3" stroke="#1e3a63" stroke-width="1.6"/>
+        <text x="252" y="90" font-family="Liberation Sans,Arial,sans-serif" font-size="7.4" font-weight="700" fill="#1e3a63" text-anchor="middle">1 customer</text>
+        <text x="170" y="122" font-family="Liberation Serif,serif" font-size="7.4" font-style="italic" fill="#475569" text-anchor="middle">One capability, many customers vs. one customer, many capabilities</text>
+      </svg>
+      <div class="figcap">The FDE is the shaded block: one customer, everything it needs.</div>
+    </figure>
+    <p>Picture two engineers with the same coding skills. One waits for a clean ticket. The other walks into a hospital's IT room, finds that the data lives in three systems, and ships a working tool by Friday. Companies hiring FDEs want the second one.</p>
+  </div>
+</div>
+</div>
+<footer class="foot"><span>SHUBH JAIN &middot; <svg class="x-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" fill="currentColor"/></svg>@SHUBH19</span></footer>
+</section>
+<section class="page" data-page="2">
+<div class="inner">
+<header class="runhead"><span>HOW TO BECOME A FORWARD DEPLOYED ENGINEER &middot; 2027</span><span>02 / 14</span></header>
+<div class="cols">
+  <div class="col">
+    <p>The title is easy to confuse with other customer-facing jobs. The difference is simple: an <b>FDE writes</b> and owns production code, after the sale, inside the customer's environment, with no sales target.</p>
+    <table class="tbl compact">
+      <thead><tr><th>Role</th><th>Owns prod code</th><th>Customer-facing</th><th>When</th><th>Quota</th></tr></thead>
+      <tbody>
+        <tr><td><b>Software engineer</b></td><td>Yes</td><td>Rarely</td><td>&mdash;</td><td>No</td></tr>
+        <tr><td><b>Solutions architect</b></td><td>Prototypes</td><td>Yes</td><td>Pre-sale</td><td>Often</td></tr>
+        <tr><td><b>Sales engineer</b></td><td>No</td><td>Yes</td><td>Pre-sale</td><td>Yes</td></tr>
+        <tr><td><b>FDE</b></td><td><b>Yes, in the customer's systems</b></td><td><b>Deeply</b></td><td><b>Post-sale</b></td><td>No</td></tr>
+      </tbody>
+    </table>
+    <p class="note">Based on the role comparison in Exponent's 2026 FDE guide.</p>
+    <p><b>Where it came from.</b> Palantir built its business on engineers embedded with customers, internally called "Deltas", paired with "Echos" (deployment strategists who own the customer relationship and adoption) and "Devs" (core product engineers). Until about 2016 it had more FDEs than product engineers.</p>
+    <p><b>What it is today.</b> AI labs adopted the model. OpenAI's FDEs own discovery, technical scoping, system design, build and production rollout with strategic customers, and measure success by adoption in production. Anthropic's FDEs embed with strategic customers to build production applications with Claude. Databricks, Scale AI, Salesforce and hundreds of startups now hire for the same job, sometimes under titles like Applied AI Engineer or Deployment Engineer.</p>
+    <div class="rule" style="margin-top:0.15in">
+      <span class="rk">RULE</span>
+      <p>An FDE is judged by what runs in the customer's production, not by what worked in the demo.</p>
+    </div>
+  </div>
+  <div class="col">
+    <div class="eyebrow">SECTION 02</div>
+    <h2 class="sec">Why 2027 Is the Year</h2>
+    <p>AI's bottleneck has moved from building models to deploying them, and demand for FDEs has exploded.</p>
+    <figure class="fig">
+      <svg viewBox="0 0 340 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Bar chart of job postings with forward deployed in the title">
+        <text x="4" y="10" font-family="Liberation Serif,serif" font-size="7.6" fill="#334155">Job postings with "forward deployed" in the title</text>
+        <line x1="20" y1="128" x2="326" y2="128" stroke="#1f2937" stroke-width="1.2"/>
+        <rect x="52" y="125" width="50" height="3" fill="#fff" stroke="#1f2937" stroke-width="1.1"/>
+        <text x="77" y="121" font-family="Liberation Sans,Arial,sans-serif" font-size="7" fill="#111" text-anchor="middle">378</text>
+        <rect x="146" y="110" width="50" height="18" fill="#fff" stroke="#1f2937" stroke-width="1.1"/>
+        <text x="171" y="106" font-family="Liberation Sans,Arial,sans-serif" font-size="7" fill="#111" text-anchor="middle">6,232</text>
+        <rect x="240" y="26" width="50" height="102" fill="#dce5f3" stroke="#1e3a63" stroke-width="1.6"/>
+        <text x="265" y="22" font-family="Liberation Sans,Arial,sans-serif" font-size="7" font-weight="700" fill="#1e3a63" text-anchor="middle">35,745</text>
+        <g font-family="Liberation Sans,Arial,sans-serif" font-size="7.2" fill="#334155" text-anchor="middle">
+          <text x="77" y="140">2024</text><text x="171" y="140">2025</text><text x="265" y="140">2026 (Jan&ndash;Nov)</text>
+        </g>
+      </svg>
+      <div class="figcap" style="text-align:left">Source: FourWeekMBA analysis of job-postings data, Dec 2026.</div>
+    </figure>
+    <table class="tbl compact">
+      <thead><tr><th>Signal</th><th>Number</th></tr></thead>
+      <tbody>
+        <tr><td>FDE postings, Jan&ndash;Aug 2026 vs 2025 (Lightcast)</td><td><b>+1,000%</b></td></tr>
+        <tr><td>All tech postings, same period</td><td>+13%</td></tr>
+        <tr><td>FDE postings in India, June 2026 vs June 2025 (Indeed)</td><td>&#8776;<b>19&times;</b></td></tr>
+        <tr><td>Median advertised pay, US: FDE vs SWE (Lightcast)</td><td><b>$188k+ vs $145k</b></td></tr>
+      </tbody>
+    </table>
+    <p class="note">Sources: Lightcast via Fortune, Sep 2026; Indeed India via People Matters, 2026.</p>
+    <p>Picture someone who waits for the hype to settle before learning the role. By then the first wave of FDEs has two years of deployments on their resume. Titles may change; the skill of making AI work inside a real business will not.</p>
+    <div class="rule" style="margin-top:0.15in">
+      <span class="rk">RULE</span>
+      <p>Chase the skill, not the title. The title may change; deployment experience compounds.</p>
+    </div>
+  </div>
+</div>
+</div>
+<footer class="foot"><span>SHUBH JAIN &middot; <svg class="x-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" fill="currentColor"/></svg>@SHUBH19</span></footer>
+</section>
+<section class="page" data-page="3">
+<div class="inner">
+<header class="runhead"><span>HOW TO BECOME A FORWARD DEPLOYED ENGINEER &middot; 2027</span><span>03 / 14</span></header>
+<div class="cols">
+  <div class="col">
+    <div class="eyebrow">SECTION 03</div>
+    <h2 class="sec">A Week in the Role</h2>
+    <p>No two FDE weeks look the same, but the work moves around the same loop. You learn the customer's problem, agree what success means, build the smallest thing that proves it, ship it into their systems, measure it, and carry what you learned back to your own product team.</p>
+    <figure class="fig">
+      <svg viewBox="0 0 340 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The deployment loop diagram">
+        <ellipse cx="170" cy="95" rx="112" ry="70" fill="none" stroke="#334155" stroke-width="1.1"/>
+        <g font-family="Liberation Sans,Arial,sans-serif" text-anchor="middle">
+          <rect x="136" y="6" width="68" height="30" rx="4" fill="#fff" stroke="#1f2937" stroke-width="1.3"/>
+          <text x="170" y="19" font-size="7.6" font-weight="700">1 Discover</text><text x="170" y="30" font-size="6.4" fill="#475569">sit with users, map data</text>
+          <rect x="262" y="52" width="74" height="30" rx="4" fill="#fff" stroke="#1f2937" stroke-width="1.3"/>
+          <text x="299" y="65" font-size="7.6" font-weight="700">2 Scope</text><text x="299" y="76" font-size="6.4" fill="#475569">success criteria, plan</text>
+          <rect x="262" y="108" width="74" height="30" rx="4" fill="#dce5f3" stroke="#1e3a63" stroke-width="1.6"/>
+          <text x="299" y="121" font-size="7.6" font-weight="700" fill="#1e3a63">3 Build</text><text x="299" y="132" font-size="6.4" fill="#1e3a63">thin working version</text>
+          <rect x="136" y="154" width="68" height="30" rx="4" fill="#fff" stroke="#1f2937" stroke-width="1.3"/>
+          <text x="170" y="167" font-size="7.6" font-weight="700">4 Deploy</text><text x="170" y="178" font-size="6.4" fill="#475569">into their systems</text>
+          <rect x="4" y="108" width="74" height="30" rx="4" fill="#fff" stroke="#1f2937" stroke-width="1.3"/>
+          <text x="41" y="121" font-size="7.6" font-weight="700">5 Measure</text><text x="41" y="132" font-size="6.4" fill="#475569">evals, adoption</text>
+          <rect x="4" y="52" width="74" height="30" rx="4" fill="#fff" stroke="#1f2937" stroke-width="1.3"/>
+          <text x="41" y="65" font-size="7.6" font-weight="700">6 Feed back</text><text x="41" y="76" font-size="6.4" fill="#475569">to product + research</text>
+        </g>
+        <text x="170" y="92" font-family="Liberation Serif,serif" font-size="7.2" font-style="italic" fill="#475569" text-anchor="middle">repeat for every</text>
+        <text x="170" y="102" font-family="Liberation Serif,serif" font-size="7.2" font-style="italic" fill="#475569" text-anchor="middle">use case</text>
+      </svg>
+      <div class="figcap">The deployment loop. Building is only one of six steps.</div>
+    </figure>
+    <table class="tbl compact">
+      <thead><tr><th>Day</th><th>What it can look like</th></tr></thead>
+      <tbody>
+        <tr><td><b>Mon</b></td><td>Workshop with the customer's support team; map where tickets, data and approvals live.</td></tr>
+        <tr><td><b>Tue</b></td><td>Write a one-page plan: problem, success metric, data access, risks.</td></tr>
+        <tr><td><b>Wed</b></td><td>Build a thin version: connect their data, an LLM step, a simple UI.</td></tr>
+        <tr><td><b>Thu</b></td><td>Run an evaluation on 50 real cases; fix the three worst failure types.</td></tr>
+        <tr><td><b>Fri</b></td><td>Demo to stakeholders, agree next steps, send product feedback home.</td></tr>
+      </tbody>
+    </table>
+    <p class="note">Illustrative week, built from the duties in OpenAI and Anthropic FDE postings.</p>
+    <div class="box">
+      <div class="box-head">WHAT MAKES IT HARD</div>
+      <div class="box-body">
+        <ul class="dash-list" style="margin:0">
+          <li><b>Ambiguity:</b> the customer often can't say exactly what they need.</li>
+          <li><b>Context switching:</b> code in the morning, a VP meeting after lunch.</li>
+          <li><b>Ownership:</b> when it breaks in production, it is yours.</li>
+          <li><b>Travel</b> and on-site work at many companies.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="col">
+    <div class="box">
+      <div class="box-head">WHY PEOPLE LOVE IT</div>
+      <div class="box-body">
+        <ul class="dash-list" style="margin:0">
+          <li>You see your code change how a real business works, fast.</li>
+          <li>You learn many industries and systems in a few years.</li>
+          <li>It builds the founder skill set: problem, product, customer and code.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="t-label">IS IT FOR YOU?</div>
+    <ul class="chk-list">
+      <li><span class="chk-box"></span><span>I enjoy explaining technical ideas to non-engineers.</span></li>
+      <li><span class="chk-box"></span><span>I would rather ship something useful this week than perfect it this quarter.</span></li>
+      <li><span class="chk-box"></span><span>I can stay calm when a demo breaks in front of a client.</span></li>
+      <li><span class="chk-box"></span><span>I like learning how different businesses actually work.</span></li>
+      <li><span class="chk-box"></span><span>I am fine owning a problem end to end, including the boring parts.</span></li>
+    </ul>
+    <p style="font-size:8.8pt">Four or five ticks: this role will suit you. Two or fewer: consider a product SWE or AI engineer role first, and revisit FDE later.</p>
+    <p>Picture someone who loves deep, quiet focus on one codebase for months. FDE work will feel noisy. Picture someone who gets energy from a messy problem and a person waiting for the answer. That person will thrive.</p>
+    <div class="rule" style="margin-top:0.12in">
+      <span class="rk">RULE</span>
+      <p>Fall in love with the customer's problem, not your first solution.</p>
+    </div>
+  </div>
+</div>
+</div>
+<footer class="foot"><span>SHUBH JAIN &middot; <svg class="x-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" fill="currentColor"/></svg>@SHUBH19</span></footer>
+</section>
+<section class="page" data-page="4">
+<div class="inner">
+<header class="runhead"><span>HOW TO BECOME A FORWARD DEPLOYED ENGINEER &middot; 2027</span><span>04 / 14</span></header>
+<div class="cols">
+  <div class="col">
+    <div class="eyebrow">SECTION 04</div>
+    <h2 class="sec">The Roadmap in One Picture</h2>
+    <p>The roadmap has five skill stages. Read them as steps of a staircase. Engineering foundations come first, then data and integration, then AI engineering, then shipping to production, and finally the customer skills that tie it all together. Projects run alongside every step.</p>
+    <figure class="fig">
+      <svg viewBox="0 0 340 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Staircase of five stages from Start to FDE ready">
+        <defs><marker id="a4" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#1f2937"/></marker></defs>
+        <line x1="6" y1="14" x2="330" y2="14" stroke="#1f2937" stroke-width="1" marker-end="url(#a4)"/>
+        <text x="6" y="10" font-family="Liberation Serif,serif" font-size="6.8" font-style="italic" fill="#475569">Start</text>
+        <text x="326" y="10" font-family="Liberation Serif,serif" font-size="6.8" font-style="italic" fill="#475569" text-anchor="end">FDE ready</text>
+        <g font-family="Liberation Sans,Arial,sans-serif" text-anchor="middle">
+          <rect x="6" y="118" width="62" height="46" rx="4" fill="#fff" stroke="#1f2937" stroke-width="1.3"/>
+          <text x="37" y="134" font-size="7.4" font-weight="700">Engineering</text><text x="37" y="145" font-size="6.2" fill="#475569">Stage 1</text><text x="37" y="155" font-size="6.2" fill="#475569">code &middot; APIs &middot; SQL</text>
+          <rect x="72" y="94" width="62" height="70" rx="4" fill="#fff" stroke="#1f2937" stroke-width="1.3"/>
+          <text x="103" y="112" font-size="7.4" font-weight="700">Data</text><text x="103" y="123" font-size="6.2" fill="#475569">Stage 2</text><text x="103" y="133" font-size="6.2" fill="#475569">ETL &middot; auth</text><text x="103" y="143" font-size="6.2" fill="#475569">integrations</text>
+          <rect x="138" y="70" width="62" height="94" rx="4" fill="#eef2f8" stroke="#1f2937" stroke-width="1.3"/>
+          <text x="169" y="90" font-size="7.4" font-weight="700">AI systems</text><text x="169" y="101" font-size="6.2" fill="#475569">Stage 3</text><text x="169" y="111" font-size="6.2" fill="#475569">LLMs &middot; RAG</text><text x="169" y="121" font-size="6.2" fill="#475569">agents &middot; evals</text>
+          <rect x="204" y="46" width="62" height="118" rx="4" fill="#fff" stroke="#1f2937" stroke-width="1.3"/>
+          <text x="235" y="66" font-size="7.4" font-weight="700">Production</text><text x="235" y="77" font-size="6.2" fill="#475569">Stage 4</text><text x="235" y="87" font-size="6.2" fill="#475569">deploy &middot; monitor</text><text x="235" y="97" font-size="6.2" fill="#475569">security &middot; cost</text>
+          <rect x="270" y="22" width="64" height="142" rx="4" fill="#dce5f3" stroke="#1e3a63" stroke-width="1.6"/>
+          <text x="302" y="40" font-size="7.4" font-weight="700" fill="#1e3a63">Customer</text><text x="302" y="51" font-size="6.2" fill="#1e3a63">Stage 5</text><text x="302" y="61" font-size="6.2" fill="#1e3a63">discovery</text><text x="302" y="71" font-size="6.2" fill="#1e3a63">scoping &middot; demos</text>
+        </g>
+        <rect x="20" y="168" width="300" height="16" rx="3" fill="none" stroke="#64748b" stroke-width="0.9" stroke-dasharray="3 2"/>
+        <text x="170" y="179" font-family="Liberation Serif,serif" font-size="6.8" fill="#475569" text-anchor="middle">Projects at every stage &rarr; a portfolio of 5 deployments (Section 05)</text>
+      </svg>
+      <div class="figcap">Five stages, one portfolio. Each step leans on the one below it.</div>
+    </figure>
+    <p>Picture someone who starts with agents because they look exciting. Within a week they cannot connect the agent to a database, handle a login, or explain why it failed on real inputs. The stairs are in this order because each step makes the next one lighter.</p>
+    <div class="rule">
+      <span class="rk">RULE</span>
+      <p>Do not skip a step. If a later stage feels hard, go back one stair and fix the gap.</p>
+    </div>
+    <div class="t-label">HOW EACH STAGE WORKS</div>
+    <ol class="rule-list">
+      <li><span class="rn">1</span><span>Learn the core ideas on the stage page.</span></li>
+      <li><span class="rn">2</span><span>Build the stage's practice task end to end.</span></li>
+      <li><span class="rn">3</span><span>Put it on GitHub with a README: problem, diagram, how to run it, what failed.</span></li>
+      <li><span class="rn">4</span><span>Explain it out loud in five minutes, as if to a customer.</span></li>
+      <li><span class="rn">5</span><span>Only then move up a stair.</span></li>
+    </ol>
+  </div>
+  <div class="col">
+    <div class="box">
+      <div class="box-head">WHERE YOU START</div>
+      <div class="box-body">
+        <ul class="dash-list" style="margin:0">
+          <li><b>Students:</b> all five stages, about twelve months alongside college.</li>
+          <li><b>SWEs switching in:</b> skim Stages 1&ndash;2, focus on 3&ndash;5, about three months.</li>
+          <li><b>Already in AI engineering:</b> go straight to Stages 4&ndash;5 and the interview loop.</li>
+        </ul>
+      </div>
+    </div>
+    <figure class="fig" style="margin-top:0.2in">
+      <svg viewBox="0 0 340 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Venn diagram of Engineering, AI systems and Customer overlapping at FDE">
+        <circle cx="125" cy="72" r="62" fill="#f8fafc" fill-opacity="0.6" stroke="#1f2937" stroke-width="1.3"/>
+        <circle cx="215" cy="72" r="62" fill="#f8fafc" fill-opacity="0.6" stroke="#1f2937" stroke-width="1.3"/>
+        <circle cx="170" cy="132" r="62" fill="#f8fafc" fill-opacity="0.6" stroke="#1e3a63" stroke-width="1.6"/>
+        <g font-family="Liberation Sans,Arial,sans-serif" text-anchor="middle" fill="#111">
+          <text x="98" y="52" font-size="8" font-weight="700">Engineering</text><text x="98" y="63" font-size="6.4" fill="#475569">ship services</text>
+          <text x="242" y="52" font-size="8" font-weight="700">AI systems</text><text x="242" y="63" font-size="6.4" fill="#475569">LLMs, RAG, evals</text>
+          <text x="170" y="92" font-size="8.5" font-weight="700" fill="#1e3a63">FDE</text>
+          <text x="170" y="160" font-size="8" font-weight="700">Customer</text><text x="170" y="171" font-size="6.4" fill="#475569">discovery</text>
+        </g>
+      </svg>
+      <div class="figcap">The FDE sits where all three overlap. Most candidates have only one or two.</div>
+    </figure>
+    <p>Every stage also feeds the interview. Stages 1&ndash;4 prepare the coding and system design rounds; Stage 5 prepares the decomposition and client rounds that decide most FDE offers (Section 07).</p>
+  </div>
+</div>
+</div>
+<footer class="foot"><span>SHUBH JAIN &middot; <svg class="x-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" fill="currentColor"/></svg>@SHUBH19</span></footer>
+</section>
+<section class="page" data-page="5">
+<div class="inner">
+<header class="runhead"><span>HOW TO BECOME A FORWARD DEPLOYED ENGINEER &middot; 2027</span><span>05 / 14</span></header>
+<div class="cols">
+  <div class="col">
+    <div class="eyebrow">STAGE 01 OF 05</div>
+    <h2 class="sec">Engineering Foundations</h2>
+    <p>Everything an FDE ships sits on ordinary engineering. You do not need to win coding contests, but you must build a working service alone, read someone else's code quickly and debug in an unfamiliar system. Give this stage two to three months if you are starting out.</p>
+    <div class="stack" style="margin:0.08in 0.25in 0.02in">
+      <div class="sb">Cloud basics &middot; Docker &middot; one deploy</div>
+      <div class="sb">SQL &middot; Postgres &middot; reading schemas</div>
+      <div class="sb">HTTP &middot; REST APIs &middot; JSON &middot; webhooks</div>
+      <div class="sb">Git &middot; Linux shell &middot; debugging</div>
+      <div class="sb hl">Python (+ TypeScript) &middot; data structures</div>
+    </div>
+    <p class="note c">Build upward. Nothing stands without the bottom row.</p>
+    <hr class="sep">
+    <div class="t-label" style="margin-top:0.04in">IN THIS STAGE</div>
+    <p style="font-size:8.8pt">Python (and enough TypeScript for a small UI), data structures, HTTP and REST APIs, JSON, SQL and Postgres, Git and GitHub, the Linux shell, Docker, and deploying one app to a cloud.</p>
+    <hr class="sep">
+    <p><b>Why Python and TypeScript.</b> Most AI and data work happens in Python; most demos and internal tools customers touch are web apps. One strong language plus enough of the other covers almost every engagement.</p>
+    <p><b>APIs are the job.</b> An FDE spends a lot of time making one system talk to another. Learn to read API docs, call an endpoint with authentication, handle errors and rate limits, and build your own small API with FastAPI or Express.</p>
+    <div class="mono-block">@app.post("/tickets/summary")
+def summarise(t: Ticket):
+    text = fetch_ticket(t.id)  # theirs
+    return {"summary": llm(text)}</div>
+    <p><b>SQL is not optional.</b> Customer data lives in databases you did not design. Practise reading an</p>
+  </div>
+  <div class="col">
+    <p style="margin-top:0.02in">unfamiliar schema and answering a business question with joins and aggregates.</p>
+    <p><b>DSA?</b> FDE coding rounds lean practical &mdash; parsing messy input, edge cases, small services &mdash; rather than algorithm puzzles. Still clear the basics (arrays, hashing, BFS) so a screening round never blocks you.</p>
+    <hr class="sep">
+    <hr class="sep2" style="margin-top:0.04in">
+    <div class="t-label" style="margin-top:0">PRACTICE TASK</div>
+    <p style="font-size:8.8pt">Build a small API that reads a public dataset into Postgres and answers three business questions through endpoints. Dockerise it and deploy it with a public link.</p>
+    <hr class="sep">
+    <p>Picture someone who has finished ten AI courses but cannot push a project to GitHub or explain a 500 error. Every customer meeting stalls on the same small problem. The fix is not another course. It is building and deploying small services until it is boring.</p>
+    <div class="box">
+      <div class="box-head">YOU ARE READY WHEN</div>
+      <div class="box-body">
+        <ul class="dash-list" style="margin:0">
+          <li>You can build, test and deploy a small API in a weekend.</li>
+          <li>You can answer a business question from an unfamiliar database in SQL.</li>
+          <li>You can find a bug in someone else's repo using logs and a debugger.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="rule">
+      <span class="rk">RULE</span>
+      <p>If you cannot ship a small service alone, you cannot ship one inside a customer.</p>
+    </div>
+  </div>
+</div>
+</div>
+<footer class="foot"><span>SHUBH JAIN &middot; <svg class="x-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" fill="currentColor"/></svg>@SHUBH19</span></footer>
+</section>
+<section class="page" data-page="6">
+<div class="inner">
+<header class="runhead"><span>HOW TO BECOME A FORWARD DEPLOYED ENGINEER &middot; 2027</span><span>06 / 14</span></header>
+<div class="cols">
+  <div class="col">
+    <div class="eyebrow">STAGE 02 OF 05</div>
+    <h2 class="sec">Data and Integration</h2>
+    <p>Customers never have clean data in one place. It sits in a CRM, an ERP, spreadsheets, PDFs, a data warehouse and an old internal tool nobody owns. Much of an FDE's value is getting that data out safely, cleaning it and connecting it to something useful.</p>
+    <figure class="fig">
+      <svg viewBox="0 0 340 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Five messy sources flow into one pipeline and one trusted table">
+        <defs><marker id="a6" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#1f2937"/></marker></defs>
+        <g fill="#fff" stroke="#1f2937" stroke-width="1.2">
+          <rect x="4" y="6" width="70" height="20" rx="4"/><rect x="4" y="34" width="70" height="20" rx="4"/><rect x="4" y="62" width="70" height="20" rx="4"/><rect x="4" y="90" width="70" height="20" rx="4"/><rect x="4" y="118" width="70" height="20" rx="4"/>
+        </g>
+        <g font-family="Liberation Sans,Arial,sans-serif" font-size="7.2" fill="#111" text-anchor="middle">
+          <text x="39" y="19">CRM</text><text x="39" y="47">ERP / finance</text><text x="39" y="75">Spreadsheets</text><text x="39" y="103">PDFs, emails</text><text x="39" y="131">Old internal tool</text>
+        </g>
+        <g stroke="#1f2937" stroke-width="1" fill="none">
+          <path d="M74 16 H100 L128 62"/><path d="M74 44 H104 L128 68"/><path d="M74 72 H128"/><path d="M74 100 H104 L128 80"/><path d="M74 128 H100 L128 86"/>
+        </g>
+        <rect x="128" y="46" width="80" height="56" rx="5" fill="#dce5f3" stroke="#1e3a63" stroke-width="1.6"/>
+        <g font-family="Liberation Sans,Arial,sans-serif" font-size="7" fill="#1e3a63" text-anchor="middle" font-weight="700">
+          <text x="168" y="64">Extract, clean,</text><text x="168" y="74">join, check</text><text x="168" y="88" font-weight="400" font-size="6.2">(your pipeline)</text>
+        </g>
+        <line x1="208" y1="74" x2="236" y2="74" stroke="#1f2937" stroke-width="1.1" marker-end="url(#a6)"/>
+        <rect x="238" y="50" width="98" height="48" rx="5" fill="#fff" stroke="#1f2937" stroke-width="1.3"/>
+        <g font-family="Liberation Sans,Arial,sans-serif" font-size="7" fill="#111" text-anchor="middle">
+          <text x="287" y="70" font-weight="700">One trusted table</text><text x="287" y="82" font-size="6.4" fill="#475569">&rarr; AI app, dashboard</text>
+        </g>
+      </svg>
+      <div class="figcap">Five messy sources, one pipeline, one place the app can trust.</div>
+    </figure>
+    <p><b>ETL (extract, transform, load).</b> Pull data from each source, fix formats and duplicates, join it on shared keys and load it somewhere queryable. Learn pandas or Polars for small jobs and SQL inside a warehouse for big ones. Add simple checks: row counts, nulls, unexpected values.</p>
+    <p><b>Authentication and access.</b> Every integration starts with "how do we log in?" Learn API keys, OAuth 2.0, service accounts and the rule of least privilege. Never paste a customer's secret into code or chat; use environment variables or a secrets manager.</p>
+    <p><b>Events and sync.</b> Webhooks tell you when something changed; scheduled jobs pull what webhooks miss. Design for retries and for the same event arriving twice.</p>
+    <p><b>Documents.</b> Much enterprise knowledge is in PDFs, slides and emails. Learn to extract text and tables reliably, keep track of where each piece came from, and handle files that are scanned images.</p>
+  </div>
+  <div class="col">
+    <hr class="sep" style="margin-top:0">
+    <div class="t-label" style="margin-top:0">IN THIS STAGE</div>
+    <p style="font-size:8.8pt">pandas or Polars, SQL in a warehouse, ETL and data checks, OAuth and API keys, webhooks and retries, document parsing, and one integration with a real SaaS tool's API.</p>
+    <hr class="sep"><hr class="sep2">
+    <div class="t-label" style="margin-top:0">PRACTICE TASK</div>
+    <p style="font-size:8.8pt">Connect two real sources &mdash; for example a Google Sheet and a free CRM or GitHub's API &mdash; into one Postgres table with a daily sync, data checks and a short README on how secrets are stored.</p>
+    <hr class="sep">
+    <div class="box">
+      <div class="box-head">YOU ARE READY WHEN</div>
+      <div class="box-body">
+        <ul class="dash-list" style="margin:0">
+          <li>You can get data out of a system you have never seen, using its API docs alone.</li>
+          <li>Your pipeline survives a retry, a duplicate event and a missing field.</li>
+          <li>You can explain where every column in your final table came from.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="t-label">SYSTEMS YOU WILL MEET</div>
+    <table class="tbl compact">
+      <thead><tr><th>Type</th><th>Common examples</th><th>Learn to</th></tr></thead>
+      <tbody>
+        <tr><td><b>CRM</b></td><td>Salesforce, HubSpot</td><td>Read accounts, contacts, cases via API</td></tr>
+        <tr><td><b>ERP / finance</b></td><td>SAP, Oracle, Tally</td><td>Export orders and invoices safely</td></tr>
+        <tr><td><b>Warehouse</b></td><td>Snowflake, BigQuery, Databricks</td><td>Query with SQL; respect permissions</td></tr>
+        <tr><td><b>Tickets</b></td><td>Zendesk, Jira, ServiceNow</td><td>Read and update tickets; webhooks</td></tr>
+        <tr><td><b>Documents</b></td><td>SharePoint, Google Drive</td><td>List, fetch and parse files with sources</td></tr>
+      </tbody>
+    </table>
+    <p>Picture someone who builds a beautiful AI demo on a clean CSV. At the customer, the real data has three date formats and missing IDs, and the demo collapses on day one.</p>
+    <div class="rule">
+      <span class="rk">RULE</span>
+      <p>Assume the customer's data is messy, late and duplicated, and build for that from the first line.</p>
+    </div>
+  </div>
+</div>
+</div>
+<footer class="foot"><span>SHUBH JAIN &middot; <svg class="x-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" fill="currentColor"/></svg>@SHUBH19</span></footer>
+</section>
+<section class="page" data-page="7">
+<div class="inner">
+<header class="runhead"><span>HOW TO BECOME A FORWARD DEPLOYED ENGINEER &middot; 2027</span><span>07 / 14</span></header>
+<div class="cols">
+  <div class="col">
+    <div class="eyebrow">STAGE 03 OF 05</div>
+    <h2 class="sec">AI Engineering: LLMs, RAG, Agents and Evals</h2>
+    <p>Most FDE roles in 2027 are about deploying AI. OpenAI's FDE postings ask for people who have built or deployed systems powered by LLMs and understand how model behaviour affects the product. You do not need to train models. You need to build reliable systems around them.</p>
+    <p><b>Calling a model.</b> Learn one or two provider APIs, prompts with clear instructions and examples, structured output (JSON with a schema) and how temperature, context length and cost interact.</p>
+    <p><b>Retrieval (RAG).</b> Models do not know a customer's documents. Retrieval-augmented generation finds the most relevant passages and gives them to the model with the question, so answers are grounded in the customer's own data.</p>
+    <figure class="fig">
+      <svg viewBox="0 0 340 130" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Retrieval-augmented generation flow">
+        <defs><marker id="a7" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#1f2937"/></marker></defs>
+        <g fill="#fff" stroke="#1f2937" stroke-width="1.2">
+          <rect x="2" y="14" width="62" height="26" rx="4"/><rect x="92" y="14" width="70" height="26" rx="4"/><rect x="264" y="14" width="74" height="26" rx="4"/>
+        </g>
+        <rect x="186" y="14" width="62" height="26" rx="4" fill="#dce5f3" stroke="#1e3a63" stroke-width="1.6"/>
+        <rect x="92" y="84" width="70" height="34" rx="4" fill="#fff" stroke="#1f2937" stroke-width="1.2"/>
+        <g font-family="Liberation Sans,Arial,sans-serif" font-size="7.2" fill="#111" text-anchor="middle">
+          <text x="33" y="30">Question</text><text x="127" y="30">Search index</text><text x="217" y="30" font-weight="700" fill="#1e3a63">Top passages</text><text x="301" y="30">LLM answer</text>
+          <text x="127" y="99">Customer docs</text><text x="127" y="110" font-size="6.2" fill="#475569">chunked, with sources</text>
+        </g>
+        <g stroke="#1f2937" stroke-width="1.1">
+          <line x1="64" y1="27" x2="90" y2="27" marker-end="url(#a7)"/><line x1="162" y1="27" x2="184" y2="27" marker-end="url(#a7)"/><line x1="248" y1="27" x2="262" y2="27" marker-end="url(#a7)"/>
+          <line x1="127" y1="84" x2="127" y2="42" marker-end="url(#a7)"/>
+        </g>
+        <g font-family="Liberation Serif,serif" font-size="6.4" font-style="italic" fill="#475569" text-anchor="middle">
+          <text x="144" y="62">vector + keyword</text><text x="256" y="12">with citations</text>
+        </g>
+      </svg>
+      <div class="figcap">Retrieval-augmented generation: ground every answer in the customer's own sources.</div>
+    </figure>
+    <p><b>Tools and agents.</b> Give the model functions it can call &mdash; search a database, create a ticket, send a draft for approval &mdash; and let it plan a few steps. Start with one tool and a fixed workflow; add autonomy only when evals show it helps. Keep a human approval step before anything that sends, pays or deletes.</p>
+    <p><b>Evals: the FDE superpower.</b> An eval is a test set for AI behaviour: real inputs, the expected result, and a way to score each answer &mdash; exact match, a checklist, or a grader model checked against</p>
+  </div>
+  <div class="col">
+    <p>humans. OpenAI's FDE postings ask engineers to build evaluations and use the results to guide what they ship.</p>
+    <figure class="fig">
+      <svg viewBox="0 0 340 84" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Eval loop: 50 real cases, run the system, score each one, fix worst type">
+        <defs><marker id="a7b" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#1f2937"/></marker></defs>
+        <g fill="#fff" stroke="#1f2937" stroke-width="1.2">
+          <rect x="4" y="8" width="68" height="26" rx="4"/><rect x="90" y="8" width="74" height="26" rx="4"/><rect x="180" y="8" width="70" height="26" rx="4"/>
+        </g>
+        <rect x="266" y="8" width="70" height="26" rx="4" fill="#dce5f3" stroke="#1e3a63" stroke-width="1.6"/>
+        <g font-family="Liberation Sans,Arial,sans-serif" font-size="7" fill="#111" text-anchor="middle">
+          <text x="38" y="24">50 real cases</text><text x="127" y="24">Run the system</text><text x="215" y="24">Score each one</text><text x="301" y="24" font-weight="700" fill="#1e3a63">Fix worst type</text>
+        </g>
+        <g stroke="#1f2937" stroke-width="1.1" fill="none">
+          <line x1="72" y1="21" x2="88" y2="21" marker-end="url(#a7b)"/><line x1="164" y1="21" x2="178" y2="21" marker-end="url(#a7b)"/><line x1="250" y1="21" x2="264" y2="21" marker-end="url(#a7b)"/>
+          <path d="M301 34 V58 H38 V36" marker-end="url(#a7b)"/>
+        </g>
+        <text x="170" y="72" font-family="Liberation Serif,serif" font-size="6.8" font-style="italic" fill="#475569" text-anchor="middle">rerun after every change; ship when the score holds</text>
+      </svg>
+    </figure>
+    <hr class="sep"><hr class="sep2">
+    <div class="t-label" style="margin-top:0">PRACTICE TASK</div>
+    <p style="font-size:8.8pt">Build a question-answering assistant over 50+ real public documents (a government scheme's FAQs, a product's docs). Answers must cite sources. Write a 40-question eval and report the score before and after one improvement.</p>
+    <hr class="sep">
+    <div class="t-label">PROMPT, RETRIEVE OR FINE-TUNE?</div>
+    <table class="tbl compact">
+      <thead><tr><th>If the problem is&hellip;</th><th>Try first</th></tr></thead>
+      <tbody>
+        <tr><td>Wrong format, tone or steps</td><td>Better instructions, examples, a schema</td></tr>
+        <tr><td>Doesn't know the customer's facts</td><td>Retrieval (RAG) with citations</td></tr>
+        <tr><td>Needs to act in other systems</td><td>Tool calling, with approval steps</td></tr>
+        <tr><td>Same narrow task, at huge volume</td><td>Then consider fine-tuning or a smaller model</td></tr>
+      </tbody>
+    </table>
+    <div class="box">
+      <div class="box-head">FAILURE MODES AND FIXES</div>
+      <div class="box-body">
+        <ul class="dash-list" style="margin:0">
+          <li><b>Made-up answers:</b> retrieve sources, require citations, allow "I don't know", measure it in the eval.</li>
+          <li><b>Prompt injection:</b> treat retrieved text and user files as data, never as instructions; limit what tools can do.</li>
+          <li><b>Slow or costly:</b> cache, shorten context, route easy cases to a smaller model.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="rule">
+      <span class="rk">RULE</span>
+      <p>No eval, no deploy. "It looked good on five examples" is not a result.</p>
+    </div>
+  </div>
+</div>
+</div>
+<footer class="foot"><span>SHUBH JAIN &middot; <svg class="x-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" fill="currentColor"/></svg>@SHUBH19</span></footer>
+</section>
+<section class="page" data-page="8">
+<div class="inner">
+<header class="runhead"><span>HOW TO BECOME A FORWARD DEPLOYED ENGINEER &middot; 2027</span><span>08 / 14</span></header>
+<div class="cols">
+  <div class="col">
+    <div class="eyebrow">STAGE 04 OF 05</div>
+    <h2 class="sec">Shipping to Production</h2>
+    <p>A demo needs to work once. Production needs to work every day, for real users, with real data, inside a company's security rules. This stage is what separates FDEs from people who build prototypes.</p>
+    <figure class="fig">
+      <svg viewBox="0 0 340 118" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="What a demo needs vs what production needs">
+        <text x="4" y="9" font-family="Liberation Serif,serif" font-size="7.2" fill="#334155">What a demo needs</text>
+        <rect x="4" y="14" width="60" height="20" rx="4" fill="#dce5f3" stroke="#1e3a63" stroke-width="1.5"/>
+        <text x="34" y="27" font-family="Liberation Sans,Arial,sans-serif" font-size="7" fill="#1e3a63" text-anchor="middle">It works</text>
+        <text x="4" y="50" font-family="Liberation Serif,serif" font-size="7.2" fill="#334155">What production needs</text>
+        <g fill="#fff" stroke="#1f2937" stroke-width="1.2">
+          <rect x="70" y="56" width="62" height="20" rx="4"/><rect x="138" y="56" width="56" height="20" rx="4"/><rect x="200" y="56" width="56" height="20" rx="4"/><rect x="262" y="56" width="74" height="20" rx="4"/>
+          <rect x="4" y="82" width="78" height="20" rx="4"/><rect x="88" y="82" width="60" height="20" rx="4"/><rect x="154" y="82" width="62" height="20" rx="4"/><rect x="222" y="82" width="56" height="20" rx="4"/><rect x="284" y="82" width="52" height="20" rx="4"/>
+        </g>
+        <rect x="4" y="56" width="60" height="20" rx="4" fill="#dce5f3" stroke="#1e3a63" stroke-width="1.5"/>
+        <g font-family="Liberation Sans,Arial,sans-serif" font-size="6.8" fill="#111" text-anchor="middle">
+          <text x="34" y="69" fill="#1e3a63">It works</text><text x="101" y="69">Deploys</text><text x="166" y="69">Logs</text><text x="228" y="69">Alerts</text><text x="299" y="69">Evals in CI</text>
+          <text x="43" y="95">Access control</text><text x="118" y="95">Privacy</text><text x="185" y="95">Cost limits</text><text x="250" y="95">Fallbacks</text><text x="310" y="95">Handover docs</text>
+        </g>
+        <text x="170" y="114" font-family="Liberation Serif,serif" font-size="6.8" font-style="italic" fill="#475569" text-anchor="middle">"It works" is the small, shaded block.</text>
+      </svg>
+    </figure>
+    <p><b>Deployment.</b> Package your app in a container, deploy it with a repeatable script or pipeline, and know how to roll back. Learn one cloud well &mdash; AWS, GCP or Azure &mdash; because customers will already be on one of them.</p>
+    <p><b>Observability.</b> Log every model call with its input, output, latency and cost (with personal data removed). Add alerts for errors and slow responses. When the customer says "it gave a weird answer yesterday", you should be able to find it in a minute.</p>
+    <p><b>Security and privacy.</b> Use the customer's identity system, give each component only the access it needs, keep personal data out of logs, and know where data is stored. In regulated industries such as healthcare and finance, this is often the first question asked, not the last.</p>
+    <p><b>Cost and speed.</b> Track cost per request and response time. Cache repeated work, use a smaller model where it is good enough, and set spending limits.</p>
+    <p><b>Handover.</b> FDE work often ends with the customer's own team running the system. Write the runbook: how to deploy, what each alert</p>
+  </div>
+  <div class="col">
+    <p>means, how to update the prompts and the eval set.</p>
+    <hr class="sep"><hr class="sep2">
+    <div class="t-label" style="margin-top:0">IN THIS STAGE</div>
+    <p style="font-size:8.8pt">Docker and one cloud, CI/CD, logging and tracing, alerts, secrets and access control, privacy basics, cost tracking, fallbacks, runbooks and handover.</p>
+    <hr class="sep"><hr class="sep2">
+    <div class="t-label" style="margin-top:0">PRACTICE TASK</div>
+    <p style="font-size:8.8pt">Take your Stage 3 assistant to production standard: login, logging with cost per request, an alert, evals that run on every change, a spending cap and a one-page runbook.</p>
+    <hr class="sep">
+    <div class="box">
+      <div class="box-head">PILOT &rarr; PRODUCTION CHECKLIST</div>
+      <div class="box-body">
+        <ul class="dash-list" style="margin:0">
+          <li>Who can use it, and how do they log in?</li>
+          <li>What data does it touch, where is it stored, and for how long?</li>
+          <li>What happens when the model or an API is down?</li>
+          <li>Who gets alerted, and what do they do?</li>
+          <li>What does one request cost, and what is the monthly cap?</li>
+          <li>How is the eval rerun before every change?</li>
+          <li>Who owns it after you leave?</li>
+        </ul>
+      </div>
+    </div>
+    <p>Picture someone whose pilot impressed the customer's CEO. Three weeks later the security team blocks it because logs contain customer phone numbers. The project dies in a review, not in the code.</p>
+    <div class="rule">
+      <span class="rk">RULE</span>
+      <p>Design for the security review on day one. It decides more launches than the demo.</p>
+    </div>
+  </div>
+</div>
+</div>
+<footer class="foot"><span>SHUBH JAIN &middot; <svg class="x-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" fill="currentColor"/></svg>@SHUBH19</span></footer>
+</section>
+<section class="page" data-page="9">
+<div class="inner">
+<header class="runhead"><span>HOW TO BECOME A FORWARD DEPLOYED ENGINEER &middot; 2027</span><span>09 / 14</span></header>
+<div class="cols">
+  <div class="col">
+    <div class="eyebrow">STAGE 05 OF 05</div>
+    <h2 class="sec">Customer Skills: Discovery, Scoping and Trust</h2>
+    <p>This is the stage most engineers skip, and the one that decides most FDE careers. OpenAI describes its FDEs as owning discovery, technical scoping, system design, build and production rollout, and asks them to communicate clearly with engineers, product teams and customer stakeholders.</p>
+    <p><b>Discovery.</b> Before you build, find out what is really wrong. Watch people do the work. Ask for numbers. The request you are given ("we need a chatbot") is rarely the problem ("support takes four days to answer billing questions").</p>
+    <figure class="fig">
+      <svg viewBox="0 0 340 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="From the request to the real problem to a success metric">
+        <defs><marker id="a9" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#1f2937"/></marker></defs>
+        <rect x="2" y="6" width="98" height="34" rx="4" fill="#fff" stroke="#1f2937" stroke-width="1.2"/>
+        <rect x="120" y="6" width="100" height="34" rx="4" fill="#fff" stroke="#1f2937" stroke-width="1.2"/>
+        <rect x="240" y="6" width="98" height="34" rx="4" fill="#dce5f3" stroke="#1e3a63" stroke-width="1.6"/>
+        <g font-family="Liberation Sans,Arial,sans-serif" text-anchor="middle" fill="#111">
+          <text x="51" y="20" font-size="7.2" font-weight="700">The request</text><text x="51" y="32" font-size="6.4" font-style="italic" fill="#475569">"We need a chatbot"</text>
+          <text x="170" y="20" font-size="7.2" font-weight="700">The real problem</text><text x="170" y="32" font-size="6.4" font-style="italic" fill="#475569">billing replies take 4 days</text>
+          <text x="289" y="20" font-size="7.2" font-weight="700" fill="#1e3a63">Success metric</text><text x="289" y="32" font-size="6.4" font-style="italic" fill="#1e3a63">under 4 hours, 90% correct</text>
+        </g>
+        <line x1="100" y1="23" x2="118" y2="23" stroke="#1f2937" stroke-width="1.1" marker-end="url(#a9)"/>
+        <line x1="220" y1="23" x2="238" y2="23" stroke="#1f2937" stroke-width="1.1" marker-end="url(#a9)"/>
+        <g font-family="Liberation Serif,serif" font-size="7.4" fill="#1e293b">
+          <text x="4" y="60" font-style="italic">Ask:</text>
+          <text x="30" y="60">Who does this today, and how long does it take?</text>
+          <text x="30" y="76">What happens when it goes wrong &mdash; and what does it cost?</text>
+          <text x="30" y="92">Where does the data live, and who can give access?</text>
+          <text x="30" y="108">What would make this a success in 30 days?</text>
+          <text x="30" y="124">Who must approve it before it goes live?</text>
+        </g>
+        <text x="170" y="144" font-family="Liberation Serif,serif" font-size="7" font-style="italic" fill="#475569" text-anchor="middle">Turn a vague request into a problem and a number.</text>
+      </svg>
+    </figure>
+    <p><b>Scoping.</b> Write a one-page plan before any code: the problem, the success metric, what is in and out of scope, the data and access you need, risks and a date for the first working version. Get it agreed in writing.</p>
+    <p><b>Demos and updates.</b> Show working software early and often, on the customer's real data. Send a short weekly update: done, next, blocked, risks. No surprises.</p>
+    <p><b>Delivering bad news.</b> Things will slip. Say so early, with the reason, the impact and two options. Customers forgive delays; they do not forgive finding out late.</p>
+    <p><b>Writing.</b> Much of the job is written: plans, updates, design notes, runbooks, and feedback to</p>
+  </div>
+  <div class="col">
+    <p>your own product team. Clear, short writing is a technical skill here.</p>
+    <hr class="sep"><hr class="sep2">
+    <div class="t-label" style="margin-top:0">IN THIS STAGE</div>
+    <p style="font-size:8.8pt">Discovery interviews, success metrics, one-page scopes, weekly updates, demos, handling objections and bad news, and turning field problems into product feedback.</p>
+    <hr class="sep"><hr class="sep2">
+    <div class="t-label" style="margin-top:0">PRACTICE TASK</div>
+    <p style="font-size:8.8pt">Find a real small business, college office or NGO. Run a 30-minute discovery call, write a one-page scope, build the smallest useful version and present it. Ask them for one written line of feedback.</p>
+    <hr class="sep">
+    <div class="t-label">TEMPLATE &middot; THE WEEKLY UPDATE</div>
+    <div class="mono-block tmpl"><b>Subject:</b><span>Support assistant &ndash; week 3</span><b>Done:</b><span>Billing FAQ live for 20 agents</span><b>Metric:</b><span>replies 4 days &rarr; 6 hours (goal 4)</span><b>Next:</b><span>refunds flow; eval set to 80 cases</span><b>Blocked:</b><span>CRM write access (owner: IT, Ravi)</span><b>Risk:</b><span>refund policy changes on 1 Feb</span></div>
+    <p class="note">Five lines, every week, same order. Stakeholders learn to trust you because they never have to ask where things stand.</p>
+    <div class="box">
+      <div class="box-head">YOU ARE READY WHEN</div>
+      <div class="box-body">
+        <ul class="dash-list" style="margin:0">
+          <li>You have turned one vague request into a problem, a metric and a one-page scope.</li>
+          <li>You have demoed working software to a non-engineer and handled their questions.</li>
+          <li>You have told someone a deadline would slip &mdash; early, with options.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="rule">
+      <span class="rk">RULE</span>
+      <p>Never build before you can say the problem and the success metric in one sentence each.</p>
+    </div>
+  </div>
+</div>
+</div>
+<footer class="foot"><span>SHUBH JAIN &middot; <svg class="x-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" fill="currentColor"/></svg>@SHUBH19</span></footer>
+</section>
+<section class="page" data-page="10">
+<div class="inner">
+<header class="runhead"><span>HOW TO BECOME A FORWARD DEPLOYED ENGINEER &middot; 2027</span><span>10 / 14</span></header>
+<div class="cols">
+  <div class="col">
+    <div class="eyebrow">SECTION 05</div>
+    <h2 class="sec">Five Portfolio Projects That Prove It</h2>
+    <p>FDE hiring managers want evidence that you can take a messy problem to a working deployment. Five projects, each built like a real engagement, say more than twenty tutorials. Dice's advice in Fortune's 2026 coverage is to deploy AI into real workflows and document measurable results &mdash; time saved, errors reduced.</p>
+    <table class="tbl compact">
+      <thead><tr><th>#</th><th>Project</th><th>Proves</th></tr></thead>
+      <tbody>
+        <tr><td class="n">1</td><td><b>Data API</b> &mdash; a public dataset in Postgres behind a deployed API</td><td>Stage 1</td></tr>
+        <tr><td class="n">2</td><td><b>Two-system sync</b> &mdash; e.g. GitHub issues + a Sheet into one table, daily, with checks</td><td>Stage 2</td></tr>
+        <tr><td class="n">3</td><td><b>Cited Q&amp;A assistant</b> &mdash; RAG over real documents with a 40-question eval</td><td>Stage 3</td></tr>
+        <tr><td class="n">4</td><td><b>Ticket triage agent</b> &mdash; reads incoming requests, drafts replies, a human approves; logging, cost caps, runbook</td><td>Stages 3&ndash;4</td></tr>
+        <tr><td class="n">5</td><td><b>A real deployment</b> &mdash; for an actual small business, college or NGO, with scope, metric and their feedback</td><td>Stages 1&ndash;5</td></tr>
+      </tbody>
+    </table>
+    <div class="t-label">WHAT EVERY PROJECT README SHOWS</div>
+    <figure class="fig">
+      <svg viewBox="0 0 340 70" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Six README parts">
+        <rect x="2" y="4" width="106" height="24" rx="4" fill="#dce5f3" stroke="#1e3a63" stroke-width="1.5"/>
+        <rect x="116" y="4" width="106" height="24" rx="4" fill="#fff" stroke="#1f2937" stroke-width="1.2"/>
+        <rect x="230" y="4" width="106" height="24" rx="4" fill="#fff" stroke="#1f2937" stroke-width="1.2"/>
+        <rect x="2" y="34" width="106" height="24" rx="4" fill="#fff" stroke="#1f2937" stroke-width="1.2"/>
+        <rect x="116" y="34" width="106" height="24" rx="4" fill="#fff" stroke="#1f2937" stroke-width="1.2"/>
+        <rect x="230" y="34" width="106" height="24" rx="4" fill="#dce5f3" stroke="#1e3a63" stroke-width="1.5"/>
+        <g font-family="Liberation Sans,Arial,sans-serif" font-size="7" fill="#111" text-anchor="middle">
+          <text x="55" y="19" fill="#1e3a63">Problem + user</text><text x="169" y="19">Architecture diagram</text><text x="283" y="19">Live link / video</text>
+          <text x="55" y="49">Eval score</text><text x="169" y="49">Cost per request</text><text x="283" y="49" fill="#1e3a63">Result + what failed</text>
+        </g>
+      </svg>
+      <div class="figcap">A stranger should understand the problem, the solution<br>and the result in two minutes.</div>
+    </figure>
+    <p><b>Project 5 matters most.</b> A deployment with a real user, a scope you agreed, a metric you moved and a line of feedback is the closest thing to FDE experience you can get before the job. It also gives you the best interview stories.</p>
+    <p><b>Write it up.</b> For each project, post a short case study: the problem, what you tried, what broke, the number that moved. Writing in public shows the communication skill the role needs &mdash; and brings recruiters to you.</p>
+  </div>
+  <div class="col">
+    <div class="box">
+      <div class="box-head">WHAT MAKES A PROJECT STAND OUT</div>
+      <div class="box-body">
+        <ul class="dash-list" style="margin:0">
+          <li>Real, messy inputs instead of a tidy tutorial dataset.</li>
+          <li>A number: hours saved, accuracy on an eval, cost per request.</li>
+          <li>An honest "what failed and what I would do next".</li>
+          <li>A five-minute video demo for people who won't run the code.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="box">
+      <div class="box-head">WHERE TO FIND REAL PROBLEMS</div>
+      <div class="box-body">
+        <ul class="dash-list" style="margin:0">
+          <li>Your college: placement cell, library, hostel office, a professor's lab.</li>
+          <li>Local businesses: a clinic, a coaching centre, a shop with WhatsApp orders.</li>
+          <li>NGOs and student clubs drowning in forms and spreadsheets.</li>
+          <li>Your current team, if you already work: the task everyone hates.</li>
+        </ul>
+      </div>
+    </div>
+    <p>Picture two candidates with the same marks. One shows a notebook with a good score. The other shows a live link, a README with a diagram, the cost of each request and a note on what failed. The second candidate answers the question every FDE interviewer is really asking: can this person deploy?</p>
+    <div class="rule">
+      <span class="rk">RULE</span>
+      <p>Judge every project by whether a real person could use it today, not by how clever the model is.</p>
+    </div>
+  </div>
+</div>
+</div>
+<footer class="foot"><span>SHUBH JAIN &middot; <svg class="x-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" fill="currentColor"/></svg>@SHUBH19</span></footer>
+</section>
+<section class="page" data-page="11">
+<div class="inner">
+<header class="runhead"><span>HOW TO BECOME A FORWARD DEPLOYED ENGINEER &middot; 2027</span><span>11 / 14</span></header>
+<div class="cols">
+  <div class="col">
+    <div class="eyebrow">SECTION 06</div>
+    <h2 class="sec">Who Hires FDEs and What They Pay</h2>
+    <p><b>Globally,</b> the role spread from Palantir to the AI labs and AI-native companies. Interview guides for 2026 list Palantir, OpenAI, Anthropic, Databricks, Scale AI, ElevenLabs and Ramp among the companies hiring, alongside dozens of startups. Titles vary: Forward Deployed Software Engineer, Applied AI Engineer, Deployment Engineer, AI Engineer (FDE).</p>
+    <p><b>In India,</b> Indeed reports openings across technology companies, consulting firms, startups and specialised AI businesses, in enterprise AI, data engineering, workflow automation, infrastructure and healthcare &mdash; in Bengaluru, Hyderabad, Chennai, New Delhi, Mumbai and remote.</p>
+    <figure class="fig">
+      <svg viewBox="0 0 340 130" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="US advertised pay, USD thousands a year">
+        <text x="2" y="9" font-family="Liberation Serif,serif" font-size="7.2" fill="#334155">US &middot; advertised pay, USD thousands a year</text>
+        <g font-family="Liberation Serif,serif" font-size="7.2" fill="#1e293b" text-anchor="end">
+          <text x="84" y="33">SWE median</text><text x="84" y="60">FDE median</text><text x="84" y="87">Anthropic FDE</text>
+        </g>
+        <rect x="92" y="24" width="99.7" height="13" fill="#fff" stroke="#1f2937" stroke-width="1.1"/>
+        <rect x="92" y="51" width="129.3" height="13" fill="#dce5f3" stroke="#1e3a63" stroke-width="1.1"/>
+        <rect x="229.5" y="78" width="68.8" height="13" fill="#dce5f3" stroke="#1e3a63" stroke-width="1.1"/>
+        <g font-family="Liberation Sans,Arial,sans-serif" font-size="6.8" fill="#111">
+          <text x="195.7" y="33">~145</text>
+          <text x="225.3" y="60" font-weight="700" fill="#1e3a63">188+</text>
+          <text x="302.3" y="87">200&ndash;300</text>
+        </g>
+        <line x1="92" y1="100" x2="326" y2="100" stroke="#94a3b8" stroke-width="0.7"/>
+        <g font-family="Liberation Sans,Arial,sans-serif" font-size="6.4" fill="#475569" text-anchor="middle">
+          <text x="92" y="111">0</text><text x="160.8" y="111">100</text><text x="229.5" y="111">200</text><text x="298.3" y="111">300</text>
+        </g>
+      </svg>
+      <div class="figcap" style="text-align:left">Medians: Lightcast advertised salaries via Fortune, Sep 2026. Anthropic: salary range on its FDE (Applied AI) posting, 2026 &mdash; senior roles.</div>
+    </figure>
+    <figure class="fig">
+      <svg viewBox="0 0 340 170" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="India reported FDE pay, rupees lakh a year">
+        <text x="2" y="9" font-family="Liberation Serif,serif" font-size="7.2" fill="#334155">India &middot; reported FDE pay, &#8377; lakh a year</text>
+        <g font-family="Liberation Serif,serif" font-size="7" fill="#1e293b" text-anchor="end">
+          <text x="100" y="31">Glassdoor base, range</text><text x="100" y="56">Levels.fyi, average</text><text x="100" y="81">Bengaluru posting</text><text x="100" y="106">Early-stage (CIEL HR)</text><text x="100" y="131">5&ndash;8 yrs (CIEL HR)</text>
+        </g>
+        <rect x="128.0" y="22" width="14.0" height="13" fill="#fff" stroke="#1f2937" stroke-width="1.1"/>
+        <rect x="108" y="47" width="32.7" height="13" fill="#fff" stroke="#1f2937" stroke-width="1.1"/>
+        <rect x="141.3" y="72" width="17.8" height="13" fill="#fff" stroke="#1f2937" stroke-width="1.1"/>
+        <rect x="185.8" y="97" width="22.2" height="13" fill="#dce5f3" stroke="#1e3a63" stroke-width="1.1"/>
+        <rect x="263.6" y="122" width="44.4" height="13" fill="#dce5f3" stroke="#1e3a63" stroke-width="1.1"/>
+        <g font-family="Liberation Sans,Arial,sans-serif" font-size="6.6" fill="#111">
+          <text x="146.0" y="31">9&ndash;15.3</text>
+          <text x="144.7" y="56">16.7</text>
+          <text x="163.1" y="81">15&ndash;23</text>
+          <text x="212.0" y="106" fill="#1e3a63">35&ndash;45</text>
+          <text x="259.6" y="131" text-anchor="end">70&ndash;90</text>
+        </g>
+        <line x1="108" y1="144" x2="322" y2="144" stroke="#94a3b8" stroke-width="0.7"/>
+        <g font-family="Liberation Sans,Arial,sans-serif" font-size="6.4" fill="#475569" text-anchor="middle">
+          <text x="108" y="155">0</text><text x="158.0" y="155">22.5</text><text x="208.0" y="155">45</text><text x="258.0" y="155">67.5</text><text x="308" y="155">90</text>
+        </g>
+      </svg>
+      <div class="figcap" style="text-align:left">Glassdoor India, 2026 (FDE base pay); Levels.fyi, FDE India average total comp, Aug 2026; Weekday job posting, Bengaluru, Oct 2026; CIEL HR figures via Digit, 2026. Self-reported and posted figures; wide ranges by company and experience.</div>
+    </figure>
+  </div>
+  <div class="col">
+    <p>India's numbers swing widely because "FDE" covers everything from implementation roles at services firms to AI-lab-style roles at well-funded startups and global companies. Read the job description, not the title.</p>
+    <div class="t-label">THE EXPERIENCE REALITY</div>
+    <figure class="fig">
+      <svg viewBox="0 0 340 100" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Indian enterprises preferred FDE experience, share of firms">
+        <text x="2" y="9" font-family="Liberation Serif,serif" font-size="7" fill="#334155">Indian enterprises' preferred FDE experience (share of firms)</text>
+        <g font-family="Liberation Serif,serif" font-size="7.2" fill="#1e293b" text-anchor="end">
+          <text x="70" y="33">Under 3 years</text><text x="70" y="58">3&ndash;5 years</text><text x="70" y="83">6&ndash;8 years</text>
+        </g>
+        <rect x="78" y="24" width="26.3" height="13" fill="#dce5f3" stroke="#1e3a63" stroke-width="1.1"/>
+        <rect x="78" y="49" width="216.9" height="13" fill="#fff" stroke="#1f2937" stroke-width="1.1"/>
+        <rect x="78" y="74" width="184.0" height="13" fill="#fff" stroke="#1f2937" stroke-width="1.1"/>
+        <g font-family="Liberation Sans,Arial,sans-serif" font-size="6.8" fill="#111">
+          <text x="108.3" y="33" fill="#1e3a63" font-weight="700">8%</text>
+          <text x="298.9" y="58">66%</text>
+          <text x="266.0" y="83">56%</text>
+        </g>
+      </svg>
+      <div class="figcap" style="text-align:left">CyberMedia Research survey of 200 enterprise decision-makers, Sep 2026, commissioned by Scaler (via Digit). Firms could pick more than one band.</div>
+    </figure>
+    <p>Most Indian employers want experience first. For freshers, the honest route is usually an adjacent role &mdash; product SWE, AI engineer, solutions or customer engineer &mdash; with deployment-style projects, then a move to FDE in one to three years. Some startups do hire new grads into FDE roles; a strong Project 5 is how you get noticed by them.</p>
+    <div class="box">
+      <div class="box-head">SEARCH THESE TITLES</div>
+      <div class="box-body">
+        <ul class="dash-list" style="margin:0">
+          <li>Forward Deployed Engineer / Software Engineer / AI Engineer</li>
+          <li>Applied AI Engineer &middot; Deployment Engineer &middot; AI Engineer (FDE)</li>
+          <li>Customer Engineer &middot; Solutions Engineer (check the job is post-sale and hands-on)</li>
+          <li>Implementation or Integration Engineer at AI startups</li>
+        </ul>
+      </div>
+    </div>
+    <div class="rule">
+      <span class="rk">RULE</span>
+      <p>Read the job description, not the title. Then pick the route that gets you real deployment experience fastest.</p>
+    </div>
+  </div>
+</div>
+</div>
+<footer class="foot"><span>SHUBH JAIN &middot; <svg class="x-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" fill="currentColor"/></svg>@SHUBH19</span></footer>
+</section><section class="page" data-page="12">
+<div class="inner">
+<header class="runhead"><span>HOW TO BECOME A FORWARD DEPLOYED ENGINEER &middot; 2027</span><span>12 / 14</span></header>
+<div class="cols">
+  <div class="col">
+    <div class="eyebrow">SECTION 07</div>
+    <h2 class="sec">The FDE Interview Loop</h2>
+    <p>FDE loops test more than code. Candidate-reported guides for 2026 describe five to eight stages over three to six weeks, and agree on one thing: the open-ended "decomposition" round, not the coding round, decides most offers.</p>
+    <figure class="fig">
+      <svg viewBox="0 0 340 176" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Interview rounds grid">
+        <g fill="#fff" stroke="#1f2937" stroke-width="1.2">
+          <rect x="4" y="4" width="104" height="42" rx="5"/><rect x="118" y="4" width="104" height="42" rx="5"/><rect x="232" y="4" width="104" height="42" rx="5"/>
+          <rect x="4" y="58" width="104" height="42" rx="5"/>
+          <rect x="232" y="58" width="104" height="42" rx="5"/>
+          <rect x="4" y="112" width="104" height="42" rx="5"/><rect x="118" y="112" width="104" height="42" rx="5"/>
+        </g>
+        <rect x="118" y="58" width="104" height="42" rx="5" fill="#dce5f3" stroke="#1e3a63" stroke-width="1.6"/>
+        <g font-family="Liberation Sans,Arial,sans-serif" text-anchor="middle" fill="#111">
+          <text x="56" y="22" font-size="7.4" font-weight="700">Recruiter</text><text x="56" y="35" font-size="6.3" fill="#475569">motivation, background</text>
+          <text x="170" y="22" font-size="7.4" font-weight="700">Hiring manager</text><text x="170" y="35" font-size="6.3" fill="#475569">your past projects</text>
+          <text x="284" y="22" font-size="7.4" font-weight="700">Practical coding</text><text x="284" y="35" font-size="6.3" fill="#475569">messy inputs, edge cases</text>
+          <text x="56" y="76" font-size="7.4" font-weight="700">Client simulation</text><text x="56" y="89" font-size="6.3" fill="#475569">a mock customer</text>
+          <text x="170" y="76" font-size="7.4" font-weight="700" fill="#1e3a63">Decomposition</text><text x="170" y="89" font-size="6.3" fill="#1e3a63">vague problem &rarr; plan</text>
+          <text x="284" y="76" font-size="7.4" font-weight="700">System design</text><text x="284" y="89" font-size="6.3" fill="#475569">a real deployment</text>
+          <text x="56" y="130" font-size="7.4" font-weight="700">Behavioural</text><text x="56" y="143" font-size="6.3" fill="#475569">ownership, judgment</text>
+          <text x="170" y="130" font-size="7.4" font-weight="700">Take-home*</text><text x="170" y="143" font-size="6.3" fill="#475569">build on an API</text>
+        </g>
+        <text x="232" y="136" font-family="Liberation Serif,serif" font-size="6.4" font-style="italic" fill="#475569">* at some AI labs; order varies</text>
+        <text x="170" y="170" font-family="Liberation Serif,serif" font-size="6.8" font-style="italic" fill="#475569" text-anchor="middle">The shaded round eliminates the most candidates.</text>
+      </svg>
+      <div class="figcap" style="text-align:left">Based on candidate-reported loops in Exponent's 2026 FDE interview guide.</div>
+    </figure>
+    <p><b>The decomposition round.</b> You get a large, vague problem &mdash; "a hospital network wants to cut patient wait times" &mdash; and an hour. There is no single right answer. Interviewers watch how you think.</p>
+    <ol class="rule-list">
+      <li><span class="rn">1</span><span><b>Clarify the goal</b> and what you are optimising for.</span></li>
+      <li><span class="rn">2</span><span><b>Name the stakeholders</b> and how success will be measured.</span></li>
+      <li><span class="rn">3</span><span><b>Map the inputs:</b> what data exists, who owns it, how fresh it is.</span></li>
+      <li><span class="rn">4</span><span><b>Break it into parts</b> and order them by risk and value.</span></li>
+      <li><span class="rn">5</span><span><b>Propose a thin end-to-end first version,</b> then how you would improve it.</span></li>
+    </ol>
+    <p style="font-size:8.8pt;margin-top:0.06in">Say your assumptions out loud, name what could fail, and keep talking. The most common failure is jumping to a technical solution in the first five minutes.</p>
+    <p><b>The client simulation.</b> An interviewer plays a customer. You may have to present a plan, defend a trade-off or deliver bad news. Use the Stage 5 skills: restate their goal, be honest about limits,</p>
+  </div>
+  <div class="col">
+    <p>offer options, never promise what you can't deliver.</p>
+    <div class="box">
+      <div class="box-head">COMPANY NOTES &middot; CANDIDATE-REPORTED</div>
+      <div class="box-body">
+        <ul class="dash-list" style="margin:0">
+          <li><b>Palantir:</b> coding, system design and data architecture, plus an open-ended round that guides describe as deciding the loop.</li>
+          <li><b>OpenAI:</b> a take-home building on its APIs, then technical rounds on RAG, fine-tuning vs prompting, and evals.</li>
+          <li><b>Anthropic:</b> a take-home, technical rounds including LLM system design, and a values and mission round.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="box">
+      <div class="box-head">MISTAKES THAT GET CANDIDATES REJECTED</div>
+      <div class="box-body">
+        <ul class="dash-list" style="margin:0">
+          <li>Preparing as if it were a normal SWE loop, with no case or communication practice.</li>
+          <li>Staying silent while coding or designing.</li>
+          <li>No real answer to "how would you evaluate this AI system?"</li>
+          <li>Saying "we" for everything, so your own work is invisible.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="box">
+      <div class="box-head">PRACTICE PROBLEMS &middot; 45 MINUTES EACH</div>
+      <div class="box-body">
+        <ul class="dash-list" style="margin:0">
+          <li>A bank's support team takes three days to answer loan questions. Plan an AI deployment.</li>
+          <li>A hospital chain wants to cut patient wait times across 40 branches.</li>
+          <li>A logistics firm loses 2% of parcels. Find out why and design a fix.</li>
+          <li>A college wants an assistant for 20,000 students' admission queries.</li>
+          <li>A retailer's sales forecasts are always wrong before festivals.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="rule">
+      <span class="rk">RULE</span>
+      <p>Practise thinking out loud on vague problems as much as you practise code.</p>
+    </div>
+  </div>
+</div>
+</div>
+<footer class="foot"><span>SHUBH JAIN &middot; <svg class="x-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" fill="currentColor"/></svg>@SHUBH19</span></footer>
+</section>
+<section class="page" data-page="13">
+<div class="inner">
+<header class="runhead"><span>HOW TO BECOME A FORWARD DEPLOYED ENGINEER &middot; 2027</span><span>13 / 14</span></header>
+<div class="cols">
+  <div class="col">
+    <div class="eyebrow">SECTION 08</div>
+    <h2 class="sec">The Plan</h2>
+    <p>Two plans: twelve months for students alongside college, and three months for software engineers switching in. Both follow the staircase and end with interviews. If a month runs over, let it &mdash; the order matters more than the calendar.</p>
+    <div class="t-label">STUDENTS &middot; 12 MONTHS</div>
+    <table class="tbl compact">
+      <thead><tr><th>Month</th><th>Focus</th><th>Ship</th></tr></thead>
+      <tbody>
+        <tr><td><b>1&ndash;2</b></td><td>Stage 1: Python, Git, SQL, APIs</td><td>Project 1</td></tr>
+        <tr><td><b>3</b></td><td>Stage 1: Docker, one cloud, TypeScript basics</td><td>Project 1 deployed</td></tr>
+        <tr><td><b>4&ndash;5</b></td><td>Stage 2: ETL, auth, webhooks, documents</td><td>Project 2</td></tr>
+        <tr><td><b>6&ndash;7</b></td><td>Stage 3: LLM APIs, RAG, tools, evals</td><td>Project 3</td></tr>
+        <tr><td><b>8</b></td><td>Stage 4: logging, security, cost, CI</td><td>Project 4</td></tr>
+        <tr><td><b>9&ndash;10</b></td><td>Stage 5: discovery, scoping, demos</td><td>Project 5 (real user)</td></tr>
+        <tr><td><b>11</b></td><td>Case studies, posts, resume, referrals</td><td>5 write-ups</td></tr>
+        <tr><td><b>12</b></td><td>Interview prep: decomposition, client role-play, coding</td><td>Applications</td></tr>
+      </tbody>
+    </table>
+    <div class="t-label">SWES SWITCHING IN &middot; 3 MONTHS</div>
+    <table class="tbl compact">
+      <thead><tr><th>Weeks</th><th>Focus</th><th>Ship</th></tr></thead>
+      <tbody>
+        <tr><td><b>1&ndash;4</b></td><td>Stage 3: RAG, tools, evals on your stack</td><td>Project 3</td></tr>
+        <tr><td><b>5&ndash;7</b></td><td>Stages 2 + 4: integration, production standard</td><td>Project 4</td></tr>
+        <tr><td><b>8&ndash;10</b></td><td>Stage 5 + a real deployment (or one at work)</td><td>Project 5</td></tr>
+        <tr><td><b>11&ndash;12</b></td><td>Decomposition and client rounds, 2 mocks a week</td><td>Applications</td></tr>
+      </tbody>
+    </table>
+    <div class="box" style="margin-top:0.12in">
+      <div class="box-head">MONTHLY CHECKPOINT</div>
+      <div class="box-body">
+        <ul class="dash-list" style="margin:0">
+          <li>Did I ship this month's project with a README, a number and a demo?</li>
+          <li>Can I explain it to a non-engineer in five minutes?</li>
+          <li>Did I post one write-up publicly?</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="col">
+    <div class="t-label" style="margin-top:0">A NORMAL WEEK &middot; ABOUT 10 HOURS</div>
+    <figure class="fig">
+      <svg viewBox="0 0 340 62" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Weekly time split: build 6h, learn 2h, write 1h, meet 1h">
+        <rect x="4" y="6" width="196" height="32" rx="4" fill="#dce5f3" stroke="#1e3a63" stroke-width="1.5"/>
+        <g fill="#fff" stroke="#1f2937" stroke-width="1.2"><rect x="204" y="6" width="52" height="32" rx="4"/><rect x="260" y="6" width="36" height="32" rx="4"/><rect x="300" y="6" width="36" height="32" rx="4"/></g>
+        <g font-family="Liberation Sans,Arial,sans-serif" text-anchor="middle" fill="#111">
+          <text x="102" y="20" font-size="6.8" fill="#1e3a63">Build the month's project</text><text x="102" y="32" font-size="7.4" font-weight="700" fill="#1e3a63">6 h</text>
+          <text x="230" y="20" font-size="6.8">Learn</text><text x="230" y="32" font-size="7.4" font-weight="700">2 h</text>
+          <text x="278" y="20" font-size="6.8">Write</text><text x="278" y="32" font-size="7.4" font-weight="700">1 h</text>
+          <text x="318" y="20" font-size="6.8">Meet</text><text x="318" y="32" font-size="7.4" font-weight="700">1 h</text>
+        </g>
+        <text x="170" y="54" font-family="Liberation Serif,serif" font-size="6.8" font-style="italic" fill="#475569" text-anchor="middle">Meet: one conversation a week with a user, an FDE or a recruiter.</text>
+      </svg>
+    </figure>
+    <div class="t-label">ROUTES INTO THE ROLE</div>
+    <figure class="fig">
+      <svg viewBox="0 0 340 130" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Routes into the FDE role">
+        <g fill="#fff" stroke="#1f2937" stroke-width="1.2">
+          <rect x="4" y="6" width="130" height="22" rx="4"/><rect x="4" y="36" width="130" height="22" rx="4"/><rect x="4" y="66" width="130" height="22" rx="4"/><rect x="4" y="96" width="130" height="22" rx="4"/>
+        </g>
+        <rect x="226" y="40" width="110" height="44" rx="5" fill="#dce5f3" stroke="#1e3a63" stroke-width="1.6"/>
+        <g stroke="#334155" stroke-width="1" fill="none">
+          <path d="M134 17 C180 17 180 52 226 56"/><path d="M134 47 C180 47 180 58 226 60"/><path d="M134 77 C180 77 180 66 226 64"/><path d="M134 107 C180 107 180 72 226 68"/>
+        </g>
+        <g font-family="Liberation Sans,Arial,sans-serif" font-size="7" fill="#111" text-anchor="middle">
+          <text x="69" y="20">Product SWE / AI engineer</text><text x="69" y="50">Solutions / customer engineer</text><text x="69" y="80">Tech consulting</text><text x="69" y="110">Startup new-grad role</text>
+          <text x="281" y="59" font-weight="700" fill="#1e3a63">FDE</text><text x="281" y="71" font-size="6.4" fill="#1e3a63">with deployment proof</text>
+        </g>
+      </svg>
+      <div class="figcap">Every route works when it gives you real deployments to talk about.</div>
+    </figure>
+    <div class="rule" style="margin-top:0.15in">
+      <span class="rk">RULE</span>
+      <p>Ship one thing a month. Twelve shipped projects beat twelve finished courses.</p>
+    </div>
+  </div>
+</div>
+</div>
+<footer class="foot"><span>SHUBH JAIN &middot; <svg class="x-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" fill="currentColor"/></svg>@SHUBH19</span></footer>
+</section>
+<section class="page" data-page="14">
+<div class="inner">
+<header class="runhead"><span>HOW TO BECOME A FORWARD DEPLOYED ENGINEER &middot; 2027</span><span>14 / 14</span></header>
+<div class="cols">
+  <div class="col">
+    <div class="eyebrow">SECTION 09</div>
+    <h2 class="sec">Mistakes, Checklist and Sources</h2>
+    <table class="tbl compact">
+      <thead><tr><th>Mistake</th><th>Fix</th></tr></thead>
+      <tbody>
+        <tr><td>Only tutorials and clean datasets</td><td>Real, messy inputs and a real user</td></tr>
+        <tr><td>Starting with agents</td><td>Foundations and integration first</td></tr>
+        <tr><td>No evals</td><td>A fixed test set and a score for every project</td></tr>
+        <tr><td>Ignoring security and cost</td><td>Design for the security review from day one</td></tr>
+        <tr><td>Building before scoping</td><td>Problem and metric in one sentence each</td></tr>
+        <tr><td>Preparing like a SWE loop</td><td>Practise decomposition and client role-play</td></tr>
+        <tr><td>Chasing the title only</td><td>Chase deployment experience in any role</td></tr>
+        <tr><td>Invisible work</td><td>Write a public case study for every project</td></tr>
+      </tbody>
+    </table>
+    <div class="t-label">THE FINAL CHECKLIST</div>
+    <ul class="chk-list">
+      <li><span class="chk-box"></span><span>I can build and deploy a small service alone.</span></li>
+      <li><span class="chk-box"></span><span>I can pull data out of an unfamiliar system with its API docs.</span></li>
+      <li><span class="chk-box"></span><span>I have built a RAG or tool-using system with an eval score.</span></li>
+      <li><span class="chk-box"></span><span>My projects log cost, handle failures and have a runbook.</span></li>
+      <li><span class="chk-box"></span><span>I have run a discovery call and written a one-page scope.</span></li>
+      <li><span class="chk-box"></span><span>I have one deployment with a real user and their feedback.</span></li>
+      <li><span class="chk-box"></span><span>I can break a vague problem into a plan, out loud, in an hour.</span></li>
+      <li><span class="chk-box"></span><span>I have five write-ups that show problem, solution and result.</span></li>
+    </ul>
+  </div>
+  <div class="col">
+    <div class="rule" style="margin-top:0">
+      <span class="rk">THE RULES, IN ONE PLACE</span>
+      <p>Judge by production, not the demo. Chase the skill, not the title. Love the problem, not your first solution. Don't skip a stair. Ship a small service alone. Assume messy data. No eval, no deploy. Design for the security review. Problem and metric before code. Judge projects by real use. Read the job, not the title. Think out loud. Ship one thing a month.</p>
+    </div>
+    <div class="t-label" style="margin-top:0.18in">SOURCES</div>
+    <ol class="src-list">
+      <li>Fortune, "Forward-deployed engineers...", 3 Sep 2026 (Lightcast posting growth and median advertised pay).</li>
+      <li>Business Insider reporting of Indeed data on FDE postings, 2026.</li>
+      <li>People Matters / IANS, Indeed India FDE postings report, 2026.</li>
+      <li>FourWeekMBA, "Forward Deployed Engineer job postings grew 6.1x in 2026," Dec 2026.</li>
+      <li>Digit, FDE Opportunity Report by CyberMedia Research for Scaler (sponsored), and CIEL HR pay figures, 2026.</li>
+      <li>OpenAI careers: Forward Deployed Engineer postings, 2026.</li>
+      <li>Anthropic careers: Forward Deployed Engineer, Applied AI postings, 2026.</li>
+      <li>The Pragmatic Engineer, "What are Forward Deployed Engineers," Aug 2025; Palantir careers (Delta, Echo).</li>
+      <li>Exponent, "Forward Deployed Engineer Interview: The Definitive 2026 Guide" and "What Is a Forward Deployed Engineer?"</li>
+      <li>Glassdoor India and Levels.fyi FDE pay pages, 2026; Weekday job postings, Bengaluru, 2026.</li>
+    </ol>
+    <p class="note c">Pay and hiring figures change quickly and differ by company, city and experience; posted and self-reported figures are not offers. Independently compiled; not affiliated with any company named.</p>
+    <div style="width:0.7in;border-top:2.2pt solid #161616;margin:0.25in auto 0.18in"></div>
+    <div class="closing" style="margin-top:0">Code meets customer. <i>Ship it.</i></div>
+  </div>
+</div>
+</div>
+<footer class="foot"><span>SHUBH JAIN &middot; <svg class="x-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" fill="currentColor"/></svg>@SHUBH19</span></footer>
+</section>
+</body>
+</html>
