@@ -1,0 +1,1912 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=816">
+<title>SQL from Zero to Pro 2027</title>
+<style>
+@page{size:8.5in 11in;margin:0}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:#ececeb;color:#161616;font-family:"Liberation Serif","Times New Roman",Times,serif;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+.page{position:relative;background:#fff;width:8.5in;height:11in;margin:0 auto;break-after:page;break-inside:avoid;overflow:hidden}
+.page:last-of-type{break-after:auto}
+.inner{position:absolute;left:0.56in;right:0.56in;top:0.42in;bottom:0.52in;display:flex;flex-direction:column}
+.cover-page .inner{top:0.46in}
+.runhead{display:flex;justify-content:space-between;align-items:center;font-family:"Liberation Sans",Arial,sans-serif;font-size:7.6pt;letter-spacing:.12em;color:#4a5568;margin-bottom:0.18in;flex:none}
+.cover-bar{height:5pt;background:#161616;margin-bottom:0.2in}
+.cover-title{margin:0;font-size:35pt;line-height:1.05;font-weight:700;letter-spacing:-0.015em;color:#111}
+.cover-sub{margin:0.1in 0 0.12in;font-size:19pt;line-height:1.15;font-weight:400;font-style:italic;color:#1e3a63}
+.cover-meta{border-top:0.8pt solid #9ca3af;padding-top:0.08in;margin-bottom:0.18in;font-family:"Liberation Sans",Arial,sans-serif;font-size:7.6pt;letter-spacing:.14em;color:#4a5568;display:flex;align-items:center;gap:0.06in}
+.x-mark{display:inline-block;width:0.85em;height:0.85em;vertical-align:-0.08em;margin-right:1pt}
+.cols{display:grid;grid-template-columns:1fr 1fr;column-gap:0.36in;position:relative;flex:1;min-height:0}
+.cols::after{content:"";position:absolute;top:0;bottom:0;left:50%;width:0.8pt;background:#2d3748;transform:translateX(-0.4pt)}
+.col{min-width:0;display:flex;flex-direction:column}
+.eyebrow{font-family:"Liberation Sans",Arial,sans-serif;font-size:7.4pt;font-weight:400;letter-spacing:.16em;color:#4a5568;text-transform:uppercase;margin:0 0 0.06in}
+h2.sec{margin:0 0 0.1in;font-size:15.5pt;line-height:1.14;font-weight:700;letter-spacing:-0.01em;color:#111}
+.col > .eyebrow:not(:first-child){margin-top:0.16in}
+h3.sub{margin:0.13in 0 0.06in;font-size:11.6pt;line-height:1.2;font-weight:700;color:#111}
+p{margin:0 0 0.095in;font-size:9.6pt;line-height:1.38;color:#181818;text-align:left}
+p.tight{margin-bottom:0.07in}
+p.lead{font-size:9.7pt;line-height:1.4}
+b,strong{font-weight:700}
+.dropcap{float:left;font-weight:700;color:#111;font-size:40pt;line-height:0.78;padding:0.03in 0.08in 0 0;font-family:"Liberation Serif",Georgia,serif}
+code{font-family:"Liberation Mono","Courier New",monospace;font-size:8.4pt;background:#eef2f7;padding:0.5pt 3pt;border-radius:2pt;color:#16243b}
+pre.sql{margin:0.04in 0 0.1in;background:#eef2f8;border-left:2.4pt solid #1e3a63;padding:0.08in 0.1in;font-family:"Liberation Mono","Courier New",monospace;font-size:7.9pt;line-height:1.38;color:#1a202c;white-space:pre;overflow:hidden}
+pre.sql .kw{font-weight:700;color:#1e3a63}
+pre.sql .cm{font-style:italic;color:#64748b}
+.res-cap{font-size:8pt;font-style:italic;color:#4a5568;margin:0.02in 0 0.03in}
+table.tbl{width:100%;border-collapse:collapse;margin:0.04in 0 0.1in;font-size:8.6pt;line-height:1.32}
+table.tbl th{font-family:"Liberation Sans",Arial,sans-serif;font-size:7pt;font-weight:400;letter-spacing:.12em;text-transform:uppercase;color:#4a5568;text-align:left;padding:0.04in 0.05in 0.05in 0;border-bottom:1.1pt solid #1e293b}
+table.tbl td{padding:0.055in 0.05in 0.055in 0;border-bottom:0.5pt solid #cbd5e1;vertical-align:top}
+table.tbl.mono-tbl th{font-family:"Liberation Mono","Courier New",monospace;font-size:7.5pt;text-transform:none;letter-spacing:0;color:#334155}
+table.tbl.mono-tbl td{font-family:"Liberation Mono","Courier New",monospace;font-size:7.7pt;padding:0.04in 0.05in 0.04in 0}
+table.tbl.compact td{padding:0.04in 0.04in 0.04in 0;font-size:8.3pt}
+.box{border:0.9pt solid #2c4a70;border-radius:3.5pt;margin:0.06in 0 0.1in;overflow:hidden;background:#fff}
+.box-head{font-family:"Liberation Sans",Arial,sans-serif;font-size:6.8pt;letter-spacing:.14em;text-transform:uppercase;color:#2c4a70;padding:0.055in 0.1in;border-bottom:0.7pt solid #2c4a70;background:#fff}
+.box.try .box-head{background:#e4ebf5;color:#1e3a63;font-weight:700}
+.box.learn{padding:0.08in 0.1in}
+.box.learn .learn-head{font-family:"Liberation Sans",Arial,sans-serif;font-size:6.8pt;letter-spacing:.14em;text-transform:uppercase;color:#4a5568;margin:0 0 0.06in}
+.box-body{padding:0.075in 0.1in;font-size:8.7pt;line-height:1.36}
+.box-body p:last-child{margin-bottom:0}
+.learn-list{list-style:none;margin:0;padding:0;font-size:8.4pt;line-height:1.35}
+.learn-list li{margin-bottom:0.055in;padding-left:0.11in;text-indent:-0.11in}
+.learn-list li:last-child{margin-bottom:0}
+.learn-list .arr{color:#1e3a63;font-weight:700;margin-right:3pt}
+.learn-list em{color:#334155}
+.arrow-list{list-style:none;margin:0;padding:0;font-size:8.6pt;line-height:1.38}
+.arrow-list li{margin-bottom:0.06in;padding-left:0.16in;text-indent:-0.16in}
+.arrow-list li:last-child{margin-bottom:0}
+.arrow-list .a{color:#1e3a63;margin-right:4pt}
+.rule{background:#eef2f8;padding:0.09in 0.12in;margin:0.06in 0 0.1in}
+.rule .rk{font-family:"Liberation Sans",Arial,sans-serif;font-size:6.8pt;letter-spacing:.15em;text-transform:uppercase;color:#4a5568;margin:0 0 0.04in;display:block}
+.rule p{margin:0;font-size:9pt;line-height:1.36;font-style:italic;color:#111}
+.fig{margin:0.05in 0 0.09in;text-align:center}
+.fig svg{display:block;width:100%;height:auto;overflow:visible}
+.figcap{font-size:7.8pt;font-style:italic;color:#4a5568;margin-top:0.04in;line-height:1.3}
+.bad{color:#b91c1c;font-weight:700}
+.good{color:#1e3a63;font-weight:700}
+.qa-item{margin:0 0 0.075in;font-size:8.6pt;line-height:1.34}
+.qa-item b{color:#111}
+.chk-list{list-style:none;margin:0.06in 0 0.1in;padding:0;font-size:8.9pt;line-height:1.38}
+.chk-list li{display:flex;align-items:flex-start;gap:0.08in;margin-bottom:0.075in}
+.chk-box{flex:none;width:8.5pt;height:8.5pt;border:0.9pt solid #2c4a70;margin-top:2pt;display:inline-block}
+.rule-list{list-style:none;margin:0.06in 0 0;padding:0;font-size:8.9pt;line-height:1.4}
+.rule-list li{display:flex;gap:0.09in;margin-bottom:0.07in}
+.rule-list .rn{flex:none;width:0.18in;font-family:"Liberation Sans",Arial,sans-serif;font-weight:700;font-size:8.3pt;color:#1e3a63;text-align:right}
+.full-top{margin-bottom:0.14in;flex:none}
+footer.foot{position:absolute;left:0.56in;right:0.56in;bottom:0.24in;text-align:center;font-family:"Liberation Sans",Arial,sans-serif;font-size:7.5pt;letter-spacing:.14em;color:#4a5568}
+@media screen{body{padding:0 0 20px}.page{margin:0 auto 20px;box-shadow:0 1px 8px #0002}.guide-nav{position:sticky;top:0;z-index:100;background:rgba(249,248,242,.95);backdrop-filter:blur(6px);border-bottom:1px solid #c9cdc2;padding:10px 16px;margin-bottom:20px;font-family:Arial,"Helvetica Neue",sans-serif}.guide-nav-inner{max-width:8.5in;margin:0 auto;display:flex;align-items:center}.guide-back{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border-radius:99px;background:#152520;color:#f9f8f2;text-decoration:none;font-size:13px;font-weight:600;letter-spacing:.02em}.guide-back:hover{background:#e34a26}}
+@media print{body{background:white}.page{margin:0}.guide-nav{display:none!important}}
+</style>
+</head>
+<body>
+<nav class="guide-nav" aria-label="Guide navigation"><div class="guide-nav-inner"><a class="guide-back" href="../">&larr; All Field Guides</a></div></nav>
+<section class="page cover-page" data-page="1">
+<div class="inner">
+
+
+<div class="cover-bar"></div>
+<h1 class="cover-title">SQL from Zero to Pro 2027</h1>
+<p class="cover-sub">Learn It, Design It, Tune It, Crack It</p>
+<div class="cover-meta"><span>A WORKBOOK BY SHUBH JAIN</span><span>&middot;</span><span><svg class="x-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" fill="currentColor"/></svg>@SHUBH19</span><span>&middot;</span><span>2027 EDITION</span></div>
+<div class="cols">
+  <div class="col">
+    <p class="lead"><span class="dropcap">E</span>very app you use runs on a database, and almost every database speaks SQL. Your bank balance, your food order, your Instagram likes: each is a row in a table that someone queried with a few lines of SQL. It is over fifty years old and still everywhere.</p>
+    <p>In the 2025 Stack Overflow Developer Survey, SQL was used by 58.6% of developers, and PostgreSQL was the most used database at 55.6%, ahead of MySQL, SQLite and SQL Server. Developers, data analysts, data engineers and product managers all use it daily, and it shows up in almost every tech interview.</p>
+    <p>This workbook takes you from your first <code>SELECT</code> to the questions senior engineers get asked. It has four parts. <b>Learn It</b> covers writing queries, from filters to window functions. <b>Design It</b> covers building tables that stay clean. <b>Tune It</b> covers indexes, query plans and transactions. <b>Crack It</b> covers real analytics questions, interview patterns and a practice plan.</p>
+    <p>Every concept comes with a query, the table it returns and, where it helps, a diagram. Type every query yourself. Reading SQL is not the same as writing it.</p>
+    <div class="rule" style="margin-top:0.12in">
+      <span class="rk">HOW TO USE THIS BOOK</span>
+      <p>Install PostgreSQL (version 19 was released in November 2026) or open any online SQL playground, create the sample tables on page 2, and run each example as you read.</p>
+    </div>
+  </div>
+  <div class="col">
+    <div class="eyebrow">SECTION 01</div>
+    <h2 class="sec">What a Database Really Is</h2>
+    <p>A <b>relational database</b> stores data in <b>tables</b>. A table has named <b>columns</b>, each with a type, and any number of <b>rows</b>. One column, the <b>primary key</b>, gives every row a unique identity. Another column can hold the key of a row in a different table: that is a <b>foreign key</b>, and it is how tables relate.</p>
+    <figure class="fig">
+      <svg viewBox="0 0 340 124" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="customers table diagram">
+        <text x="2" y="12" font-family="Liberation Sans,Arial,sans-serif" font-size="8.5" font-weight="700" fill="#1e293b">customers</text>
+        <rect x="2" y="18" width="58" height="20" fill="#d8e2f0"/>
+        <rect x="2" y="72" width="336" height="17" fill="#d8e2f0"/>
+        <rect x="2" y="18" width="336" height="71" fill="none" stroke="#1e293b" stroke-width="1.4"/>
+        <line x1="2" y1="38" x2="338" y2="38" stroke="#1e293b" stroke-width="1.1"/>
+        <line x1="2" y1="55" x2="338" y2="55" stroke="#94a3b8" stroke-width="0.7"/>
+        <line x1="2" y1="72" x2="338" y2="72" stroke="#94a3b8" stroke-width="0.7"/>
+        <line x1="60" y1="18" x2="60" y2="89" stroke="#1e293b" stroke-width="0.8"/>
+        <line x1="168" y1="18" x2="168" y2="89" stroke="#1e293b" stroke-width="0.8"/>
+        <line x1="252" y1="18" x2="252" y2="89" stroke="#1e293b" stroke-width="0.8"/>
+        <g font-family="Liberation Sans,Arial,sans-serif" font-size="8" font-weight="700" fill="#1e293b" text-anchor="middle">
+          <text x="31" y="31">id</text><text x="114" y="31">name</text><text x="210" y="31">city</text><text x="295" y="31">signup</text>
+        </g>
+        <g font-family="Liberation Mono,monospace" font-size="7.6" fill="#1e293b" text-anchor="middle">
+          <text x="31" y="50">1</text><text x="114" y="50">Asha</text><text x="210" y="50">Pune</text><text x="295" y="50">2026-01-04</text>
+          <text x="31" y="67">2</text><text x="114" y="67">Ravi</text><text x="210" y="67">Delhi</text><text x="295" y="67">2026-02-11</text>
+          <text x="31" y="84">3</text><text x="114" y="84">Meera</text><text x="210" y="84">Pune</text><text x="295" y="84">2026-03-20</text>
+        </g>
+        <g font-family="Liberation Serif,serif" font-size="7.4" font-style="italic" fill="#475569">
+          <text x="2" y="104">&uarr; primary key: unique, never NULL</text>
+          <text x="338" y="104" text-anchor="end">one row = one customer &uarr;</text>
+          <text x="170" y="119" text-anchor="middle">each column has one type: integer, text, date...</text>
+        </g>
+      </svg>
+      <div class="figcap">A table: columns across the top, one row per real-world thing.</div>
+    </figure>
+    <p>SQL is <b>declarative</b>. You describe the result you want, not the steps to get it. The database's <b>query planner</b> decides how: which index to use, which table to read first, how to join. That is why one short query can scan a billion rows in seconds, and also why a small change can make it a thousand times slower. You will learn both sides.</p>
+  </div>
+</div>
+
+</div>
+<footer class="foot"><span>SHUBH JAIN &middot; <svg class="x-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" fill="currentColor"/></svg>@SHUBH19</span></footer>
+</section>
+<section class="page" data-page="2">
+<div class="inner">
+<header class="runhead"><span>SQL FROM ZERO TO PRO 2027</span><span>02 / 20</span></header>
+
+<div class="cols">
+  <div class="col">
+    <div class="eyebrow">SECTION 02</div>
+    <h2 class="sec">The Sample Database Used in This Book</h2>
+    <p>Every example uses one small online store, so you can focus on the SQL instead of new data each time. Five tables: customers place orders, each order has items, each item is a product, and employees report to managers.</p>
+    <figure class="fig">
+      <svg viewBox="0 0 340 182" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Online store ER schema diagram">
+        <g stroke="#1e293b" stroke-width="1.3">
+          <rect x="2" y="4" width="92" height="68" rx="5" fill="#fff"/>
+          <rect x="122" y="4" width="92" height="68" rx="5" fill="#dce5f3" stroke="#1e3a63" stroke-width="1.5"/>
+          <rect x="242" y="4" width="96" height="68" rx="5" fill="#fff"/>
+          <rect x="2" y="100" width="92" height="68" rx="5" fill="#fff"/>
+          <rect x="242" y="100" width="96" height="68" rx="5" fill="#fff"/>
+        </g>
+        <g font-family="Liberation Sans,Arial,sans-serif" font-size="8.2" font-weight="700" fill="#111" text-anchor="middle">
+          <text x="48" y="18">customers</text>
+          <text x="168" y="18" fill="#1e3a63">orders</text>
+          <text x="290" y="18">order_items</text>
+          <text x="48" y="114">employees</text>
+          <text x="290" y="114">products</text>
+        </g>
+        <g font-family="Liberation Mono,monospace" font-size="6.8" fill="#1e293b">
+          <text x="10" y="33">id PK</text><text x="10" y="44">name</text><text x="10" y="55">city</text><text x="10" y="65">signup_date</text>
+          <text x="130" y="33">id PK</text><text x="130" y="44">customer_id FK</text><text x="130" y="55">order_date</text><text x="130" y="65">amount, status</text>
+          <text x="250" y="33">order_id FK</text><text x="250" y="44">product_id FK</text><text x="250" y="55">qty</text>
+          <text x="10" y="129">id PK</text><text x="10" y="140">name, dept</text><text x="10" y="151">salary</text><text x="10" y="161">manager_id FK</text>
+          <text x="250" y="129">id PK</text><text x="250" y="140">name</text><text x="250" y="151">category</text><text x="250" y="161">price</text>
+        </g>
+        <g stroke="#1e293b" stroke-width="1.2" fill="none">
+          <line x1="94" y1="38" x2="122" y2="38"/>
+          <line x1="214" y1="38" x2="242" y2="38"/>
+          <line x1="290" y1="72" x2="290" y2="100"/>
+          <path d="M94 120 H112 V154 H94"/>
+        </g>
+        <g font-family="Liberation Sans,Arial,sans-serif" font-size="6.8" fill="#334155">
+          <text x="97" y="34">1</text><text x="113" y="34">N</text>
+          <text x="217" y="34">1</text><text x="233" y="34">N</text>
+          <text x="295" y="83">N</text><text x="295" y="96">1</text>
+        </g>
+        <g font-family="Liberation Serif,serif" font-size="7" font-style="italic" fill="#475569">
+          <text x="118" y="135">manager_id points</text>
+          <text x="118" y="145">to another employee</text>
+          <text x="170" y="179" text-anchor="middle">1 &mdash; N: one customer can have many orders</text>
+        </g>
+      </svg>
+      <div class="figcap">The store's schema. Lines join a foreign key (FK) to a primary key (PK).</div>
+    </figure>
+    <pre class="sql"><span class="kw">CREATE TABLE</span> customers (
+  id          <span class="kw">SERIAL PRIMARY KEY</span>,
+  name        <span class="kw">TEXT NOT NULL</span>,
+  city        <span class="kw">TEXT</span>,
+  signup_date <span class="kw">DATE NOT NULL</span>
+);
+<span class="kw">CREATE TABLE</span> orders (
+  id          <span class="kw">SERIAL PRIMARY KEY</span>,
+  customer_id <span class="kw">INT REFERENCES</span> customers(id),
+  order_date  <span class="kw">DATE NOT NULL</span>,
+  amount      <span class="kw">NUMERIC</span>(10,2) <span class="kw">NOT NULL</span>,
+  status      <span class="kw">TEXT DEFAULT</span> 'placed'
+);</pre>
+    <p>The other three tables follow the same shape. <code>REFERENCES</code> creates the foreign key: the database now refuses an order for a customer who doesn't exist.</p>
+  </div>
+  <div class="col">
+    <div class="eyebrow">SECTION 03</div>
+    <h2 class="sec">The Five Kinds of SQL</h2>
+    <table class="tbl">
+      <thead><tr><th style="width:16%">GROUP</th><th style="width:36%">WHAT IT DOES</th><th>COMMANDS</th></tr></thead>
+      <tbody>
+        <tr><td><b>DQL</b></td><td>Reads data</td><td><code>SELECT</code></td></tr>
+        <tr><td><b>DML</b></td><td>Changes rows</td><td><code>INSERT</code>, <code>UPDATE</code>, <code>DELETE</code></td></tr>
+        <tr><td><b>DDL</b></td><td>Defines structure</td><td><code>CREATE</code>, <code>ALTER</code>, <code>DROP</code></td></tr>
+        <tr><td><b>DCL</b></td><td>Controls access</td><td><code>GRANT</code>, <code>REVOKE</code></td></tr>
+        <tr><td><b>TCL</b></td><td>Groups changes safely</td><td><code>BEGIN</code>, <code>COMMIT</code>, <code>ROLLBACK</code></td></tr>
+      </tbody>
+    </table>
+    <p>Most of your time goes into <code>SELECT</code>. Interviews ask about all five, and DDL and TCL matter the day you build a real app.</p>
+    <div class="eyebrow">THE ROADMAP</div>
+    <h2 class="sec">Six Stages, Bottom to Top</h2>
+    <figure class="fig">
+      <svg viewBox="0 0 340 124" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Six stages roadmap staircase">
+        <g stroke="#1e293b" stroke-width="1.2">
+          <rect x="4" y="88" width="52" height="32" rx="4" fill="#fff"/>
+          <rect x="60" y="72" width="52" height="48" rx="4" fill="#fff"/>
+          <rect x="116" y="56" width="52" height="64" rx="4" fill="#fff"/>
+          <rect x="172" y="40" width="52" height="80" rx="4" fill="#fff"/>
+          <rect x="228" y="24" width="52" height="96" rx="4" fill="#fff"/>
+          <rect x="284" y="6" width="52" height="114" rx="4" fill="#dce5f3" stroke="#1e3a63" stroke-width="1.5"/>
+        </g>
+        <g font-family="Liberation Sans,Arial,sans-serif" text-anchor="middle" fill="#1e293b">
+          <text x="30" y="102" font-size="7.5" font-weight="700">Query</text>
+          <text x="30" y="112" font-size="6.4" fill="#475569">pp. 3&ndash;4</text>
+          <text x="86" y="86" font-size="7.5" font-weight="700">Combine</text>
+          <text x="86" y="96" font-size="6.4" fill="#475569">joins, CTEs</text>
+          <text x="86" y="105" font-size="6.4" fill="#475569">pp. 5&ndash;6</text>
+          <text x="142" y="70" font-size="7.5" font-weight="700">Analyse</text>
+          <text x="142" y="80" font-size="6.4" fill="#475569">windows</text>
+          <text x="142" y="89" font-size="6.4" fill="#475569">pp. 7&ndash;8</text>
+          <text x="198" y="54" font-size="7.5" font-weight="700">Design</text>
+          <text x="198" y="64" font-size="6.4" fill="#475569">tables, keys</text>
+          <text x="198" y="73" font-size="6.4" fill="#475569">pp. 9&ndash;10</text>
+          <text x="254" y="38" font-size="7.5" font-weight="700">Tune</text>
+          <text x="254" y="48" font-size="6.4" fill="#475569">indexes, plans</text>
+          <text x="254" y="57" font-size="6.4" fill="#475569">pp. 11&ndash;13</text>
+          <text x="310" y="21" font-size="7.5" font-weight="700" fill="#1e3a63">Crack</text>
+          <text x="310" y="31" font-size="6.4" fill="#334155">analytics,</text>
+          <text x="310" y="40" font-size="6.4" fill="#334155">interviews</text>
+          <text x="310" y="49" font-size="6.4" fill="#334155">pp. 14&ndash;18</text>
+        </g>
+      </svg>
+      <div class="figcap">Each stage stands on the one below. The shaded step is the goal.</div>
+    </figure>
+    <div class="box learn">
+      <div class="learn-head">LEARN FROM &middot; GETTING STARTED</div>
+      <ul class="learn-list">
+        <li><span class="arr">&rsaquo;</span><b>SQLBolt</b> &mdash; free, in the browser &middot; <em>18 short interactive lessons, zero setup</em></li>
+        <li><span class="arr">&rsaquo;</span><b>freeCodeCamp.org</b> &mdash; YouTube &middot; <em>full beginner SQL courses with setup</em></li>
+        <li><span class="arr">&rsaquo;</span><b>Learning SQL</b> by Alan Beaulieu (3rd ed.) &middot; <em>one compact pass through the whole language</em></li>
+      </ul>
+    </div>
+    <div class="box try">
+      <div class="box-head">TRY IT &middot; SET UP YOUR LAB</div>
+      <div class="box-body">Create all five tables and add 5&ndash;10 rows to each, including a customer with no orders, an order with no city, and two employees with the same salary. Those awkward rows are exactly what later examples test.</div>
+    </div>
+  </div>
+</div>
+
+</div>
+<footer class="foot"><span>SHUBH JAIN &middot; <svg class="x-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" fill="currentColor"/></svg>@SHUBH19</span></footer>
+</section>
+<section class="page" data-page="3">
+<div class="inner">
+<header class="runhead"><span>SQL FROM ZERO TO PRO 2027</span><span>03 / 20</span></header>
+
+<div class="cols">
+  <div class="col">
+    <div class="eyebrow">STAGE 1 &middot; SECTION 04</div>
+    <h2 class="sec">Your First Queries</h2>
+    <p>Every read starts with two words: <code>SELECT</code> the columns you want, <code>FROM</code> the table they live in. Then you narrow the rows with <code>WHERE</code>, sort with <code>ORDER BY</code> and cut the list with <code>LIMIT</code>.</p>
+    <pre class="sql"><span class="kw">SELECT</span> name, city
+<span class="kw">FROM</span>   customers
+<span class="kw">WHERE</span>  city = 'Pune'
+<span class="kw">ORDER BY</span> signup_date <span class="kw">DESC</span>
+<span class="kw">LIMIT</span>  2;</pre>
+    <div class="res-cap">Result: the two newest customers in Pune</div>
+    <table class="tbl mono-tbl">
+      <thead><tr><th>name</th><th>city</th></tr></thead>
+      <tbody>
+        <tr><td>Meera</td><td>Pune</td></tr>
+        <tr><td>Asha</td><td>Pune</td></tr>
+      </tbody>
+    </table>
+    <h3 class="sub">Filtering Rows</h3>
+    <table class="tbl">
+      <thead><tr><th style="width:28%">OPERATOR</th><th>EXAMPLE</th></tr></thead>
+      <tbody>
+        <tr><td>Compare</td><td><code>amount &gt;= 500</code></td></tr>
+        <tr><td>List</td><td><code>status IN ('paid','shipped')</code></td></tr>
+        <tr><td>Range</td><td><code>amount BETWEEN 100 AND 500</code></td></tr>
+        <tr><td>Pattern</td><td><code>name LIKE 'A%'</code> (% = any text)</td></tr>
+        <tr><td>Missing</td><td><code>city IS NULL</code></td></tr>
+      </tbody>
+    </table>
+    <p>Join conditions with <code>AND</code> / <code>OR</code>. <code>BETWEEN</code> includes both ends; <code>ILIKE</code> ignores case in PostgreSQL; <code>DISTINCT</code> drops duplicate rows.</p>
+    <h3 class="sub">CASE: If-Else Inside a Query</h3>
+    <pre class="sql"><span class="kw">SELECT</span> id, amount,
+  <span class="kw">CASE WHEN</span> amount &gt;= 1000 <span class="kw">THEN</span> 'big'
+       <span class="kw">WHEN</span> amount &gt;= 300  <span class="kw">THEN</span> 'medium'
+       <span class="kw">ELSE</span> 'small' <span class="kw">END AS</span> size
+<span class="kw">FROM</span> orders;</pre>
+    <p><code>AS</code> names the new column (an alias). <code>CASE</code> powers labels, buckets and pivots.</p>
+  </div>
+  <div class="col">
+    <div class="eyebrow">SECTION 05</div>
+    <h2 class="sec">NULL: The Value That Isn't There</h2>
+    <p><code>NULL</code> means <b>unknown</b>, not zero or empty text. Comparing with an unknown gives unknown, so SQL has <b>three-valued logic</b>. <code>WHERE</code> keeps a row only when the condition is TRUE.</p>
+    <figure class="fig">
+      <svg viewBox="0 0 340 82" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Three-valued logic AND and OR truth tables">
+        <g font-family="Liberation Mono,monospace" font-size="8.2" fill="#1e293b">
+          <text x="6" y="12" fill="#475569">AND</text><text x="64" y="12">T</text><text x="102" y="12">F</text><text x="140" y="12">?</text>
+          <text x="180" y="12" fill="#475569">OR</text><text x="234" y="12">T</text><text x="274" y="12">F</text><text x="312" y="12">?</text>
+        </g>
+        <line x1="2" y1="17" x2="162" y2="17" stroke="#1e293b" stroke-width="1.1"/>
+        <line x1="176" y1="17" x2="338" y2="17" stroke="#1e293b" stroke-width="1.1"/>
+        <line x1="2" y1="36" x2="162" y2="36" stroke="#cbd5e1" stroke-width="0.7"/>
+        <line x1="2" y1="55" x2="162" y2="55" stroke="#cbd5e1" stroke-width="0.7"/>
+        <line x1="2" y1="74" x2="162" y2="74" stroke="#cbd5e1" stroke-width="0.7"/>
+        <line x1="176" y1="36" x2="338" y2="36" stroke="#cbd5e1" stroke-width="0.7"/>
+        <line x1="176" y1="55" x2="338" y2="55" stroke="#cbd5e1" stroke-width="0.7"/>
+        <line x1="176" y1="74" x2="338" y2="74" stroke="#cbd5e1" stroke-width="0.7"/>
+        <g font-family="Liberation Mono,monospace" font-size="8.2" fill="#1e293b">
+          <text x="6" y="30">T</text><text x="64" y="30">T</text><text x="102" y="30">F</text><text x="140" y="30">?</text>
+          <text x="6" y="49">F</text><text x="64" y="49">F</text><text x="102" y="49">F</text><text x="140" y="49" font-weight="700">F</text>
+          <text x="6" y="68">?</text><text x="64" y="68">?</text><text x="102" y="68" font-weight="700">F</text><text x="140" y="68">?</text>
+          <text x="180" y="30">T</text><text x="234" y="30">T</text><text x="274" y="30">T</text><text x="312" y="30" font-weight="700">T</text>
+          <text x="180" y="49">F</text><text x="234" y="49">T</text><text x="274" y="49">F</text><text x="312" y="49">?</text>
+          <text x="180" y="68">?</text><text x="234" y="68" font-weight="700">T</text><text x="274" y="68">?</text><text x="312" y="68">?</text>
+        </g>
+      </svg>
+      <div class="figcap">? = UNKNOWN. It only disappears when the answer is certain either way: FALSE AND anything is FALSE, TRUE OR anything is TRUE.</div>
+    </figure>
+    <p>So <code>WHERE city = NULL</code> never matches anything: always write <code>IS NULL</code> or <code>IS NOT NULL</code>. Aggregates skip NULLs, so <code>AVG(amount)</code> ignores missing amounts. <code>COALESCE(city, 'Unknown')</code> swaps a NULL for a default.</p>
+    <p>Picture a report written as <code>WHERE city &lt;&gt; 'Pune'</code>: customers with no city silently vanish. Use <code>city IS DISTINCT FROM 'Pune'</code> to keep them.</p>
+    <div class="rule">
+      <span class="rk">RULE</span>
+      <p>Every time you write a condition, ask: what happens to the rows where this column is NULL?</p>
+    </div>
+    <div class="box learn">
+      <div class="learn-head">LEARN FROM &middot; STAGE 1</div>
+      <ul class="learn-list">
+        <li><span class="arr">&rsaquo;</span><b>SQLBolt</b> lessons 1&ndash;12 &middot; <em>queries, filters, sorting, NULLs</em></li>
+        <li><span class="arr">&rsaquo;</span><b>Alex The Analyst</b> &mdash; YouTube &middot; <em>beginner SQL series for data work</em></li>
+        <li><span class="arr">&rsaquo;</span><b>DataLemur SQL Tutorial</b> &mdash; free &middot; <em>short lessons with in-browser practice</em></li>
+      </ul>
+    </div>
+    <div class="box try">
+      <div class="box-head">TRY IT</div>
+      <div class="box-body">List orders over 500 that are not yet shipped, newest first. Then count how many customers have no city.</div>
+    </div>
+  </div>
+</div>
+
+</div>
+<footer class="foot"><span>SHUBH JAIN &middot; <svg class="x-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" fill="currentColor"/></svg>@SHUBH19</span></footer>
+</section>
+<section class="page" data-page="4">
+<div class="inner">
+<header class="runhead"><span>SQL FROM ZERO TO PRO 2027</span><span>04 / 20</span></header>
+
+<div class="cols">
+  <div class="col">
+    <div class="eyebrow">STAGE 1 &middot; SECTION 06</div>
+    <h2 class="sec">The Order SQL Really Runs In</h2>
+    <p>You write <code>SELECT</code> first, but the database runs it almost last. This one diagram explains most beginner errors, like why you can't use a column alias in <code>WHERE</code> but you can in <code>ORDER BY</code>.</p>
+    <figure class="fig">
+      <svg viewBox="0 0 340 232" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Logical execution order of a SQL query">
+        <defs><marker id="arr4" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#1e293b"/></marker></defs>
+        <text x="42" y="18" font-family="Liberation Sans,Arial,sans-serif" font-size="8" fill="#475569">1</text>
+            <rect x="58" y="4" width="114" height="21" rx="4" fill="#fff" stroke="#1e293b" stroke-width="1.2"/>
+            <text x="115" y="17.5" font-family="Liberation Mono,monospace" font-size="7.6" font-weight="700" fill="#1e293b" text-anchor="middle">FROM / JOIN</text>
+            <text x="184" y="17.5" font-family="Liberation Serif,serif" font-size="8.2" font-style="italic" fill="#475569">pick tables, match rows</text>
+            <line x1="115" y1="25" x2="115" y2="31.5" stroke="#1e293b" stroke-width="1.1" marker-end="url(#arr4)"/><text x="42" y="46.5" font-family="Liberation Sans,Arial,sans-serif" font-size="8" fill="#475569">2</text>
+            <rect x="58" y="32.5" width="114" height="21" rx="4" fill="#fff" stroke="#1e293b" stroke-width="1.2"/>
+            <text x="115" y="46" font-family="Liberation Mono,monospace" font-size="7.6" font-weight="700" fill="#1e293b" text-anchor="middle">WHERE</text>
+            <text x="184" y="46" font-family="Liberation Serif,serif" font-size="8.2" font-style="italic" fill="#475569">drop rows (no aggregates)</text>
+            <line x1="115" y1="53.5" x2="115" y2="60" stroke="#1e293b" stroke-width="1.1" marker-end="url(#arr4)"/><text x="42" y="75" font-family="Liberation Sans,Arial,sans-serif" font-size="8" fill="#475569">3</text>
+            <rect x="58" y="61" width="114" height="21" rx="4" fill="#fff" stroke="#1e293b" stroke-width="1.2"/>
+            <text x="115" y="74.5" font-family="Liberation Mono,monospace" font-size="7.6" font-weight="700" fill="#1e293b" text-anchor="middle">GROUP BY</text>
+            <text x="184" y="74.5" font-family="Liberation Serif,serif" font-size="8.2" font-style="italic" fill="#475569">make one bucket per group</text>
+            <line x1="115" y1="82" x2="115" y2="88.5" stroke="#1e293b" stroke-width="1.1" marker-end="url(#arr4)"/><text x="42" y="103.5" font-family="Liberation Sans,Arial,sans-serif" font-size="8" fill="#475569">4</text>
+            <rect x="58" y="89.5" width="114" height="21" rx="4" fill="#fff" stroke="#1e293b" stroke-width="1.2"/>
+            <text x="115" y="103" font-family="Liberation Mono,monospace" font-size="7.6" font-weight="700" fill="#1e293b" text-anchor="middle">HAVING</text>
+            <text x="184" y="103" font-family="Liberation Serif,serif" font-size="8.2" font-style="italic" fill="#475569">drop whole groups</text>
+            <line x1="115" y1="110.5" x2="115" y2="117" stroke="#1e293b" stroke-width="1.1" marker-end="url(#arr4)"/><text x="42" y="132" font-family="Liberation Sans,Arial,sans-serif" font-size="8" fill="#475569">5</text>
+            <rect x="58" y="118" width="114" height="21" rx="4" fill="#dce5f3" stroke="#1e3a63" stroke-width="1.5"/>
+            <text x="115" y="131.5" font-family="Liberation Mono,monospace" font-size="7.6" font-weight="700" fill="#1e3a63" text-anchor="middle">SELECT</text>
+            <text x="184" y="131.5" font-family="Liberation Serif,serif" font-size="8.2" font-style="italic" fill="#475569">compute columns, aliases</text>
+            <line x1="115" y1="139" x2="115" y2="145.5" stroke="#1e293b" stroke-width="1.1" marker-end="url(#arr4)"/><text x="42" y="160.5" font-family="Liberation Sans,Arial,sans-serif" font-size="8" fill="#475569">6</text>
+            <rect x="58" y="146.5" width="114" height="21" rx="4" fill="#fff" stroke="#1e293b" stroke-width="1.2"/>
+            <text x="115" y="160" font-family="Liberation Mono,monospace" font-size="7.6" font-weight="700" fill="#1e293b" text-anchor="middle">DISTINCT</text>
+            <text x="184" y="160" font-family="Liberation Serif,serif" font-size="8.2" font-style="italic" fill="#475569">remove duplicates</text>
+            <line x1="115" y1="167.5" x2="115" y2="174" stroke="#1e293b" stroke-width="1.1" marker-end="url(#arr4)"/><text x="42" y="189" font-family="Liberation Sans,Arial,sans-serif" font-size="8" fill="#475569">7</text>
+            <rect x="58" y="175" width="114" height="21" rx="4" fill="#fff" stroke="#1e293b" stroke-width="1.2"/>
+            <text x="115" y="188.5" font-family="Liberation Mono,monospace" font-size="7.6" font-weight="700" fill="#1e293b" text-anchor="middle">ORDER BY</text>
+            <text x="184" y="188.5" font-family="Liberation Serif,serif" font-size="8.2" font-style="italic" fill="#475569">sort (aliases work)</text>
+            <line x1="115" y1="196" x2="115" y2="202.5" stroke="#1e293b" stroke-width="1.1" marker-end="url(#arr4)"/><text x="42" y="217.5" font-family="Liberation Sans,Arial,sans-serif" font-size="8" fill="#475569">8</text>
+            <rect x="58" y="203.5" width="114" height="21" rx="4" fill="#fff" stroke="#1e293b" stroke-width="1.2"/>
+            <text x="115" y="217" font-family="Liberation Mono,monospace" font-size="7.6" font-weight="700" fill="#1e293b" text-anchor="middle">LIMIT</text>
+            <text x="184" y="217" font-family="Liberation Serif,serif" font-size="8.2" font-style="italic" fill="#475569">keep the first N</text>
+            
+      </svg>
+      <div class="figcap">Logical order of a query. The planner may reorder work, but results always follow this.</div>
+    </figure>
+    <p>Two lessons fall out of it. <b>WHERE</b> filters rows before grouping, so it can't see <code>SUM()</code> or <code>COUNT()</code>; <b>HAVING</b> filters groups after. And an alias made in <code>SELECT</code> (step 5) doesn't exist yet in <code>WHERE</code> (step 2).</p>
+    <div class="eyebrow">SECTION 07</div>
+    <h2 class="sec">Aggregates and GROUP BY</h2>
+    <p>Aggregate functions turn many rows into one value: <code>COUNT</code>, <code>SUM</code>, <code>AVG</code>, <code>MIN</code>, <code>MAX</code>. <code>GROUP BY</code> makes one bucket per value and runs the aggregate inside each bucket.</p>
+    <figure class="fig">
+      <svg viewBox="0 0 340 106" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="GROUP BY collapsing rows into buckets and summing">
+        <defs><marker id="arr4b" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#1e293b"/></marker></defs>
+        <text x="50" y="10" font-family="Liberation Serif,serif" font-size="8" font-style="italic" fill="#475569" text-anchor="middle">orders (rows)</text>
+        <rect x="4" y="16" width="92" height="17" fill="#dce5f3" stroke="#1e293b" stroke-width="1"/>
+            <text x="50" y="27.5" font-family="Liberation Mono,monospace" font-size="7.4" fill="#1e293b" text-anchor="middle">cust 1 · 400</text><rect x="4" y="33" width="92" height="17" fill="#fff" stroke="#1e293b" stroke-width="1"/>
+            <text x="50" y="44.5" font-family="Liberation Mono,monospace" font-size="7.4" fill="#1e293b" text-anchor="middle">cust 2 · 250</text><rect x="4" y="50" width="92" height="17" fill="#dce5f3" stroke="#1e293b" stroke-width="1"/>
+            <text x="50" y="61.5" font-family="Liberation Mono,monospace" font-size="7.4" fill="#1e293b" text-anchor="middle">cust 1 · 900</text><rect x="4" y="67" width="92" height="17" fill="#fff" stroke="#1e293b" stroke-width="1"/>
+            <text x="50" y="78.5" font-family="Liberation Mono,monospace" font-size="7.4" fill="#1e293b" text-anchor="middle">cust 2 · 150</text><rect x="4" y="84" width="92" height="17" fill="#dce5f3" stroke="#1e293b" stroke-width="1"/>
+            <text x="50" y="95.5" font-family="Liberation Mono,monospace" font-size="7.4" fill="#1e293b" text-anchor="middle">cust 1 · 100</text>
+        <line x1="100" y1="58" x2="138" y2="58" stroke="#1e293b" stroke-width="1.2" marker-end="url(#arr4b)"/>
+        <text x="119" y="52" font-family="Liberation Serif,serif" font-size="7.5" font-style="italic" fill="#475569" text-anchor="middle">group</text>
+        <rect x="144" y="16" width="84" height="38" rx="5" fill="#dce5f3" stroke="#1e3a63" stroke-width="1.3"/>
+        <text x="186" y="31" font-family="Liberation Mono,monospace" font-size="7.6" font-weight="700" fill="#1e3a63" text-anchor="middle">cust 1</text>
+        <text x="186" y="44" font-family="Liberation Mono,monospace" font-size="7.2" fill="#1e293b" text-anchor="middle">400  900  100</text>
+        <rect x="144" y="62" width="84" height="38" rx="5" fill="#fff" stroke="#1e293b" stroke-width="1.2"/>
+        <text x="186" y="77" font-family="Liberation Mono,monospace" font-size="7.6" font-weight="700" fill="#1e293b" text-anchor="middle">cust 2</text>
+        <text x="186" y="90" font-family="Liberation Mono,monospace" font-size="7.2" fill="#1e293b" text-anchor="middle">250  150</text>
+        <line x1="232" y1="58" x2="270" y2="58" stroke="#1e293b" stroke-width="1.2" marker-end="url(#arr4b)"/>
+        <text x="251" y="52" font-family="Liberation Sans,Arial,sans-serif" font-size="7.5" font-weight="700" fill="#475569" text-anchor="middle">SUM</text>
+        <rect x="276" y="26" width="60" height="20" rx="4" fill="#fff" stroke="#1e293b" stroke-width="1.2"/>
+        <text x="306" y="39" font-family="Liberation Mono,monospace" font-size="7.4" fill="#1e293b" text-anchor="middle">1 · 1400</text>
+        <rect x="276" y="72" width="60" height="20" rx="4" fill="#fff" stroke="#1e293b" stroke-width="1.2"/>
+        <text x="306" y="85" font-family="Liberation Mono,monospace" font-size="7.4" fill="#1e293b" text-anchor="middle">2 · 400</text>
+      </svg>
+      <div class="figcap">GROUP BY collapses many rows into one row per group.</div>
+    </figure>
+  </div>
+  <div class="col">
+    <pre class="sql"><span class="kw">SELECT</span> customer_id,
+       <span class="kw">COUNT</span>(*)    <span class="kw">AS</span> orders,
+       <span class="kw">SUM</span>(amount) <span class="kw">AS</span> spent
+<span class="kw">FROM</span>   orders
+<span class="kw">WHERE</span>  status &lt;&gt; 'cancelled'
+<span class="kw">GROUP BY</span> customer_id
+<span class="kw">HAVING</span> <span class="kw">SUM</span>(amount) &gt; 1000
+<span class="kw">ORDER BY</span> spent <span class="kw">DESC</span>;</pre>
+    <div class="res-cap">Result: customers who spent over 1,000</div>
+    <table class="tbl mono-tbl">
+      <thead><tr><th>customer_id</th><th>orders</th><th>spent</th></tr></thead>
+      <tbody><tr><td>1</td><td>3</td><td>1400.00</td></tr></tbody>
+    </table>
+    <p><b>The golden rule:</b> every column in <code>SELECT</code> must be either inside an aggregate or listed in <code>GROUP BY</code>. Otherwise the database doesn't know which value from the bucket to show.</p>
+    <table class="tbl">
+      <thead><tr><th style="width:48%">EXPRESSION</th><th>COUNTS</th></tr></thead>
+      <tbody>
+        <tr><td><code>COUNT(*)</code></td><td>every row, NULLs included</td></tr>
+        <tr><td><code>COUNT(city)</code></td><td>rows where city is not NULL</td></tr>
+        <tr><td><code>COUNT(DISTINCT city)</code></td><td>different non-NULL cities</td></tr>
+      </tbody>
+    </table>
+    <div class="rule">
+      <span class="rk">RULE</span>
+      <p>Filter rows with WHERE, filter groups with HAVING. If it has an aggregate in it, it belongs in HAVING.</p>
+    </div>
+    <div class="box">
+      <div class="box-head">TRAP &middot; "MUST APPEAR IN GROUP BY"</div>
+      <div class="box-body"><code>SELECT city, name, COUNT(*) FROM customers GROUP BY city</code> fails in PostgreSQL: which <code>name</code> should a city of three people show? Add it to <code>GROUP BY</code>, or aggregate it, e.g. <code>STRING_AGG(name, ', ')</code>. Some MySQL settings silently pick one; never rely on that.</div>
+    </div>
+    <div class="box">
+      <div class="box-head">NOTE &middot; DISTINCT OR GROUP BY?</div>
+      <div class="box-body"><code>SELECT DISTINCT city</code> and <code>GROUP BY city</code> give the same list. Use <code>GROUP BY</code> when you also need a count or sum per value.</div>
+    </div>
+    <div class="box try">
+      <div class="box-head">TRY IT</div>
+      <div class="box-body">For each city, show the number of customers and the date of the first signup. Keep only cities with at least two customers.</div>
+    </div>
+  </div>
+</div>
+
+</div>
+<footer class="foot"><span>SHUBH JAIN &middot; <svg class="x-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" fill="currentColor"/></svg>@SHUBH19</span></footer>
+</section>
+<section class="page" data-page="5">
+<div class="inner">
+<header class="runhead"><span>SQL FROM ZERO TO PRO 2027</span><span>05 / 20</span></header>
+
+<div class="cols">
+  <div class="col">
+    <div class="eyebrow">STAGE 2 &middot; SECTION 08</div>
+    <h2 class="sec">Joins: Combining Tables</h2>
+    <p>A <b>join</b> puts rows from two tables side by side wherever a condition matches, usually a foreign key equal to a primary key. Venn diagrams are the usual picture, but they mislead: a join matches <b>rows</b>, and one row can match many.</p>
+    <figure class="fig">
+      <svg viewBox="0 0 340 156" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Row-matching join diagram">
+        <text x="48" y="10" font-family="Liberation Sans,Arial,sans-serif" font-size="8" font-weight="700" fill="#1e293b" text-anchor="middle">customers</text>
+        <text x="290" y="10" font-family="Liberation Sans,Arial,sans-serif" font-size="8" font-weight="700" fill="#1e293b" text-anchor="middle">orders</text>
+        <rect x="4" y="16" width="90" height="19" fill="#fff" stroke="#1e293b" stroke-width="1.2"/>
+        <text x="49" y="29" font-family="Liberation Mono,monospace" font-size="7.6" fill="#1e293b" text-anchor="middle">1 Asha</text>
+        <rect x="4" y="39" width="90" height="19" fill="#dce5f3" stroke="#1e3a63" stroke-width="1.4"/>
+        <text x="49" y="52" font-family="Liberation Mono,monospace" font-size="7.6" fill="#1e3a63" text-anchor="middle">2 Ravi</text>
+        <rect x="4" y="62" width="90" height="19" fill="#fff" stroke="#1e293b" stroke-width="1.2"/>
+        <text x="49" y="75" font-family="Liberation Mono,monospace" font-size="7.6" fill="#1e293b" text-anchor="middle">3 Meera</text>
+        <rect x="244" y="16" width="92" height="19" fill="#fff" stroke="#1e293b" stroke-width="1.2"/>
+        <text x="290" y="29" font-family="Liberation Mono,monospace" font-size="7.6" fill="#1e293b" text-anchor="middle">101 · cust 1</text>
+        <rect x="244" y="39" width="92" height="19" fill="#fff" stroke="#1e293b" stroke-width="1.2"/>
+        <text x="290" y="52" font-family="Liberation Mono,monospace" font-size="7.6" fill="#1e293b" text-anchor="middle">102 · cust 1</text>
+        <rect x="244" y="62" width="92" height="19" fill="#fff" stroke="#1e293b" stroke-width="1.2"/>
+        <text x="290" y="75" font-family="Liberation Mono,monospace" font-size="7.6" fill="#1e293b" text-anchor="middle">103 · cust 3</text>
+        <rect x="244" y="85" width="92" height="19" fill="#dce5f3" stroke="#1e3a63" stroke-width="1.4"/>
+        <text x="290" y="98" font-family="Liberation Mono,monospace" font-size="7.6" fill="#1e3a63" text-anchor="middle">104 · cust 9</text>
+        <g stroke="#1e293b" stroke-width="1.2">
+          <line x1="94" y1="25" x2="244" y2="25"/>
+          <line x1="94" y1="25" x2="244" y2="48"/>
+          <line x1="94" y1="71" x2="244" y2="71"/>
+        </g>
+        <g font-family="Liberation Sans,Arial,sans-serif" font-size="7.2" fill="#1e293b">
+          <text x="4" y="121" font-weight="700">INNER JOIN &rarr; 3 rows</text>
+          <text x="4" y="131" fill="#475569">Asha+101, Asha+102, Meera+103</text>
+          <text x="4" y="144" font-weight="700">LEFT JOIN &rarr; 4 rows</text>
+          <text x="4" y="154" fill="#475569">the 3 above + Ravi with NULLs</text>
+          <text x="336" y="121" font-weight="700" text-anchor="end">FULL JOIN &rarr; 5 rows</text>
+          <text x="336" y="131" fill="#475569" text-anchor="end">LEFT result + order 104</text>
+          <text x="336" y="141" fill="#475569" text-anchor="end">with NULL customer</text>
+        </g>
+      </svg>
+      <div class="figcap">Lines are matches. Shaded rows have no partner: Ravi has no orders, order 104 has no customer.</div>
+    </figure>
+    <pre class="sql"><span class="kw">SELECT</span> c.name, o.id <span class="kw">AS</span> order_id
+<span class="kw">FROM</span>   customers c
+<span class="kw">LEFT JOIN</span> orders o
+       <span class="kw">ON</span> o.customer_id = c.id;</pre>
+    <div class="res-cap">Result: Asha 101, Asha 102, Meera 103, Ravi NULL.</div>
+    <table class="tbl compact">
+      <thead><tr><th style="width:20%">JOIN</th><th>KEEPS</th></tr></thead>
+      <tbody>
+        <tr><td><b>INNER</b></td><td>Only rows that match on both sides</td></tr>
+        <tr><td><b>LEFT</b></td><td>Every left row; NULLs where no match</td></tr>
+        <tr><td><b>RIGHT</b></td><td>Every right row (just swap tables and use LEFT)</td></tr>
+        <tr><td><b>FULL</b></td><td>Everything from both sides</td></tr>
+        <tr><td><b>CROSS</b></td><td>Every pair: rows &times; rows, no condition</td></tr>
+        <tr><td><b>SELF</b></td><td>A table joined to itself, with two aliases</td></tr>
+      </tbody>
+    </table>
+    <div class="box learn">
+      <div class="learn-head">LEARN FROM &middot; JOINS</div>
+      <ul class="learn-list">
+        <li><span class="arr">&rsaquo;</span><b>SQLZoo</b> &mdash; JOIN tutorials &middot; <em>free, graded exercises on real data</em></li>
+        <li><span class="arr">&rsaquo;</span><b>techTFQ</b> &mdash; YouTube &middot; <em>joins explained with practice queries</em></li>
+        <li><span class="arr">&rsaquo;</span><b>LeetCode Top SQL 50</b> &mdash; "Basic Joins" set &middot; <em>interview-style join drills</em></li>
+      </ul>
+    </div>
+  </div>
+  <div class="col">
+    <div class="eyebrow">SECTION 09</div>
+    <h2 class="sec">Three Join Patterns to Know Cold</h2>
+    <p><b>1. Anti-join:</b> customers who never ordered.</p>
+    <pre class="sql"><span class="kw">SELECT</span> c.name
+<span class="kw">FROM</span>   customers c
+<span class="kw">LEFT JOIN</span> orders o <span class="kw">ON</span> o.customer_id = c.id
+<span class="kw">WHERE</span>  o.id <span class="kw">IS NULL</span>;  <span class="cm">-- Ravi</span></pre>
+    <p><b>2. Self join:</b> each employee's <code>manager_id</code> is another employee's <code>id</code>.</p>
+    <pre class="sql"><span class="kw">SELECT</span> e.name <span class="kw">AS</span> employee,
+       m.name <span class="kw">AS</span> manager
+<span class="kw">FROM</span>   employees e
+<span class="kw">LEFT JOIN</span> employees m
+       <span class="kw">ON</span> m.id = e.manager_id;</pre>
+    <p><b>3. Many tables:</b> one hop per <code>JOIN</code>. Watch for <b>row explosion</b>: summing <code>orders.amount</code> after joining items counts each order once per item.</p>
+    <pre class="sql"><span class="kw">SELECT</span> c.name, p.name <span class="kw">AS</span> product, i.qty
+<span class="kw">FROM</span> customers c
+<span class="kw">JOIN</span> orders o      <span class="kw">ON</span> o.customer_id = c.id
+<span class="kw">JOIN</span> order_items i <span class="kw">ON</span> i.order_id = o.id
+<span class="kw">JOIN</span> products p    <span class="kw">ON</span> p.id = i.product_id;</pre>
+    <div class="box">
+      <div class="box-head">TRAP &middot; LEFT JOIN THAT TURNS INNER</div>
+      <div class="box-body"><code>LEFT JOIN orders o ON ... WHERE o.status = 'paid'</code> removes every customer without orders, because their <code>o.status</code> is NULL. Put the filter in the ON clause instead: <code>ON o.customer_id = c.id AND o.status = 'paid'</code>.</div>
+    </div>
+    <div class="rule">
+      <span class="rk">RULE</span>
+      <p>Before every join, say out loud: one-to-one, one-to-many or many-to-many? That tells you how many rows to expect.</p>
+    </div>
+  </div>
+</div>
+
+</div>
+<footer class="foot"><span>SHUBH JAIN &middot; <svg class="x-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" fill="currentColor"/></svg>@SHUBH19</span></footer>
+</section>
+<section class="page" data-page="6">
+<div class="inner">
+<header class="runhead"><span>SQL FROM ZERO TO PRO 2027</span><span>06 / 20</span></header>
+
+<div class="cols">
+  <div class="col">
+    <div class="eyebrow">STAGE 2 &middot; SECTION 10</div>
+    <h2 class="sec">Subqueries: A Query Inside a Query</h2>
+    <p>A <b>subquery</b> is a <code>SELECT</code> in brackets, used where a value, a list or a table is expected. There are three kinds, and interviewers love asking you to tell them apart.</p>
+    <p><b>Scalar:</b> returns one value. Orders above the average order:</p>
+    <pre class="sql"><span class="kw">SELECT</span> id, amount
+<span class="kw">FROM</span>   orders
+<span class="kw">WHERE</span>  amount &gt; (<span class="kw">SELECT</span> <span class="kw">AVG</span>(amount)
+                 <span class="kw">FROM</span> orders);</pre>
+    <p><b>List:</b> returns one column of values, used with <code>IN</code>. Customers who bought something in the Books category:</p>
+    <pre class="sql"><span class="kw">SELECT</span> name <span class="kw">FROM</span> customers
+<span class="kw">WHERE</span> id <span class="kw">IN</span> (
+  <span class="kw">SELECT</span> o.customer_id
+  <span class="kw">FROM</span> orders o
+  <span class="kw">JOIN</span> order_items i <span class="kw">ON</span> i.order_id = o.id
+  <span class="kw">JOIN</span> products p <span class="kw">ON</span> p.id = i.product_id
+  <span class="kw">WHERE</span> p.category = 'Books');</pre>
+    <p><b>Correlated:</b> refers to the outer row, so it runs once per row. Each customer's latest order date:</p>
+    <pre class="sql"><span class="kw">SELECT</span> c.name,
+  (<span class="kw">SELECT</span> <span class="kw">MAX</span>(o.order_date)
+   <span class="kw">FROM</span> orders o
+   <span class="kw">WHERE</span> o.customer_id = c.id) <span class="kw">AS</span> last_order
+<span class="kw">FROM</span> customers c;</pre>
+    <div class="box">
+      <div class="box-head">TRAP &middot; NOT IN AND NULL</div>
+      <div class="box-body">If the subquery list contains even one NULL, <code>x NOT IN (...)</code> returns no rows at all, because "x is not equal to unknown" is unknown. Use <code>NOT EXISTS</code> for "has no match": it handles NULLs correctly.</div>
+    </div>
+    <pre class="sql"><span class="kw">SELECT</span> c.name <span class="kw">FROM</span> customers c
+<span class="kw">WHERE NOT EXISTS</span> (
+  <span class="kw">SELECT</span> 1 <span class="kw">FROM</span> orders o
+  <span class="kw">WHERE</span> o.customer_id = c.id);</pre>
+  </div>
+  <div class="col">
+    <div class="eyebrow">SECTION 11</div>
+    <h2 class="sec">CTEs: Name Each Step</h2>
+    <p>A <b>common table expression</b> (CTE) gives a subquery a name with <code>WITH</code>, so a long query reads top to bottom like a recipe. Use one whenever a query needs more than one step.</p>
+    <figure class="fig">
+      <svg viewBox="0 0 340 50" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="CTE pipeline paid to totals to final">
+        <defs><marker id="arr6" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#1e293b"/></marker></defs>
+        <rect x="4" y="6" width="94" height="38" rx="5" fill="#fff" stroke="#1e293b" stroke-width="1.3"/>
+        <text x="51" y="21" font-family="Liberation Sans,Arial,sans-serif" font-size="8.2" font-weight="700" fill="#1e293b" text-anchor="middle">paid</text>
+        <text x="51" y="34" font-family="Liberation Serif,serif" font-size="7.4" font-style="italic" fill="#475569" text-anchor="middle">only paid orders</text>
+        <line x1="98" y1="25" x2="120" y2="25" stroke="#1e293b" stroke-width="1.2" marker-end="url(#arr6)"/>
+        <rect x="123" y="6" width="94" height="38" rx="5" fill="#fff" stroke="#1e293b" stroke-width="1.3"/>
+        <text x="170" y="21" font-family="Liberation Sans,Arial,sans-serif" font-size="8.2" font-weight="700" fill="#1e293b" text-anchor="middle">totals</text>
+        <text x="170" y="34" font-family="Liberation Serif,serif" font-size="7.4" font-style="italic" fill="#475569" text-anchor="middle">sum per customer</text>
+        <line x1="217" y1="25" x2="239" y2="25" stroke="#1e293b" stroke-width="1.2" marker-end="url(#arr6)"/>
+        <rect x="242" y="6" width="94" height="38" rx="5" fill="#dce5f3" stroke="#1e3a63" stroke-width="1.5"/>
+        <text x="289" y="21" font-family="Liberation Sans,Arial,sans-serif" font-size="8.2" font-weight="700" fill="#1e3a63" text-anchor="middle">final</text>
+        <text x="289" y="34" font-family="Liberation Serif,serif" font-size="7.4" font-style="italic" fill="#334155" text-anchor="middle">join names, rank</text>
+      </svg>
+      <div class="figcap">Each CTE reads the one before it, like steps in a pipeline.</div>
+    </figure>
+    <pre class="sql"><span class="kw">WITH</span> paid <span class="kw">AS</span> (
+  <span class="kw">SELECT</span> * <span class="kw">FROM</span> orders
+  <span class="kw">WHERE</span> status = 'paid'
+), totals <span class="kw">AS</span> (
+  <span class="kw">SELECT</span> customer_id, <span class="kw">SUM</span>(amount) <span class="kw">AS</span> spent
+  <span class="kw">FROM</span> paid <span class="kw">GROUP BY</span> customer_id
+)
+<span class="kw">SELECT</span> c.name, t.spent
+<span class="kw">FROM</span> totals t
+<span class="kw">JOIN</span> customers c <span class="kw">ON</span> c.id = t.customer_id
+<span class="kw">ORDER BY</span> t.spent <span class="kw">DESC</span>;</pre>
+    <h3 class="sub">Set Operations</h3>
+    <table class="tbl">
+      <thead><tr><th style="width:30%">OPERATOR</th><th>RETURNS</th></tr></thead>
+      <tbody>
+        <tr><td><code>UNION</code></td><td>Rows in either, duplicates removed</td></tr>
+        <tr><td><code>UNION ALL</code></td><td>Rows in either, duplicates kept (faster)</td></tr>
+        <tr><td><code>INTERSECT</code></td><td>Rows in both</td></tr>
+        <tr><td><code>EXCEPT</code></td><td>Rows in the first but not the second</td></tr>
+      </tbody>
+    </table>
+    <div class="rule">
+      <span class="rk">RULE</span>
+      <p>Use UNION ALL unless you need duplicates removed. Removing them means sorting or hashing every row.</p>
+    </div>
+    <div class="box learn">
+      <div class="learn-head">LEARN FROM &middot; SUBQUERIES &amp; CTES</div>
+      <ul class="learn-list">
+        <li><span class="arr">&rsaquo;</span><b>PostgreSQL docs</b> &mdash; "WITH Queries" &middot; <em>CTEs and recursion, with examples</em></li>
+        <li><span class="arr">&rsaquo;</span><b>techTFQ</b> &mdash; YouTube &middot; <em>WITH clause and subquery walkthroughs</em></li>
+        <li><span class="arr">&rsaquo;</span><b>LeetCode Top SQL 50</b> &mdash; "Subqueries" set &middot; <em>practice in interview format</em></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+</div>
+<footer class="foot"><span>SHUBH JAIN &middot; <svg class="x-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" fill="currentColor"/></svg>@SHUBH19</span></footer>
+</section>
+<section class="page" data-page="7">
+<div class="inner">
+<header class="runhead"><span>SQL FROM ZERO TO PRO 2027</span><span>07 / 20</span></header>
+
+<div class="cols">
+  <div class="col">
+    <div class="eyebrow">STAGE 3 &middot; SECTION 12</div>
+    <h2 class="sec">Window Functions: Group Without Collapsing</h2>
+    <p>This is the topic that separates beginners from strong SQL users. <code>GROUP BY</code> squashes each group into one row. A <b>window function</b> computes across a group of rows but <b>keeps every row</b>, adding the result as a new column.</p>
+    <figure class="fig">
+      <svg viewBox="0 0 340 112" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="GROUP BY vs Window function comparison">
+        <defs><marker id="arr7" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#1e293b"/></marker></defs>
+        <text x="80" y="10" font-family="Liberation Sans,Arial,sans-serif" font-size="7.6" font-weight="700" fill="#1e293b" text-anchor="middle">GROUP BY dept</text>
+        <text x="260" y="10" font-family="Liberation Sans,Arial,sans-serif" font-size="7.6" font-weight="700" fill="#1e3a63" text-anchor="middle">AVG() OVER (PARTITION BY dept)</text>
+        
+          <rect x="4" y="18" width="72" height="17" fill="#fff" stroke="#1e293b" stroke-width="1"/>
+          <text x="40" y="29.5" font-family="Liberation Mono,monospace" font-size="7.2" fill="#1e293b" text-anchor="middle">Eng · 90</text>
+        
+          <rect x="4" y="35" width="72" height="17" fill="#fff" stroke="#1e293b" stroke-width="1"/>
+          <text x="40" y="46.5" font-family="Liberation Mono,monospace" font-size="7.2" fill="#1e293b" text-anchor="middle">Eng · 70</text>
+        
+          <rect x="4" y="52" width="72" height="17" fill="#fff" stroke="#1e293b" stroke-width="1"/>
+          <text x="40" y="63.5" font-family="Liberation Mono,monospace" font-size="7.2" fill="#1e293b" text-anchor="middle">Ops · 60</text>
+        
+          <rect x="4" y="69" width="72" height="17" fill="#fff" stroke="#1e293b" stroke-width="1"/>
+          <text x="40" y="80.5" font-family="Liberation Mono,monospace" font-size="7.2" fill="#1e293b" text-anchor="middle">Ops · 40</text>
+        
+        <line x1="78" y1="52" x2="98" y2="52" stroke="#1e293b" stroke-width="1.2" marker-end="url(#arr7)"/>
+        <rect x="102" y="32" width="60" height="17" fill="#dce5f3" stroke="#1e3a63" stroke-width="1.2"/>
+        <text x="132" y="43.5" font-family="Liberation Mono,monospace" font-size="7.2" fill="#1e3a63" text-anchor="middle">Eng · 80</text>
+        <rect x="102" y="57" width="60" height="17" fill="#dce5f3" stroke="#1e3a63" stroke-width="1.2"/>
+        <text x="132" y="68.5" font-family="Liberation Mono,monospace" font-size="7.2" fill="#1e3a63" text-anchor="middle">Ops · 50</text>
+        
+          <rect x="184" y="18" width="86" height="17" fill="#fff" stroke="#1e293b" stroke-width="1"/>
+          <text x="227" y="29.5" font-family="Liberation Mono,monospace" font-size="7.1" fill="#1e293b" text-anchor="middle">Asha Eng 90</text>
+          <rect x="270" y="18" width="66" height="17" fill="#dce5f3" stroke="#1e3a63" stroke-width="1"/>
+          <text x="303" y="29.5" font-family="Liberation Mono,monospace" font-size="7.1" fill="#1e3a63" text-anchor="middle">avg 80</text>
+        
+          <rect x="184" y="35" width="86" height="17" fill="#fff" stroke="#1e293b" stroke-width="1"/>
+          <text x="227" y="46.5" font-family="Liberation Mono,monospace" font-size="7.1" fill="#1e293b" text-anchor="middle">Ravi Eng 70</text>
+          <rect x="270" y="35" width="66" height="17" fill="#dce5f3" stroke="#1e3a63" stroke-width="1"/>
+          <text x="303" y="46.5" font-family="Liberation Mono,monospace" font-size="7.1" fill="#1e3a63" text-anchor="middle">avg 80</text>
+        
+          <rect x="184" y="52" width="86" height="17" fill="#fff" stroke="#1e293b" stroke-width="1"/>
+          <text x="227" y="63.5" font-family="Liberation Mono,monospace" font-size="7.1" fill="#1e293b" text-anchor="middle">Meera Ops 60</text>
+          <rect x="270" y="52" width="66" height="17" fill="#dce5f3" stroke="#1e3a63" stroke-width="1"/>
+          <text x="303" y="63.5" font-family="Liberation Mono,monospace" font-size="7.1" fill="#1e3a63" text-anchor="middle">avg 50</text>
+        
+          <rect x="184" y="69" width="86" height="17" fill="#fff" stroke="#1e293b" stroke-width="1"/>
+          <text x="227" y="80.5" font-family="Liberation Mono,monospace" font-size="7.1" fill="#1e293b" text-anchor="middle">Dev Ops 40</text>
+          <rect x="270" y="69" width="66" height="17" fill="#dce5f3" stroke="#1e3a63" stroke-width="1"/>
+          <text x="303" y="80.5" font-family="Liberation Mono,monospace" font-size="7.1" fill="#1e3a63" text-anchor="middle">avg 50</text>
+        
+        <text x="82" y="102" font-family="Liberation Serif,serif" font-size="7.2" font-style="italic" fill="#475569" text-anchor="middle">4 rows in &rarr; 2 rows out</text>
+        <text x="260" y="102" font-family="Liberation Serif,serif" font-size="7.2" font-style="italic" fill="#475569" text-anchor="middle">4 rows in &rarr; 4 rows out, plus a column</text>
+      </svg>
+      <div class="figcap">GROUP BY collapses the group. A window keeps each row and adds the answer beside it.</div>
+    </figure>
+    <pre class="sql">function() <span class="kw">OVER</span> (
+  <span class="kw">PARTITION BY</span> dept       <span class="cm">-- which group</span>
+  <span class="kw">ORDER BY</span> salary <span class="kw">DESC</span>    <span class="cm">-- order inside it</span>
+  <span class="kw">ROWS BETWEEN</span> ...        <span class="cm">-- optional frame</span>
+)</pre>
+    <p><b>PARTITION BY</b> splits rows into groups, like GROUP BY without collapsing. Leave it out and the whole table is one group. <b>ORDER BY</b> inside <code>OVER</code> sets the order the function walks through. Windows run in the SELECT step, so you can't put one in WHERE; wrap the query in a CTE and filter outside.</p>
+    <div class="box try">
+      <div class="box-head">TRY IT</div>
+      <div class="box-body">For each product category, find the three best-selling products by quantity. Decide: should ties share a place?</div>
+    </div>
+  </div>
+  <div class="col">
+    <div class="eyebrow">SECTION 13</div>
+    <h2 class="sec">Ranking: Three Functions, Three Answers</h2>
+    <p>The three ranking functions only differ when there is a <b>tie</b>. Know this table by heart: it is one of the most asked SQL interview questions.</p>
+    <pre class="sql"><span class="kw">SELECT</span> name, salary,
+  <span class="kw">ROW_NUMBER</span>() <span class="kw">OVER</span> w <span class="kw">AS</span> rn,
+  <span class="kw">RANK</span>()       <span class="kw">OVER</span> w <span class="kw">AS</span> rk,
+  <span class="kw">DENSE_RANK</span>() <span class="kw">OVER</span> w <span class="kw">AS</span> dr
+<span class="kw">FROM</span> employees
+<span class="kw">WINDOW</span> w <span class="kw">AS</span> (<span class="kw">ORDER BY</span> salary <span class="kw">DESC</span>);</pre>
+    <div class="res-cap">Result: Asha and Ravi tie at 90</div>
+    <table class="tbl mono-tbl">
+      <thead><tr><th>name</th><th>salary</th><th>rn</th><th>rk</th><th>dr</th></tr></thead>
+      <tbody>
+        <tr><td>Asha</td><td>90</td><td>1</td><td>1</td><td>1</td></tr>
+        <tr><td>Ravi</td><td>90</td><td>2</td><td>1</td><td>1</td></tr>
+        <tr><td>Meera</td><td>80</td><td>3</td><td><b>3</b></td><td><b>2</b></td></tr>
+        <tr><td>Dev</td><td>70</td><td>4</td><td>4</td><td>3</td></tr>
+      </tbody>
+    </table>
+    <table class="tbl">
+      <thead><tr><th style="width:28%">FUNCTION</th><th style="width:36%">ON A TIE</th><th>USE FOR</th></tr></thead>
+      <tbody>
+        <tr><td><code>ROW_NUMBER</code></td><td>Breaks it: 1, 2</td><td>Dedupe, pick one row</td></tr>
+        <tr><td><code>RANK</code></td><td>Shares, then skips: 1, 1, 3</td><td>Sports-style ranks</td></tr>
+        <tr><td><code>DENSE_RANK</code></td><td>Shares, no gap: 1, 1, 2</td><td>"Nth highest" questions</td></tr>
+      </tbody>
+    </table>
+    <p><b>Top N per group</b>, the pattern you'll use most: rank inside each partition, then filter in an outer query.</p>
+    <pre class="sql"><span class="kw">WITH</span> ranked <span class="kw">AS</span> (
+  <span class="kw">SELECT</span> name, dept, salary,
+    <span class="kw">DENSE_RANK</span>() <span class="kw">OVER</span> (
+      <span class="kw">PARTITION BY</span> dept
+      <span class="kw">ORDER BY</span> salary <span class="kw">DESC</span>) <span class="kw">AS</span> r
+  <span class="kw">FROM</span> employees)
+<span class="kw">SELECT</span> * <span class="kw">FROM</span> ranked <span class="kw">WHERE</span> r &lt;= 2;</pre>
+    <div class="rule">
+      <span class="rk">RULE</span>
+      <p>Need a total or rank but still want every row? That's a window function, not GROUP BY.</p>
+    </div>
+  </div>
+</div>
+
+</div>
+<footer class="foot"><span>SHUBH JAIN &middot; <svg class="x-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" fill="currentColor"/></svg>@SHUBH19</span></footer>
+</section>
+<section class="page" data-page="8">
+<div class="inner">
+<header class="runhead"><span>SQL FROM ZERO TO PRO 2027</span><span>08 / 20</span></header>
+
+<div class="cols">
+  <div class="col">
+    <div class="eyebrow">STAGE 3 &middot; SECTION 14</div>
+    <h2 class="sec">Looking Back, Adding Up</h2>
+    <p><code>LAG()</code> reads an earlier row, <code>LEAD()</code> a later one. With running sums they answer every "vs last month" question.</p>
+    <pre class="sql"><span class="kw">WITH</span> m <span class="kw">AS</span> (
+  <span class="kw">SELECT</span> <span class="kw">DATE_TRUNC</span>('month', order_date)
+           <span class="kw">AS</span> mon,
+         <span class="kw">SUM</span>(amount) <span class="kw">AS</span> rev
+  <span class="kw">FROM</span> orders <span class="kw">GROUP BY</span> 1)
+<span class="kw">SELECT</span> mon, rev,
+  rev - <span class="kw">LAG</span>(rev) <span class="kw">OVER</span> (<span class="kw">ORDER BY</span> mon)
+    <span class="kw">AS</span> change,
+  <span class="kw">SUM</span>(rev) <span class="kw">OVER</span> (<span class="kw">ORDER BY</span> mon)
+    <span class="kw">AS</span> running
+<span class="kw">FROM</span> m;</pre>
+    <div class="res-cap">Result (illustrative). The first month has no earlier row, so LAG gives NULL.</div>
+    <table class="tbl mono-tbl">
+      <thead><tr><th>mon</th><th>rev</th><th>change</th><th>running</th></tr></thead>
+      <tbody>
+        <tr><td>2026-01</td><td>1200</td><td><i style="color:#64748b">NULL</i></td><td>1200</td></tr>
+        <tr><td>2026-02</td><td>1500</td><td>300</td><td>2700</td></tr>
+        <tr><td>2026-03</td><td>1100</td><td>-400</td><td>3800</td></tr>
+      </tbody>
+    </table>
+    <h3 class="sub">Frames: Which Rows Count</h3>
+    <p>A <b>frame</b> limits the window to nearby rows. A 3-day moving average:</p>
+    <pre class="sql"><span class="kw">AVG</span>(rev) <span class="kw">OVER</span> (
+  <span class="kw">ORDER BY</span> day
+  <span class="kw">ROWS BETWEEN</span> 2 <span class="kw">PRECEDING</span>
+           <span class="kw">AND CURRENT ROW</span>)</pre>
+    <figure class="fig">
+      <svg viewBox="0 0 340 66" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sliding window frame d3 d4 d5">
+        <text x="170" y="10" font-family="Liberation Serif,serif" font-size="7.4" font-style="italic" fill="#475569" text-anchor="middle">the frame slides one row at a time</text>
+        <rect x="4" y="16" width="47.4" height="22" fill="#fff" stroke="#1e293b" stroke-width="1.1"/>
+            <text x="27.7" y="30" font-family="Liberation Mono,monospace" font-size="7.8" fill="#1e293b" text-anchor="middle">d1</text><rect x="51.4" y="16" width="47.4" height="22" fill="#fff" stroke="#1e293b" stroke-width="1.1"/>
+            <text x="75.1" y="30" font-family="Liberation Mono,monospace" font-size="7.8" fill="#1e293b" text-anchor="middle">d2</text><rect x="98.8" y="16" width="47.4" height="22" fill="#dce5f3" stroke="#1e293b" stroke-width="1.1"/>
+            <text x="122.5" y="30" font-family="Liberation Mono,monospace" font-size="7.8" fill="#1e293b" text-anchor="middle">d3</text><rect x="146.2" y="16" width="47.4" height="22" fill="#dce5f3" stroke="#1e293b" stroke-width="1.1"/>
+            <text x="169.89999999999998" y="30" font-family="Liberation Mono,monospace" font-size="7.8" fill="#1e293b" text-anchor="middle">d4</text><rect x="193.6" y="16" width="47.4" height="22" fill="#1e3a63" stroke="#1e293b" stroke-width="1.1"/>
+            <text x="217.29999999999998" y="30" font-family="Liberation Mono,monospace" font-size="7.8" fill="#fff" text-anchor="middle">d5</text><rect x="241" y="16" width="47.4" height="22" fill="#fff" stroke="#1e293b" stroke-width="1.1"/>
+            <text x="264.7" y="30" font-family="Liberation Mono,monospace" font-size="7.8" fill="#1e293b" text-anchor="middle">d6</text><rect x="288.4" y="16" width="47.4" height="22" fill="#fff" stroke="#1e293b" stroke-width="1.1"/>
+            <text x="312.09999999999997" y="30" font-family="Liberation Mono,monospace" font-size="7.8" fill="#1e293b" text-anchor="middle">d7</text>
+        <line x1="99" y1="45" x2="241" y2="45" stroke="#1e3a63" stroke-width="1.3"/>
+        <line x1="99" y1="41" x2="99" y2="49" stroke="#1e3a63" stroke-width="1.3"/>
+        <line x1="241" y1="41" x2="241" y2="49" stroke="#1e3a63" stroke-width="1.3"/>
+        <text x="170" y="61" font-family="Liberation Serif,serif" font-size="7.4" font-style="italic" fill="#475569" text-anchor="middle">frame for d5 = d3, d4, d5</text>
+      </svg>
+      <div class="figcap">The dark row is current; the shaded rows are its frame.</div>
+    </figure>
+    <div class="box learn">
+      <div class="learn-head">LEARN FROM &middot; WINDOWS &amp; RECURSION</div>
+      <ul class="learn-list">
+        <li><span class="arr">&rsaquo;</span><b>PostgreSQL tutorial</b> &mdash; "Window Functions" &middot; <em>the official, clearest intro</em></li>
+        <li><span class="arr">&rsaquo;</span><b>techTFQ</b> &mdash; YouTube &middot; <em>window functions and frame clause in depth</em></li>
+        <li><span class="arr">&rsaquo;</span><b>DataLemur</b> &mdash; window function questions &middot; <em>real interview practice</em></li>
+      </ul>
+    </div>
+  </div>
+  <div class="col">
+    <div class="eyebrow">SECTION 15</div>
+    <h2 class="sec">Recursive CTEs: Walking a Tree</h2>
+    <p>Some data is a hierarchy: managers and reports, categories and sub-categories, replies to comments. A <b>recursive CTE</b> starts from a base row and keeps joining back to itself until no new rows appear.</p>
+    <figure class="fig">
+      <svg viewBox="0 0 340 108" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Org chart hierarchy tree">
+        <g stroke="#1e293b" stroke-width="1.2" fill="none">
+          <path d="M160 28 V38 H72 V46 M160 38 H248 V46"/>
+          <path d="M72 70 V78 H42 V84 M72 78 H114 V84"/>
+          <line x1="248" y1="70" x2="248" y2="84"/>
+        </g>
+        <rect x="116" y="4" width="88" height="24" rx="5" fill="#dce5f3" stroke="#1e3a63" stroke-width="1.5"/>
+        <text x="160" y="19" font-family="Liberation Sans,Arial,sans-serif" font-size="8" font-weight="700" fill="#1e3a63" text-anchor="middle">Asha &middot; CEO</text>
+        <rect x="28" y="46" width="88" height="24" rx="5" fill="#fff" stroke="#1e293b" stroke-width="1.2"/>
+        <text x="72" y="61" font-family="Liberation Sans,Arial,sans-serif" font-size="8" fill="#1e293b" text-anchor="middle">Ravi</text>
+        <rect x="204" y="46" width="88" height="24" rx="5" fill="#fff" stroke="#1e293b" stroke-width="1.2"/>
+        <text x="248" y="61" font-family="Liberation Sans,Arial,sans-serif" font-size="8" fill="#1e293b" text-anchor="middle">Meera</text>
+        <rect x="4" y="84" width="76" height="22" rx="5" fill="#fff" stroke="#1e293b" stroke-width="1.2"/>
+        <text x="42" y="98" font-family="Liberation Sans,Arial,sans-serif" font-size="8" fill="#1e293b" text-anchor="middle">Dev</text>
+        <rect x="86" y="84" width="76" height="22" rx="5" fill="#fff" stroke="#1e293b" stroke-width="1.2"/>
+        <text x="124" y="98" font-family="Liberation Sans,Arial,sans-serif" font-size="8" fill="#1e293b" text-anchor="middle">Isha</text>
+        <rect x="204" y="84" width="88" height="22" rx="5" fill="#fff" stroke="#1e293b" stroke-width="1.2"/>
+        <text x="248" y="98" font-family="Liberation Sans,Arial,sans-serif" font-size="8" fill="#1e293b" text-anchor="middle">Kabir</text>
+        <g font-family="Liberation Serif,serif" font-size="7.5" font-style="italic" fill="#64748b" text-anchor="end">
+          <text x="336" y="19">level 1</text><text x="336" y="61">2</text><text x="336" y="98">3</text>
+        </g>
+      </svg>
+      <div class="figcap">An org chart stored as rows with manager_id. The query walks it level by level.</div>
+    </figure>
+    <pre class="sql"><span class="kw">WITH RECURSIVE</span> chart <span class="kw">AS</span> (
+  <span class="kw">SELECT</span> id, name, 1 <span class="kw">AS</span> level
+  <span class="kw">FROM</span> employees
+  <span class="kw">WHERE</span> manager_id <span class="kw">IS NULL</span>  <span class="cm">-- base: CEO</span>
+  <span class="kw">UNION ALL</span>
+  <span class="kw">SELECT</span> e.id, e.name, c.level + 1
+  <span class="kw">FROM</span> employees e
+  <span class="kw">JOIN</span> chart c <span class="kw">ON</span> e.manager_id = c.id
+)
+<span class="kw">SELECT</span> name, level <span class="kw">FROM</span> chart
+<span class="kw">ORDER BY</span> level, name;</pre>
+    <p>The first <code>SELECT</code> is the <b>anchor</b>. The second is the <b>recursive step</b>: it finds employees whose manager is already in <code>chart</code>. It stops when a step adds no rows. Recursive CTEs also generate date series and find paths in graphs.</p>
+    <p>Other handy window functions: <code>NTILE(4)</code> splits rows into quartiles, <code>FIRST_VALUE()</code> and <code>LAST_VALUE()</code> read the frame's ends, and <code>SUM(x) OVER ()</code> with empty brackets gives a grand total on every row, perfect for "percent of total".</p>
+    <div class="rule">
+      <span class="rk">RULE</span>
+      <p>Every recursive CTE needs an anchor, a step that moves forward, and a way to stop.</p>
+    </div>
+  </div>
+</div>
+
+</div>
+<footer class="foot"><span>SHUBH JAIN &middot; <svg class="x-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" fill="currentColor"/></svg>@SHUBH19</span></footer>
+</section>
+<section class="page" data-page="9">
+<div class="inner">
+<header class="runhead"><span>SQL FROM ZERO TO PRO 2027</span><span>09 / 20</span></header>
+
+<div class="cols">
+  <div class="col">
+    <div class="eyebrow">STAGE 4 &middot; SECTION 16</div>
+    <h2 class="sec">Changing Data Safely</h2>
+    <p>Reading data can't hurt anyone. Writing it can. The four commands are simple; the habits around them are what matter.</p>
+    <pre class="sql"><span class="kw">INSERT INTO</span> customers
+       (name, city, signup_date)
+<span class="kw">VALUES</span> ('Kabir', 'Mumbai', '2026-12-01'),
+       ('Isha',  'Delhi',  '2026-12-02')
+<span class="kw">RETURNING</span> id;</pre>
+    <pre class="sql"><span class="kw">UPDATE</span> orders
+<span class="kw">SET</span>    status = 'shipped'
+<span class="kw">WHERE</span>  id = 103;</pre>
+    <pre class="sql"><span class="kw">DELETE FROM</span> orders
+<span class="kw">WHERE</span>  status = 'cancelled'
+  <span class="kw">AND</span>  order_date &lt; '2026-01-01';</pre>
+    <div class="box">
+      <div class="box-head">TRAP &middot; THE MISSING WHERE</div>
+      <div class="box-body"><code>UPDATE orders SET status = 'shipped';</code> with no WHERE changes <b>every row</b>. Habit: write the <code>WHERE</code> first as a <code>SELECT</code>, check the rows, then turn it into the UPDATE. For big changes, wrap it in <code>BEGIN ... COMMIT</code> so you can <code>ROLLBACK</code>.</div>
+    </div>
+    <h3 class="sub">Upsert: Insert or Update</h3>
+    <p>"Add this row, or update it if it already exists" is so common it has its own syntax. In PostgreSQL:</p>
+    <pre class="sql"><span class="kw">INSERT INTO</span> stock (product_id, qty)
+<span class="kw">VALUES</span> (7, 10)
+<span class="kw">ON CONFLICT</span> (product_id)
+<span class="kw">DO UPDATE SET</span> qty = stock.qty + 10;</pre>
+    <p>MySQL writes <code>ON DUPLICATE KEY UPDATE</code>. The SQL standard's <code>MERGE</code> also works in PostgreSQL and SQL Server.</p>
+  </div>
+  <div class="col">
+    <div class="eyebrow">SECTION 17</div>
+    <h2 class="sec">Types and Constraints</h2>
+    <table class="tbl compact">
+      <thead><tr><th style="width:36%">DATA</th><th>TYPE (POSTGRESQL)</th></tr></thead>
+      <tbody>
+        <tr><td>Whole numbers</td><td><code>INT</code>, <code>BIGINT</code> for big IDs</td></tr>
+        <tr><td>Money</td><td><code>NUMERIC(10,2)</code>, never <code>FLOAT</code></td></tr>
+        <tr><td>Text</td><td><code>TEXT</code> or <code>VARCHAR(n)</code></td></tr>
+        <tr><td>Dates, times</td><td><code>DATE</code>, <code>TIMESTAMPTZ</code></td></tr>
+        <tr><td>Yes / no</td><td><code>BOOLEAN</code></td></tr>
+        <tr><td>Flexible data</td><td><code>JSONB</code></td></tr>
+        <tr><td>Global IDs</td><td><code>UUID</code></td></tr>
+      </tbody>
+    </table>
+    <p><b>Constraints</b> are rules the database enforces for you, so bad data can't get in no matter which app writes it.</p>
+    <pre class="sql"><span class="kw">CREATE TABLE</span> products (
+  id       <span class="kw">SERIAL PRIMARY KEY</span>,
+  sku      <span class="kw">TEXT UNIQUE NOT NULL</span>,
+  name     <span class="kw">TEXT NOT NULL</span>,
+  category <span class="kw">TEXT</span>,
+  price    <span class="kw">NUMERIC</span>(10,2)
+           <span class="kw">CHECK</span> (price &gt; 0),
+  added_on <span class="kw">DATE DEFAULT CURRENT_DATE</span>
+);</pre>
+    <table class="tbl compact">
+      <thead><tr><th style="width:24%">COMMAND</th><th style="width:46%">WHAT IT REMOVES</th><th>UNDO?</th></tr></thead>
+      <tbody>
+        <tr><td><code>DELETE</code></td><td>Chosen rows (WHERE), one by one</td><td>Yes, in a transaction</td></tr>
+        <tr><td><code>TRUNCATE</code></td><td>All rows at once, fast</td><td>In PostgreSQL, yes</td></tr>
+        <tr><td><code>DROP</code></td><td>The whole table and its structure</td><td>Only from backup</td></tr>
+      </tbody>
+    </table>
+    <div class="rule">
+      <span class="rk">RULE</span>
+      <p>Put every rule you can into constraints. Application code changes; the database is the last line of defence.</p>
+    </div>
+    <div class="box try">
+      <div class="box-head">TRY IT</div>
+      <div class="box-body">Add a <code>CHECK</code> so <code>qty</code> in order_items must be at least 1. Then try to insert 0 and read the error.</div>
+    </div>
+  </div>
+</div>
+
+</div>
+<footer class="foot"><span>SHUBH JAIN &middot; <svg class="x-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" fill="currentColor"/></svg>@SHUBH19</span></footer>
+</section>
+<section class="page" data-page="10">
+<div class="inner">
+<header class="runhead"><span>SQL FROM ZERO TO PRO 2027</span><span>10 / 20</span></header>
+
+<div class="cols">
+  <div class="col">
+    <div class="eyebrow">STAGE 4 &middot; SECTION 18</div>
+    <h2 class="sec">Designing Tables: Keys and Relationships</h2>
+    <p>A <b>primary key</b> identifies each row. A <b>natural key</b> comes from the real world, like an email address; a <b>surrogate key</b> is an ID the database makes up, like <code>SERIAL</code> or a <code>UUID</code>. Most teams use surrogate keys, because emails and phone numbers change, and add a <code>UNIQUE</code> constraint on the natural one.</p>
+    <table class="tbl">
+      <thead><tr><th style="width:32%">RELATIONSHIP</th><th style="width:32%">EXAMPLE</th><th>HOW TO STORE IT</th></tr></thead>
+      <tbody>
+        <tr><td><b>One-to-one</b></td><td>user &harr; profile</td><td>FK with UNIQUE</td></tr>
+        <tr><td><b>One-to-many</b></td><td>customer &rarr; orders</td><td>FK on the "many" side</td></tr>
+        <tr><td><b>Many-to-many</b></td><td>students &harr; courses</td><td>A junction table</td></tr>
+      </tbody>
+    </table>
+    <figure class="fig">
+      <svg viewBox="0 0 340 82" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Many-to-many junction table enrollments">
+        <rect x="4" y="6" width="88" height="54" rx="5" fill="#fff" stroke="#1e293b" stroke-width="1.3"/>
+        <rect x="122" y="6" width="96" height="54" rx="5" fill="#dce5f3" stroke="#1e3a63" stroke-width="1.5"/>
+        <rect x="248" y="6" width="88" height="54" rx="5" fill="#fff" stroke="#1e293b" stroke-width="1.3"/>
+        <g font-family="Liberation Sans,Arial,sans-serif" font-size="8" font-weight="700" text-anchor="middle">
+          <text x="48" y="21" fill="#111">students</text>
+          <text x="170" y="21" fill="#1e3a63">enrollments</text>
+          <text x="292" y="21" fill="#111">courses</text>
+        </g>
+        <g font-family="Liberation Mono,monospace" font-size="7" fill="#1e293b">
+          <text x="12" y="36">id PK</text><text x="12" y="48">name</text>
+          <text x="130" y="36">student_id FK</text><text x="130" y="48">course_id FK</text>
+          <text x="256" y="36">id PK</text><text x="256" y="48">title</text>
+        </g>
+        <line x1="92" y1="33" x2="122" y2="33" stroke="#1e293b" stroke-width="1.2"/>
+        <line x1="218" y1="33" x2="248" y2="33" stroke="#1e293b" stroke-width="1.2"/>
+        <g font-family="Liberation Sans,Arial,sans-serif" font-size="6.8" fill="#334155">
+          <text x="95" y="29">1</text><text x="113" y="29">N</text>
+          <text x="222" y="29">N</text><text x="240" y="29">1</text>
+        </g>
+        <text x="170" y="75" font-family="Liberation Serif,serif" font-size="7.2" font-style="italic" fill="#475569" text-anchor="middle">primary key of enrollments = (student_id, course_id)</text>
+      </svg>
+      <div class="figcap">Many-to-many is always two one-to-many links through a junction table.</div>
+    </figure>
+    <p>Picture an online course site that stores a student's courses as a comma-separated text column, <code>'SQL,Python,Excel'</code>. Counting students per course now needs string parsing, renaming a course means rewriting every row, and nothing stops a typo like <code>'Pyhton'</code>. A junction table fixes all three.</p>
+    <div class="box learn">
+      <div class="learn-head">LEARN FROM &middot; DESIGN</div>
+      <ul class="learn-list">
+        <li><span class="arr">&rsaquo;</span><b>Grokking Relational Database Design</b> by Hao &amp; Tsikerdekis (2025) &middot; <em>first real schemas</em></li>
+        <li><span class="arr">&rsaquo;</span><b>SQL Antipatterns, Vol. 1</b> by Bill Karwin &middot; <em>the design mistakes to avoid</em></li>
+        <li><span class="arr">&rsaquo;</span><b>The Data Warehouse Toolkit</b> by Kimball &amp; Ross &middot; <em>star schemas for analytics</em></li>
+      </ul>
+    </div>
+  </div>
+  <div class="col">
+    <div class="eyebrow">SECTION 19</div>
+    <h2 class="sec">Normalisation: One Fact, One Place</h2>
+    <p><b>Normalisation</b> means splitting data so each fact is stored exactly once. If a customer's city is copied into every order, changing it means updating many rows, and missing one leaves the data contradicting itself.</p>
+    <figure class="fig">
+      <svg viewBox="0 0 340 162" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Normalisation before and after diagram">
+        <defs><marker id="arr10" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#1e3a63"/></marker></defs>
+        <text x="4" y="11" font-family="Liberation Sans,Arial,sans-serif" font-size="7.6" font-weight="700" fill="#1e293b">Before: one wide sheet</text>
+        <rect x="4" y="16" width="332" height="45" fill="#fff" stroke="#1e293b" stroke-width="1.2"/>
+        <line x1="4" y1="31" x2="336" y2="31" stroke="#94a3b8" stroke-width="0.8"/>
+        <line x1="4" y1="46" x2="336" y2="46" stroke="#94a3b8" stroke-width="0.8"/>
+        <g font-family="Liberation Mono,monospace" font-size="7.4" fill="#1e293b">
+          <text x="10" y="26.5">101 &middot; Asha &middot; Pune &middot; Pen &middot; 2</text>
+          <text x="10" y="41.5">102 &middot; Asha &middot; Pune &middot; Book &middot; 1</text>
+          <text x="10" y="56.5">103 &middot; Ravi &middot; Delhi &middot; Pen &middot; 5</text>
+        </g>
+        <text x="336" y="74" font-family="Liberation Serif,serif" font-size="7.2" font-style="italic" fill="#475569" text-anchor="end">"Asha, Pune" stored twice</text>
+        <line x1="170" y1="74" x2="170" y2="92" stroke="#1e3a63" stroke-width="1.5" marker-end="url(#arr10)"/>
+        <text x="4" y="106" font-family="Liberation Sans,Arial,sans-serif" font-size="7.6" font-weight="700" fill="#1e293b">After: three tables</text>
+        <rect x="4" y="112" width="100" height="44" rx="5" fill="#fff" stroke="#1e293b" stroke-width="1.2"/>
+        <text x="54" y="126" font-family="Liberation Sans,Arial,sans-serif" font-size="7.8" font-weight="700" fill="#111" text-anchor="middle">customers</text>
+        <text x="54" y="138" font-family="Liberation Mono,monospace" font-size="6.9" fill="#334155" text-anchor="middle">id, name,</text>
+        <text x="54" y="148" font-family="Liberation Mono,monospace" font-size="6.9" fill="#334155" text-anchor="middle">city</text>
+        <rect x="120" y="112" width="100" height="44" rx="5" fill="#dce5f3" stroke="#1e3a63" stroke-width="1.4"/>
+        <text x="170" y="126" font-family="Liberation Sans,Arial,sans-serif" font-size="7.8" font-weight="700" fill="#1e3a63" text-anchor="middle">orders</text>
+        <text x="170" y="138" font-family="Liberation Mono,monospace" font-size="6.9" fill="#1e293b" text-anchor="middle">id,</text>
+        <text x="170" y="148" font-family="Liberation Mono,monospace" font-size="6.9" fill="#1e293b" text-anchor="middle">customer_id</text>
+        <rect x="236" y="112" width="100" height="44" rx="5" fill="#fff" stroke="#1e293b" stroke-width="1.2"/>
+        <text x="286" y="126" font-family="Liberation Sans,Arial,sans-serif" font-size="7.8" font-weight="700" fill="#111" text-anchor="middle">order_items</text>
+        <text x="286" y="138" font-family="Liberation Mono,monospace" font-size="6.9" fill="#334155" text-anchor="middle">order_id,</text>
+        <text x="286" y="148" font-family="Liberation Mono,monospace" font-size="6.9" fill="#334155" text-anchor="middle">product, qty</text>
+      </svg>
+      <div class="figcap">Each fact now lives in one row of one table.</div>
+    </figure>
+    <table class="tbl">
+      <thead><tr><th style="width:18%">FORM</th><th>THE RULE IN PLAIN WORDS</th></tr></thead>
+      <tbody>
+        <tr><td><b>1NF</b></td><td>One value per cell; no lists, no repeating columns</td></tr>
+        <tr><td><b>2NF</b></td><td>Every column depends on the <i>whole</i> key</td></tr>
+        <tr><td><b>3NF</b></td><td>Columns depend only on the key, not on each other</td></tr>
+      </tbody>
+    </table>
+    <p><b>When to break the rules:</b> analytics warehouses often <b>denormalise</b> on purpose into a <b>star schema</b>, with one big fact table (sales) and small dimension tables (date, product, store), because reads matter more than writes there.</p>
+    <div class="rule">
+      <span class="rk">RULE</span>
+      <p>Normalise until it hurts, denormalise only when a measured read problem forces you to.</p>
+    </div>
+  </div>
+</div>
+
+</div>
+<footer class="foot"><span>SHUBH JAIN &middot; <svg class="x-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" fill="currentColor"/></svg>@SHUBH19</span></footer>
+</section>
+<section class="page" data-page="11">
+<div class="inner">
+<header class="runhead"><span>SQL FROM ZERO TO PRO 2027</span><span>11 / 20</span></header>
+
+<div class="cols">
+  <div class="col">
+    <div class="eyebrow">STAGE 5 &middot; SECTION 20</div>
+    <h2 class="sec">Indexes: How a Database Finds a Row Fast</h2>
+    <p>Without an index, finding one customer by email means reading every row: a <b>full table scan</b>. An <b>index</b> is a separate sorted structure, like the index at the back of a book, that points straight to the right rows. The default kind is a <b>B-tree</b>.</p>
+    <figure class="fig">
+      <svg viewBox="0 0 340 162" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="B-tree index search diagram">
+        <defs>
+          <marker id="arr11" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#1e293b"/></marker>
+          <marker id="arr11b" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#1e3a63"/></marker>
+        </defs>
+        <text x="108" y="20" font-family="Liberation Serif,serif" font-size="7.4" font-style="italic" fill="#475569" text-anchor="end">root</text>
+        <rect x="116" y="4" width="108" height="24" rx="5" fill="#dce5f3" stroke="#1e3a63" stroke-width="1.5"/>
+        <text x="170" y="19" font-family="Liberation Mono,monospace" font-size="8" font-weight="700" fill="#1e3a63" text-anchor="middle">40  |  80</text>
+        <text x="232" y="20" font-family="Liberation Serif,serif" font-size="7.4" font-style="italic" fill="#475569">60 is between 40 and 80</text>
+        <line x1="142" y1="28" x2="62" y2="62" stroke="#1e293b" stroke-width="1.2" marker-end="url(#arr11)"/>
+        <line x1="170" y1="28" x2="170" y2="60" stroke="#1e3a63" stroke-width="1.8" marker-end="url(#arr11b)"/>
+        <line x1="198" y1="28" x2="278" y2="62" stroke="#1e293b" stroke-width="1.2" marker-end="url(#arr11)"/>
+        <rect x="4" y="64" width="100" height="24" rx="5" fill="#fff" stroke="#1e293b" stroke-width="1.2"/>
+        <text x="54" y="79" font-family="Liberation Mono,monospace" font-size="7.6" fill="#1e293b" text-anchor="middle">10 &middot; 20 &middot; 30</text>
+        <line x1="106" y1="76" x2="117" y2="76" stroke="#1e293b" stroke-width="1" marker-end="url(#arr11)"/>
+        <rect x="120" y="64" width="100" height="24" rx="5" fill="#dce5f3" stroke="#1e3a63" stroke-width="1.5"/>
+        <text x="170" y="79" font-family="Liberation Mono,monospace" font-size="7.6" font-weight="700" fill="#1e3a63" text-anchor="middle">45 &middot; 60 &middot; 75</text>
+        <line x1="222" y1="76" x2="233" y2="76" stroke="#1e293b" stroke-width="1" marker-end="url(#arr11)"/>
+        <rect x="236" y="64" width="100" height="24" rx="5" fill="#fff" stroke="#1e293b" stroke-width="1.2"/>
+        <text x="286" y="79" font-family="Liberation Mono,monospace" font-size="7.6" fill="#1e293b" text-anchor="middle">85 &middot; 90 &middot; 99</text>
+        <text x="4" y="102" font-family="Liberation Serif,serif" font-size="7.2" font-style="italic" fill="#475569">leaves, linked in order</text>
+        <line x1="170" y1="88" x2="170" y2="118" stroke="#1e3a63" stroke-width="1.8" marker-end="url(#arr11b)"/>
+        <text x="180" y="108" font-family="Liberation Serif,serif" font-size="7.4" font-style="italic" fill="#475569">leaf points to the row</text>
+        <rect x="4" y="122" width="332" height="22" rx="5" fill="#fff" stroke="#1e293b" stroke-width="1.2"/>
+        <text x="170" y="136" font-family="Liberation Sans,Arial,sans-serif" font-size="8" fill="#1e293b" text-anchor="middle">table rows (stored in any order)</text>
+        <text x="170" y="158" font-family="Liberation Serif,serif" font-size="7.2" font-style="italic" fill="#475569" text-anchor="middle">find 60: root &rarr; middle leaf &rarr; row, a few page reads, not millions</text>
+      </svg>
+      <div class="figcap">A tiny B-tree. Real ones are only 3&ndash;4 levels deep even for huge tables.</div>
+    </figure>
+    <pre class="sql"><span class="kw">CREATE INDEX</span> idx_orders_customer
+  <span class="kw">ON</span> orders (customer_id);</pre>
+    <p>Because leaves are sorted and linked, a B-tree also speeds up ranges (<code>BETWEEN</code>, <code>&gt;</code>), <code>ORDER BY</code> and <code>MIN/MAX</code>. Primary keys and <code>UNIQUE</code> columns get an index automatically; foreign keys don't, so index them yourself.</p>
+    <table class="tbl compact">
+      <thead><tr><th style="width:26%">INDEX TYPE</th><th>BEST FOR</th></tr></thead>
+      <tbody>
+        <tr><td><b>B-tree</b></td><td>Equality, ranges, sorting: the default</td></tr>
+        <tr><td><b>Hash</b></td><td>Only exact equality</td></tr>
+        <tr><td><b>GIN</b></td><td>JSONB, arrays, full-text search</td></tr>
+        <tr><td><b>BRIN</b></td><td>Huge tables sorted by time</td></tr>
+      </tbody>
+    </table>
+    <div class="box try">
+      <div class="box-head">TRY IT</div>
+      <div class="box-body">Which single index best serves: orders for one customer in the last 30 days, newest first?</div>
+    </div>
+  </div>
+  <div class="col">
+    <div class="eyebrow">SECTION 21</div>
+    <h2 class="sec">Composite and Covering Indexes</h2>
+    <p>An index on several columns is sorted by the first column, then the second inside it, like a phone book sorted by surname, then first name. So it only helps queries that use the columns <b>from the left</b>.</p>
+    <pre class="sql"><span class="kw">CREATE INDEX</span> idx_cust_date
+  <span class="kw">ON</span> orders (customer_id, order_date);</pre>
+    <table class="tbl">
+      <thead><tr><th style="width:58%">QUERY FILTERS ON</th><th>USES THE INDEX?</th></tr></thead>
+      <tbody>
+        <tr><td><code>customer_id = 7</code></td><td>Yes</td></tr>
+        <tr><td><code>customer_id = 7 AND order_date &gt; ...</code></td><td>Yes, fully</td></tr>
+        <tr><td><code>order_date &gt; ...</code> only</td><td>No: skips the first column</td></tr>
+      </tbody>
+    </table>
+    <p>Put the column you filter by <b>equality</b> first and the <b>range</b> column after it. A <b>covering index</b> holds every column the query needs, so the database never visits the table at all (an <b>index-only scan</b>):</p>
+    <pre class="sql"><span class="kw">CREATE INDEX</span> idx_cover
+  <span class="kw">ON</span> orders (customer_id)
+  <span class="kw">INCLUDE</span> (amount);</pre>
+    <h3 class="sub">When Indexes Hurt</h3>
+    <div class="box">
+      <div class="box-head">INDEXES ARE NOT FREE</div>
+      <div class="box-body">
+        <ul class="arrow-list">
+          <li><span class="a">&rarr;</span>Every <code>INSERT</code>, <code>UPDATE</code> and <code>DELETE</code> must update every index too.</li>
+          <li><span class="a">&rarr;</span>They use disk and memory. Unused indexes are pure cost.</li>
+          <li><span class="a">&rarr;</span>On low-variety columns (a status with 3 values) a scan is often faster.</li>
+          <li><span class="a">&rarr;</span>A function on the column, like <code>LOWER(email)</code>, skips a plain index.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="rule">
+      <span class="rk">RULE</span>
+      <p>Index the columns you filter, join and sort by most, foreign keys first. Then check with EXPLAIN that the index is actually used.</p>
+    </div>
+  </div>
+</div>
+
+</div>
+<footer class="foot"><span>SHUBH JAIN &middot; <svg class="x-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" fill="currentColor"/></svg>@SHUBH19</span></footer>
+</section>
+<section class="page" data-page="12">
+<div class="inner">
+<header class="runhead"><span>SQL FROM ZERO TO PRO 2027</span><span>12 / 20</span></header>
+
+<div class="cols">
+  <div class="col">
+    <div class="eyebrow">STAGE 5 &middot; SECTION 22</div>
+    <h2 class="sec">Reading a Query Plan</h2>
+    <p>Never guess why a query is slow. Ask the database. <code>EXPLAIN</code> shows the plan the planner chose; <code>EXPLAIN ANALYZE</code> also runs the query and shows real times and row counts.</p>
+    <pre class="sql"><span class="kw">EXPLAIN ANALYZE</span>
+<span class="kw">SELECT</span> * <span class="kw">FROM</span> orders
+<span class="kw">WHERE</span> customer_id = 42;</pre>
+    <pre class="sql"><span class="cm">-- before the index (illustrative)</span>
+Seq Scan on orders
+  (cost=0.00..21500.00 rows=95)
+  (actual time=0.03..180.4 rows=98)
+  Filter: (customer_id = 42)
+  Rows Removed by Filter: 999902
+
+<span class="cm">-- after CREATE INDEX (illustrative)</span>
+Index Scan using idx_orders_customer
+  (cost=0.42..12.10 rows=95)
+  (actual time=0.02..0.31 rows=98)</pre>
+    <table class="tbl compact">
+      <thead><tr><th style="width:42%">LOOK FOR</th><th>WHAT IT TELLS YOU</th></tr></thead>
+      <tbody>
+        <tr><td><b>Seq Scan</b> on a big table</td><td>Read every row; maybe a missing index</td></tr>
+        <tr><td><b>Index Scan / Index Only</b></td><td>Used an index; usually good</td></tr>
+        <tr><td><b>rows</b> estimate vs actual</td><td>Far apart: stale statistics, run <code>ANALYZE</code></td></tr>
+        <tr><td><b>actual time</b></td><td>Where the time really goes</td></tr>
+        <tr><td><b>Nested Loop / Hash / Merge Join</b></td><td>How two tables were joined</td></tr>
+      </tbody>
+    </table>
+    <p>Read a plan from the most indented line outward: the inner steps run first and feed their rows up. Find the step with the biggest time, and fix that one.</p>
+    <div class="box learn">
+      <div class="learn-head">LEARN FROM &middot; PERFORMANCE</div>
+      <ul class="learn-list">
+        <li><span class="arr">&rsaquo;</span><b>Use The Index, Luke</b> by Markus Winand &middot; <em>free online; the best book on indexes</em></li>
+        <li><span class="arr">&rsaquo;</span><b>PostgreSQL docs</b> &mdash; "Using EXPLAIN" &middot; <em>every plan node explained</em></li>
+        <li><span class="arr">&rsaquo;</span><b>More SQL Antipatterns</b> by Bill Karwin (2026) &middot; <em>slow queries, pagination, deadlocks</em></li>
+      </ul>
+    </div>
+  </div>
+  <div class="col">
+    <div class="eyebrow">SECTION 23</div>
+    <h2 class="sec">Five Slow &rarr; Fast Rewrites</h2>
+    <p>A query is <b>sargable</b> when the database can use an index for its filter. Wrapping a column in a function usually breaks that.</p>
+    <div class="box">
+      <div class="box-head">1 &middot; FUNCTION ON THE COLUMN</div>
+      <div class="box-body">
+        <p class="tight"><span class="bad">&times;</span> <code>WHERE EXTRACT(YEAR FROM order_date) = 2026</code></p>
+        <p><span class="good"><svg style="display:inline-block;width:0.85em;height:0.85em;vertical-align:-0.1em" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8.5 L6.2 12.2 L13.8 3.8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span> <b>A range on the raw column:</b> <code>WHERE order_date &gt;= '2026-01-01' AND order_date &lt; '2027-01-01'</code></p>
+      </div>
+    </div>
+    <div class="box">
+      <div class="box-head">2 &middot; CASE-INSENSITIVE MATCH</div>
+      <div class="box-body">
+        <p class="tight"><span class="bad">&times;</span> <code>WHERE LOWER(email) = 'a@x.com'</code> with an index on <code>email</code></p>
+        <p><span class="good"><svg style="display:inline-block;width:0.85em;height:0.85em;vertical-align:-0.1em" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8.5 L6.2 12.2 L13.8 3.8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span> <b>Index the expression:</b> <code>CREATE INDEX ON customers (LOWER(email));</code></p>
+      </div>
+    </div>
+    <div class="box">
+      <div class="box-head">3 &middot; DEEP OFFSET PAGINATION</div>
+      <div class="box-body">
+        <p class="tight"><span class="bad">&times;</span> <code>ORDER BY id LIMIT 20 OFFSET 100000</code> reads and throws away 100,000 rows.</p>
+        <p><span class="good"><svg style="display:inline-block;width:0.85em;height:0.85em;vertical-align:-0.1em" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8.5 L6.2 12.2 L13.8 3.8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span> <b>Keyset pagination:</b> <code>WHERE id &gt; :last_seen_id ORDER BY id LIMIT 20</code></p>
+      </div>
+    </div>
+    <div class="box">
+      <div class="box-head">4 &middot; LEADING WILDCARD</div>
+      <div class="box-body">
+        <p class="tight"><span class="bad">&times;</span> <code>WHERE name LIKE '%sha'</code> can't use a B-tree.</p>
+        <p><span class="good"><svg style="display:inline-block;width:0.85em;height:0.85em;vertical-align:-0.1em" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8.5 L6.2 12.2 L13.8 3.8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span> <b>The right index type:</b> A trigram GIN index (<code>pg_trgm</code>) or full-text search.</p>
+      </div>
+    </div>
+    <div class="box">
+      <div class="box-head">5 &middot; N+1 QUERIES FROM THE APP</div>
+      <div class="box-body">
+        <p class="tight"><span class="bad">&times;</span> One query for customers, then one more per customer for their orders.</p>
+        <p><span class="good"><svg style="display:inline-block;width:0.85em;height:0.85em;vertical-align:-0.1em" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8.5 L6.2 12.2 L13.8 3.8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span> <b>One query:</b> A single <code>JOIN</code>, or <code>WHERE customer_id = ANY(:ids)</code>.</p>
+      </div>
+    </div>
+    <div class="rule">
+      <span class="rk">RULE</span>
+      <p>Measure, change one thing, measure again. A fix you didn't measure is a guess.</p>
+    </div>
+  </div>
+</div>
+
+</div>
+<footer class="foot"><span>SHUBH JAIN &middot; <svg class="x-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" fill="currentColor"/></svg>@SHUBH19</span></footer>
+</section>
+<section class="page" data-page="13">
+<div class="inner">
+<header class="runhead"><span>SQL FROM ZERO TO PRO 2027</span><span>13 / 20</span></header>
+
+<div class="cols">
+  <div class="col">
+    <div class="eyebrow">STAGE 5 &middot; SECTION 24</div>
+    <h2 class="sec">Transactions and ACID</h2>
+    <p>A <b>transaction</b> groups several statements into one all-or-nothing unit. The classic example is a bank transfer: money leaves one account and arrives in another. If the system crashes between the two steps, the money must not vanish.</p>
+    <pre class="sql"><span class="kw">BEGIN</span>;
+<span class="kw">UPDATE</span> accounts <span class="kw">SET</span> balance = balance - 500
+<span class="kw">WHERE</span>  id = 1;
+<span class="kw">UPDATE</span> accounts <span class="kw">SET</span> balance = balance + 500
+<span class="kw">WHERE</span>  id = 2;
+<span class="kw">COMMIT</span>;   <span class="cm">-- or ROLLBACK to undo both</span></pre>
+    <table class="tbl compact">
+      <thead><tr><th style="width:26%">LETTER</th><th>PROMISE</th></tr></thead>
+      <tbody>
+        <tr><td><b>A</b>tomicity</td><td>All steps happen, or none do</td></tr>
+        <tr><td><b>C</b>onsistency</td><td>Constraints hold before and after</td></tr>
+        <tr><td><b>I</b>solation</td><td>Running transactions don't see each other's half-done work</td></tr>
+        <tr><td><b>D</b>urability</td><td>Once committed, it survives a crash</td></tr>
+      </tbody>
+    </table>
+    <p>Durability comes from the <b>write-ahead log</b>: changes are written to a log on disk before they count as committed, so the database can replay them after a crash.</p>
+    <div class="eyebrow">SECTION 25</div>
+    <h2 class="sec">Isolation Levels</h2>
+    <p>Full isolation is slow, so databases let you choose how much two transactions may see of each other. Lower levels allow these <b>anomalies</b>:</p>
+    <table class="tbl compact">
+      <thead><tr><th style="width:34%">ANOMALY</th><th>WHAT GOES WRONG</th></tr></thead>
+      <tbody>
+        <tr><td><b>Dirty read</b></td><td>You read another transaction's uncommitted change</td></tr>
+        <tr><td><b>Non-repeatable read</b></td><td>The same row reads differently twice</td></tr>
+        <tr><td><b>Phantom</b></td><td>The same query returns new rows the second time</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="col">
+    <div class="res-cap" style="margin-top:0">The SQL standard's levels (&times; = prevented)</div>
+    <table class="tbl mono-tbl">
+      <thead><tr><th>level</th><th>dirty</th><th>non-rep.</th><th>phantom</th></tr></thead>
+      <tbody>
+        <tr><td>Read Uncommitted</td><td>possible</td><td>possible</td><td>possible</td></tr>
+        <tr><td>Read Committed</td><td>&times;</td><td>possible</td><td>possible</td></tr>
+        <tr><td>Repeatable Read</td><td>&times;</td><td>&times;</td><td>possible*</td></tr>
+        <tr><td>Serializable</td><td>&times;</td><td>&times;</td><td>&times;</td></tr>
+      </tbody>
+    </table>
+    <p>Defaults differ: <b>PostgreSQL</b> and <b>SQL Server</b> use Read Committed, <b>MySQL InnoDB</b> uses Repeatable Read. *PostgreSQL's Repeatable Read also blocks phantoms, and its Read Uncommitted behaves like Read Committed.</p>
+    <div class="eyebrow">SECTION 26</div>
+    <h2 class="sec">Locks and Deadlocks</h2>
+    <p>Writers to the same row <b>lock</b> it and wait for each other. Readers usually don't wait, because old row versions are kept for them (<b>MVCC</b>).</p>
+    <p>A <b>deadlock</b>: two transactions each hold a lock the other needs. The database kills one with an error.</p>
+    <figure class="fig">
+      <svg viewBox="0 0 340 132" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Deadlock cycle between Transaction 1 and Transaction 2">
+        <defs>
+          <marker id="arr13" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#1e293b"/></marker>
+          <marker id="arr13d" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#1e3a63"/></marker>
+        </defs>
+        <rect x="128" y="4" width="84" height="26" rx="5" fill="#dce5f3" stroke="#1e3a63" stroke-width="1.5"/>
+        <text x="170" y="20" font-family="Liberation Sans,Arial,sans-serif" font-size="8.2" font-weight="700" fill="#1e3a63" text-anchor="middle">Row A</text>
+        <rect x="128" y="102" width="84" height="26" rx="5" fill="#dce5f3" stroke="#1e3a63" stroke-width="1.5"/>
+        <text x="170" y="118" font-family="Liberation Sans,Arial,sans-serif" font-size="8.2" font-weight="700" fill="#1e3a63" text-anchor="middle">Row B</text>
+        <rect x="4" y="52" width="88" height="28" rx="5" fill="#fff" stroke="#1e293b" stroke-width="1.3"/>
+        <text x="48" y="69" font-family="Liberation Sans,Arial,sans-serif" font-size="8" font-weight="700" fill="#1e293b" text-anchor="middle">Transaction 1</text>
+        <rect x="248" y="52" width="88" height="28" rx="5" fill="#fff" stroke="#1e293b" stroke-width="1.3"/>
+        <text x="292" y="69" font-family="Liberation Sans,Arial,sans-serif" font-size="8" font-weight="700" fill="#1e293b" text-anchor="middle">Transaction 2</text>
+        <line x1="92" y1="60" x2="127" y2="19" stroke="#1e293b" stroke-width="1.4" marker-end="url(#arr13)"/>
+        <line x1="92" y1="72" x2="127" y2="112" stroke="#1e3a63" stroke-width="1.3" stroke-dasharray="4 3" marker-end="url(#arr13d)"/>
+        <line x1="248" y1="60" x2="213" y2="19" stroke="#1e3a63" stroke-width="1.3" stroke-dasharray="4 3" marker-end="url(#arr13d)"/>
+        <line x1="248" y1="72" x2="213" y2="112" stroke="#1e293b" stroke-width="1.4" marker-end="url(#arr13)"/>
+        <g font-family="Liberation Serif,serif" font-size="7.4" font-style="italic" fill="#475569">
+          <text x="86" y="34" text-anchor="end">holds A</text>
+          <text x="236" y="34">waits for A</text>
+          <text x="90" y="102" text-anchor="end">waits for B</text>
+          <text x="238" y="102">holds B</text>
+        </g>
+      </svg>
+      <div class="figcap">Solid: lock held. Dashed: waiting. A cycle means deadlock.</div>
+    </figure>
+    <div class="box">
+      <div class="box-head">HOW TO AVOID THEM</div>
+      <div class="box-body">
+        <ul class="arrow-list">
+          <li><span class="a">&rarr;</span>Lock rows in the same order everywhere (e.g. lowest id first).</li>
+          <li><span class="a">&rarr;</span>Keep transactions short; never wait for a user inside one.</li>
+          <li><span class="a">&rarr;</span>Retry the transaction when the database reports a deadlock.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="box learn">
+      <div class="learn-head">LEARN FROM &middot; INTERNALS</div>
+      <ul class="learn-list">
+        <li><span class="arr">&rsaquo;</span><b>CMU 15-445</b> by Andy Pavlo &mdash; YouTube (Fall 2025) &middot; <em>indexes, MVCC, recovery</em></li>
+        <li><span class="arr">&rsaquo;</span><b>PostgreSQL docs</b> &mdash; "Transaction Isolation" &middot; <em>exact behaviour per level</em></li>
+        <li><span class="arr">&rsaquo;</span><b>Designing Data-Intensive Applications</b>, 2nd ed. &middot; <em>transactions chapter</em></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+</div>
+<footer class="foot"><span>SHUBH JAIN &middot; <svg class="x-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" fill="currentColor"/></svg>@SHUBH19</span></footer>
+</section>
+<section class="page" data-page="14">
+<div class="inner">
+<header class="runhead"><span>SQL FROM ZERO TO PRO 2027</span><span>14 / 20</span></header>
+
+<div class="cols">
+  <div class="col">
+    <div class="eyebrow">STAGE 6 &middot; SECTION 27</div>
+    <h2 class="sec">Analytics 1: The Funnel</h2>
+    <p>Data analysts spend most of their SQL time on a handful of business questions. The first is the <b>funnel</b>: of the people who started, how many reached each next step? Assume an <code>events(user_id, event, ts)</code> table.</p>
+    <pre class="sql"><span class="kw">SELECT</span>
+  <span class="kw">COUNT</span>(<span class="kw">DISTINCT</span> user_id)
+    <span class="kw">FILTER</span> (<span class="kw">WHERE</span> event='view')   <span class="kw">AS</span> viewed,
+  <span class="kw">COUNT</span>(<span class="kw">DISTINCT</span> user_id)
+    <span class="kw">FILTER</span> (<span class="kw">WHERE</span> event='cart')   <span class="kw">AS</span> carted,
+  <span class="kw">COUNT</span>(<span class="kw">DISTINCT</span> user_id)
+    <span class="kw">FILTER</span> (<span class="kw">WHERE</span> event='buy')    <span class="kw">AS</span> bought
+<span class="kw">FROM</span> events
+<span class="kw">WHERE</span> ts &gt;= '2026-12-01';</pre>
+    <figure class="fig">
+      <svg viewBox="0 0 340 94" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Conversion funnel bar chart">
+        <g font-family="Liberation Sans,Arial,sans-serif" font-size="8" fill="#1e293b" text-anchor="end">
+          <text x="58" y="18">viewed</text>
+          <text x="58" y="45">carted</text>
+          <text x="58" y="72">bought</text>
+        </g>
+        <rect x="66" y="6" width="230" height="18" rx="3" fill="#dce5f3" stroke="#1e3a63" stroke-width="1.2"/>
+        <text x="302" y="18" font-family="Liberation Mono,monospace" font-size="7.5" fill="#1e293b">10,000</text>
+        <rect x="66" y="33" width="80.5" height="18" rx="3" fill="#dce5f3" stroke="#1e3a63" stroke-width="1.2"/>
+        <text x="153" y="45" font-family="Liberation Mono,monospace" font-size="7.5" fill="#1e293b">3,500 &middot; 35%</text>
+        <rect x="66" y="60" width="27.6" height="18" rx="3" fill="#1e3a63" stroke="#1e3a63" stroke-width="1.2"/>
+        <text x="100" y="72" font-family="Liberation Mono,monospace" font-size="7.5" fill="#1e293b">1,200 &middot; 34% of carted</text>
+        <text x="170" y="91" font-family="Liberation Serif,serif" font-size="7" font-style="italic" fill="#64748b" text-anchor="middle">Illustrative example, not measured data.</text>
+      </svg>
+      <div class="figcap">The biggest drop shows where to fix the product first.</div>
+    </figure>
+    <p><code>FILTER</code> is PostgreSQL's clean way to count by condition. In other databases write <code>COUNT(DISTINCT CASE WHEN event='view' THEN user_id END)</code>; it returns the same thing.</p>
+    <p>Strict funnels also need order: a user who bought before viewing shouldn't count. Compare each user's <code>MIN(ts)</code> per step to enforce it.</p>
+  </div>
+  <div class="col">
+    <div class="eyebrow">SECTION 28</div>
+    <h2 class="sec">Analytics 2: Cohort Retention</h2>
+    <p>A <b>cohort</b> is everyone who started in the same month. <b>Retention</b> asks: what share of them came back in month 1, month 2, and so on? It is the single most asked analytics query.</p>
+    <pre class="sql"><span class="kw">WITH</span> firsts <span class="kw">AS</span> (
+  <span class="kw">SELECT</span> customer_id,
+    <span class="kw">DATE_TRUNC</span>('month', <span class="kw">MIN</span>(order_date))
+      <span class="kw">AS</span> cohort
+  <span class="kw">FROM</span> orders <span class="kw">GROUP BY</span> customer_id
+), activity <span class="kw">AS</span> (
+  <span class="kw">SELECT DISTINCT</span> o.customer_id, f.cohort,
+    <span class="kw">DATE_TRUNC</span>('month', o.order_date)
+      <span class="kw">AS</span> mon
+  <span class="kw">FROM</span> orders o
+  <span class="kw">JOIN</span> firsts f <span class="kw">USING</span> (customer_id)
+)
+<span class="kw">SELECT</span> cohort,
+  (<span class="kw">EXTRACT</span>(<span class="kw">YEAR FROM</span> mon) * 12
+   + <span class="kw">EXTRACT</span>(<span class="kw">MONTH FROM</span> mon))
+  - (<span class="kw">EXTRACT</span>(<span class="kw">YEAR FROM</span> cohort) * 12
+   + <span class="kw">EXTRACT</span>(<span class="kw">MONTH FROM</span> cohort))
+      <span class="kw">AS</span> month_no,
+  <span class="kw">COUNT</span>(*) <span class="kw">AS</span> active
+<span class="kw">FROM</span> activity
+<span class="kw">GROUP BY</span> 1, 2 <span class="kw">ORDER BY</span> 1, 2;</pre>
+    <figure class="fig">
+      <svg viewBox="0 0 340 106" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cohort retention heatmap">
+        <g font-family="Liberation Sans,Arial,sans-serif" font-size="7.5" font-weight="700" fill="#1e293b" text-anchor="middle">
+          <text x="112" y="10">M0</text><text x="168" y="10">M1</text><text x="224" y="10">M2</text><text x="280" y="10">M3</text>
+        </g>
+        <text x="76" y="28" font-family="Liberation Sans,Arial,sans-serif" font-size="7.5" fill="#1e293b" text-anchor="end">Sep</text><rect x="85" y="16" width="54" height="17" fill="#1e3a63"/>
+                <text x="112" y="27.5" font-family="Liberation Mono,monospace" font-size="7.5" fill="#fff" text-anchor="middle">100%</text><rect x="141" y="16" width="54" height="17" fill="#8fa4c4"/>
+                <text x="168" y="27.5" font-family="Liberation Mono,monospace" font-size="7.5" fill="#fff" text-anchor="middle">42%</text><rect x="197" y="16" width="54" height="17" fill="#aebfd8"/>
+                <text x="224" y="27.5" font-family="Liberation Mono,monospace" font-size="7.5" fill="#1e293b" text-anchor="middle">31%</text><rect x="253" y="16" width="54" height="17" fill="#c0cde2"/>
+                <text x="280" y="27.5" font-family="Liberation Mono,monospace" font-size="7.5" fill="#1e293b" text-anchor="middle">27%</text><text x="76" y="47" font-family="Liberation Sans,Arial,sans-serif" font-size="7.5" fill="#1e293b" text-anchor="end">Oct</text><rect x="85" y="35" width="54" height="17" fill="#1e3a63"/>
+                <text x="112" y="46.5" font-family="Liberation Mono,monospace" font-size="7.5" fill="#fff" text-anchor="middle">100%</text><rect x="141" y="35" width="54" height="17" fill="#859cc0"/>
+                <text x="168" y="46.5" font-family="Liberation Mono,monospace" font-size="7.5" fill="#fff" text-anchor="middle">45%</text><rect x="197" y="35" width="54" height="17" fill="#a8bad6"/>
+                <text x="224" y="46.5" font-family="Liberation Mono,monospace" font-size="7.5" fill="#1e293b" text-anchor="middle">33%</text><text x="76" y="66" font-family="Liberation Sans,Arial,sans-serif" font-size="7.5" fill="#1e293b" text-anchor="end">Nov</text><rect x="85" y="54" width="54" height="17" fill="#1e3a63"/>
+                <text x="112" y="65.5" font-family="Liberation Mono,monospace" font-size="7.5" fill="#fff" text-anchor="middle">100%</text><rect x="141" y="54" width="54" height="17" fill="#96aac8"/>
+                <text x="168" y="65.5" font-family="Liberation Mono,monospace" font-size="7.5" fill="#fff" text-anchor="middle">39%</text><text x="76" y="85" font-family="Liberation Sans,Arial,sans-serif" font-size="7.5" fill="#1e293b" text-anchor="end">Dec</text><rect x="85" y="73" width="54" height="17" fill="#1e3a63"/>
+                <text x="112" y="84.5" font-family="Liberation Mono,monospace" font-size="7.5" fill="#fff" text-anchor="middle">100%</text>
+        <text x="170" y="102" font-family="Liberation Serif,serif" font-size="7" font-style="italic" fill="#64748b" text-anchor="middle">Illustrative example, not measured data.</text>
+      </svg>
+      <div class="figcap">Divide each month's active count by the cohort's M0 count to get these shares.</div>
+    </figure>
+    <div class="rule">
+      <span class="rk">RULE</span>
+      <p>Business questions become SQL in three moves: define the unit (user, order), bucket by time, then compare buckets.</p>
+    </div>
+  </div>
+</div>
+
+</div>
+<footer class="foot"><span>SHUBH JAIN &middot; <svg class="x-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" fill="currentColor"/></svg>@SHUBH19</span></footer>
+</section>
+<section class="page" data-page="15">
+<div class="inner">
+<header class="runhead"><span>SQL FROM ZERO TO PRO 2027</span><span>15 / 20</span></header>
+
+<div class="cols">
+  <div class="col">
+    <div class="eyebrow">STAGE 6 &middot; SECTION 29</div>
+    <h2 class="sec">Five More Patterns Analysts Use Weekly</h2>
+    <p><b>1. Remove duplicates, keep the latest.</b> Number the copies inside each group and keep number 1.</p>
+    <pre class="sql"><span class="kw">WITH</span> d <span class="kw">AS</span> (
+  <span class="kw">SELECT</span> *, <span class="kw">ROW_NUMBER</span>() <span class="kw">OVER</span> (
+    <span class="kw">PARTITION BY</span> email
+    <span class="kw">ORDER BY</span> signup_date <span class="kw">DESC</span>) <span class="kw">AS</span> rn
+  <span class="kw">FROM</span> customers)
+<span class="kw">SELECT</span> * <span class="kw">FROM</span> d <span class="kw">WHERE</span> rn = 1;</pre>
+    <p><b>2. Percent of total.</b> An empty window gives the grand total on every row.</p>
+    <pre class="sql"><span class="kw">SELECT</span> category, <span class="kw">SUM</span>(price) <span class="kw">AS</span> rev,
+  <span class="kw">ROUND</span>(100.0 * <span class="kw">SUM</span>(price)
+    / <span class="kw">SUM</span>(<span class="kw">SUM</span>(price)) <span class="kw">OVER</span> (), 1) <span class="kw">AS</span> pct
+<span class="kw">FROM</span> products <span class="kw">GROUP BY</span> category;</pre>
+    <p><b>3. Pivot rows into columns.</b> One column per status, one row per month.</p>
+    <pre class="sql"><span class="kw">SELECT</span> <span class="kw">DATE_TRUNC</span>('month', order_date) m,
+  <span class="kw">COUNT</span>(*) <span class="kw">FILTER</span> (<span class="kw">WHERE</span> status='paid') paid,
+  <span class="kw">COUNT</span>(*) <span class="kw">FILTER</span> (<span class="kw">WHERE</span> status='refunded')
+    refunded
+<span class="kw">FROM</span> orders <span class="kw">GROUP BY</span> 1 <span class="kw">ORDER BY</span> 1;</pre>
+    <p><b>4. Fill missing days.</b> A day with no orders doesn't exist in <code>orders</code>, so charts skip it. Generate every day and LEFT JOIN.</p>
+    <pre class="sql"><span class="kw">SELECT</span> d::date <span class="kw">AS</span> day,
+       <span class="kw">COALESCE</span>(<span class="kw">SUM</span>(o.amount), 0) <span class="kw">AS</span> rev
+<span class="kw">FROM</span> generate_series('2026-12-01',
+       '2026-12-31', <span class="kw">INTERVAL</span> '1 day') d
+<span class="kw">LEFT JOIN</span> orders o <span class="kw">ON</span> o.order_date = d::date
+<span class="kw">GROUP BY</span> 1 <span class="kw">ORDER BY</span> 1;</pre>
+  </div>
+  <div class="col">
+    <div class="eyebrow">SECTION 30</div>
+    <h2 class="sec">Gaps and Islands: Streaks</h2>
+    <p><b>5. The streak trick.</b> "Find each user's longest run of consecutive login days" sounds hard. The trick: subtract a running row number from each date. Consecutive dates give the <b>same</b> result, so that value names the streak.</p>
+    <div class="res-cap">One user's login dates</div>
+    <table class="tbl mono-tbl">
+      <thead><tr><th>login_day</th><th>rn</th><th>day - rn</th><th>streak</th></tr></thead>
+      <tbody>
+        <tr><td>Dec 1</td><td>1</td><td>Nov 30</td><td>A</td></tr>
+        <tr><td>Dec 2</td><td>2</td><td>Nov 30</td><td>A</td></tr>
+        <tr><td>Dec 3</td><td>3</td><td>Nov 30</td><td>A</td></tr>
+        <tr><td>Dec 5</td><td>4</td><td>Dec 1</td><td><b>B</b></td></tr>
+        <tr><td>Dec 6</td><td>5</td><td>Dec 1</td><td><b>B</b></td></tr>
+        <tr><td>Dec 9</td><td>6</td><td>Dec 3</td><td>C</td></tr>
+      </tbody>
+    </table>
+    <pre class="sql"><span class="kw">WITH</span> t <span class="kw">AS</span> (
+  <span class="kw">SELECT</span> user_id, login_day,
+    login_day - <span class="kw">ROW_NUMBER</span>() <span class="kw">OVER</span> (
+      <span class="kw">PARTITION BY</span> user_id
+      <span class="kw">ORDER BY</span> login_day)::int <span class="kw">AS</span> grp
+  <span class="kw">FROM</span> logins)
+<span class="kw">SELECT</span> user_id, <span class="kw">MIN</span>(login_day) <span class="kw">AS</span> start,
+       <span class="kw">COUNT</span>(*) <span class="kw">AS</span> days
+<span class="kw">FROM</span> t <span class="kw">GROUP BY</span> user_id, grp
+<span class="kw">ORDER BY</span> days <span class="kw">DESC</span>;</pre>
+    <p>Streak A has 3 days, B has 2, C has 1. Assumes one row per user per day; add <code>DISTINCT</code> first if not.</p>
+    <div class="rule">
+      <span class="rk">RULE</span>
+      <p>Most "hard" SQL questions are one of six patterns: dedupe, top-N, running total, percent of total, pivot, or gaps and islands.</p>
+    </div>
+    <div class="box learn">
+      <div class="learn-head">LEARN FROM &middot; ANALYTICS</div>
+      <ul class="learn-list">
+        <li><span class="arr">&rsaquo;</span><b>SQL for Data Analysis</b> by Cathy Tanimura &middot; <em>cohorts, time series, experiments</em></li>
+        <li><span class="arr">&rsaquo;</span><b>Luke Barousse</b> &mdash; "SQL for Data Analytics" (YouTube) &middot; <em>a free 4-hour course</em></li>
+        <li><span class="arr">&rsaquo;</span><b>StrataScratch</b> &middot; <em>real company analytics questions</em></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+</div>
+<footer class="foot"><span>SHUBH JAIN &middot; <svg class="x-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" fill="currentColor"/></svg>@SHUBH19</span></footer>
+</section>
+<section class="page" data-page="16">
+<div class="inner">
+<header class="runhead"><span>SQL FROM ZERO TO PRO 2027</span><span>16 / 20</span></header>
+
+<div class="cols">
+  <div class="col">
+    <div class="eyebrow">CRACK IT &middot; SECTION 31</div>
+    <h2 class="sec">The 12 Classic Interview Problems</h2>
+    <p>Most SQL interview rounds, from campus placements to big-tech analyst loops, draw from the same small set of problems. Learn the pattern behind each, not the exact answer.</p>
+    <table class="tbl compact">
+      <thead><tr><th style="width:8%">#</th><th style="width:52%">PROBLEM</th><th>PATTERN</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td><b>Nth highest salary</b></td><td><code>DENSE_RANK</code></td></tr>
+        <tr><td>2</td><td><b>Find duplicate emails</b></td><td><code>GROUP BY</code> + <code>HAVING</code></td></tr>
+        <tr><td>3</td><td><b>Delete duplicates, keep one</b></td><td><code>ROW_NUMBER</code></td></tr>
+        <tr><td>4</td><td><b>Customers who never ordered</b></td><td>Anti-join</td></tr>
+        <tr><td>5</td><td><b>Earns more than manager</b></td><td>Self join</td></tr>
+        <tr><td>6</td><td><b>Top earner per department</b></td><td>Window + partition</td></tr>
+        <tr><td>7</td><td><b>Same number 3 times in a row</b></td><td><code>LAG / LEAD</code></td></tr>
+        <tr><td>8</td><td><b>Warmer than yesterday</b></td><td><code>LAG</code> on date</td></tr>
+        <tr><td>9</td><td><b>Running total</b></td><td><code>SUM() OVER</code></td></tr>
+        <tr><td>10</td><td><b>Month-over-month growth</b></td><td>Monthly CTE + <code>LAG</code></td></tr>
+        <tr><td>11</td><td><b>Longest login streak</b></td><td>Gaps and islands</td></tr>
+        <tr><td>12</td><td><b>Median value</b></td><td><code>PERCENTILE_CONT</code></td></tr>
+      </tbody>
+    </table>
+    <p><b>#1 &middot; Second highest salary.</b> Return NULL if there isn't one. <code>DENSE_RANK</code> handles ties, so two people at the top salary don't push the real second-highest out.</p>
+    <pre class="sql"><span class="kw">SELECT</span> <span class="kw">MAX</span>(salary) <span class="kw">AS</span> second
+<span class="kw">FROM</span> (
+  <span class="kw">SELECT</span> salary, <span class="kw">DENSE_RANK</span>() <span class="kw">OVER</span> (
+    <span class="kw">ORDER BY</span> salary <span class="kw">DESC</span>) <span class="kw">AS</span> r
+  <span class="kw">FROM</span> employees) t
+<span class="kw">WHERE</span> r = 2;</pre>
+    <p><code>MAX()</code> over zero rows returns NULL, which is exactly what "no second salary" should give.</p>
+  </div>
+  <div class="col">
+    <div class="eyebrow">WORKED SOLUTIONS</div>
+    <p><b>#2 &middot; Duplicate emails.</b></p>
+    <pre class="sql"><span class="kw">SELECT</span> email
+<span class="kw">FROM</span>   customers
+<span class="kw">GROUP BY</span> email
+<span class="kw">HAVING</span> <span class="kw">COUNT</span>(*) &gt; 1;</pre>
+    <p><b>#5 &middot; Employees who earn more than their manager.</b></p>
+    <pre class="sql"><span class="kw">SELECT</span> e.name
+<span class="kw">FROM</span>   employees e
+<span class="kw">JOIN</span>   employees m <span class="kw">ON</span> m.id = e.manager_id
+<span class="kw">WHERE</span>  e.salary &gt; m.salary;</pre>
+    <p><b>#7 &middot; A number that appears three times in a row.</b> Look one row back and one row ahead.</p>
+    <pre class="sql"><span class="kw">SELECT DISTINCT</span> num
+<span class="kw">FROM</span> (
+  <span class="kw">SELECT</span> num,
+    <span class="kw">LAG</span>(num)  <span class="kw">OVER</span> (<span class="kw">ORDER BY</span> id) <span class="kw">AS</span> prev,
+    <span class="kw">LEAD</span>(num) <span class="kw">OVER</span> (<span class="kw">ORDER BY</span> id) <span class="kw">AS</span> next
+  <span class="kw">FROM</span> logs) t
+<span class="kw">WHERE</span> num = prev <span class="kw">AND</span> num = next;</pre>
+    <p><b>#12 &middot; Median order amount.</b></p>
+    <pre class="sql"><span class="kw">SELECT</span> <span class="kw">PERCENTILE_CONT</span>(0.5)
+  <span class="kw">WITHIN GROUP</span> (<span class="kw">ORDER BY</span> amount)
+<span class="kw">FROM</span> orders;</pre>
+    <div class="box">
+      <div class="box-head">HOW TO ANSWER IN THE ROOM</div>
+      <div class="box-body">
+        <ul class="arrow-list">
+          <li><span class="a">&rarr;</span>Restate the question and ask about ties, NULLs and duplicates.</li>
+          <li><span class="a">&rarr;</span>Say the pattern out loud before you type.</li>
+          <li><span class="a">&rarr;</span>Write it in CTE steps; it's easier to explain and fix.</li>
+          <li><span class="a">&rarr;</span>Test on a tiny example, including an empty result.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="rule">
+      <span class="rk">RULE</span>
+      <p>Interviewers grade how you handle ties, NULLs and empty results more than the main query.</p>
+    </div>
+  </div>
+</div>
+
+</div>
+<footer class="foot"><span>SHUBH JAIN &middot; <svg class="x-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" fill="currentColor"/></svg>@SHUBH19</span></footer>
+</section>
+<section class="page" data-page="17">
+<div class="inner">
+<header class="runhead"><span>SQL FROM ZERO TO PRO 2027</span><span>17 / 20</span></header>
+
+<div class="cols">
+  <div class="col">
+    <div class="eyebrow">CRACK IT &middot; SECTION 32</div>
+    <h2 class="sec">20 Concept Questions, Short Answers</h2>
+    <p class="qa-item"><b>1. WHERE vs HAVING?</b> WHERE filters rows before grouping; HAVING filters groups after, so it can use aggregates.</p>
+    <p class="qa-item"><b>2. DELETE vs TRUNCATE vs DROP?</b> DELETE removes chosen rows; TRUNCATE empties the table fast; DROP removes the table itself.</p>
+    <p class="qa-item"><b>3. UNION vs UNION ALL?</b> UNION removes duplicates (extra work); UNION ALL keeps them and is faster.</p>
+    <p class="qa-item"><b>4. RANK vs DENSE_RANK vs ROW_NUMBER?</b> On ties: shares and skips (1,1,3), shares without gaps (1,1,2), always unique (1,2,3).</p>
+    <p class="qa-item"><b>5. Primary key vs unique key?</b> Both are unique. A table has one primary key and it can't be NULL; it can have many unique keys, which allow NULLs.</p>
+    <p class="qa-item"><b>6. What is a foreign key?</b> A column that must match a key in another table, so you can't reference rows that don't exist.</p>
+    <p class="qa-item"><b>7. Clustered vs non-clustered index?</b> A clustered index stores the table rows in index order (one per table, e.g. SQL Server, MySQL InnoDB's primary key). A non-clustered index is a separate structure pointing to rows.</p>
+    <p class="qa-item"><b>8. Why not index every column?</b> Each index slows writes and takes space; unused ones are pure cost.</p>
+    <p class="qa-item"><b>9. COUNT(*) vs COUNT(column)?</b> COUNT(*) counts rows; COUNT(column) skips NULLs in that column.</p>
+    <p class="qa-item"><b>10. What is normalisation?</b> Organising tables so each fact is stored once, to avoid update anomalies. 1NF, 2NF and 3NF are its common steps.</p>
+    <p class="qa-item"><b>11. Join vs subquery?</b> Often interchangeable, and modern planners optimise both well. Prefer whichever reads more clearly; use EXISTS for "has a match".</p>
+    <p class="qa-item"><b>12. What is a CTE?</b> A named temporary result defined with WITH, used to split a query into readable steps; RECURSIVE ones walk hierarchies.</p>
+    <p class="qa-item"><b>13. View vs materialised view?</b> A view is a saved query that runs each time. A materialised view stores the result and must be refreshed.</p>
+    <p class="qa-item"><b>14. OLTP vs OLAP?</b> OLTP handles many small reads and writes (an app's database). OLAP runs big analytical queries over history (a data warehouse).</p>
+  </div>
+  <div class="col">
+    <p class="qa-item"><b>15. What is ACID?</b> Atomicity, consistency, isolation, durability: the guarantees that make transactions safe.</p>
+    <p class="qa-item"><b>16. What is a deadlock?</b> Two transactions each waiting for a lock the other holds. The database aborts one; your code should retry.</p>
+    <p class="qa-item"><b>17. What is SQL injection?</b> User input pasted into a query string becomes code, e.g. <code>' OR 1=1 --</code>. Always use parameterised queries (placeholders), never string concatenation.</p>
+    <p class="qa-item"><b>18. CHAR vs VARCHAR?</b> CHAR(n) is fixed length and padded with spaces; VARCHAR(n) stores only what you give, up to n.</p>
+    <p class="qa-item"><b>19. Stored procedure vs function?</b> A function returns a value and can be used inside queries; a procedure performs actions and can manage transactions itself.</p>
+    <p class="qa-item"><b>20. How do you speed up a slow query?</b> Run EXPLAIN ANALYZE, find the costliest step, then check for missing indexes, non-sargable filters, row explosion from joins and stale statistics. Change one thing and measure again.</p>
+    <figure class="fig" style="margin-top:0.1in">
+      <svg viewBox="0 0 340 112" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Clustered vs Non-clustered index diagram">
+        <defs><marker id="arr17" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#1e293b"/></marker></defs>
+        <text x="76" y="10" font-family="Liberation Sans,Arial,sans-serif" font-size="8" font-weight="700" fill="#1e293b" text-anchor="middle">Clustered (Q7)</text>
+        <text x="258" y="10" font-family="Liberation Sans,Arial,sans-serif" font-size="8" font-weight="700" fill="#1e3a63" text-anchor="middle">Non-clustered</text>
+        
+          <rect x="4" y="18" width="144" height="19" rx="4" fill="#dce5f3" stroke="#1e3a63" stroke-width="1.3"/>
+          <text x="76" y="30.5" font-family="Liberation Mono,monospace" font-size="7.4" fill="#1e293b" text-anchor="middle">id 1-3 · full rows</text>
+        
+          <rect x="4" y="40" width="144" height="19" rx="4" fill="#dce5f3" stroke="#1e3a63" stroke-width="1.3"/>
+          <text x="76" y="52.5" font-family="Liberation Mono,monospace" font-size="7.4" fill="#1e293b" text-anchor="middle">id 4-6 · full rows</text>
+        
+          <rect x="4" y="62" width="144" height="19" rx="4" fill="#dce5f3" stroke="#1e3a63" stroke-width="1.3"/>
+          <text x="76" y="74.5" font-family="Liberation Mono,monospace" font-size="7.4" fill="#1e293b" text-anchor="middle">id 7-9 · full rows</text>
+        
+        <rect x="176" y="18" width="70" height="63" rx="5" fill="#fff" stroke="#1e293b" stroke-width="1.2"/>
+        <g font-family="Liberation Mono,monospace" font-size="7.4" fill="#1e293b" text-anchor="middle">
+          <text x="211" y="34">a@ &middot; ptr</text>
+          <text x="211" y="52">b@ &middot; ptr</text>
+          <text x="211" y="70">c@ &middot; ptr</text>
+        </g>
+        <rect x="276" y="18" width="60" height="63" rx="5" fill="#fff" stroke="#1e293b" stroke-width="1.2"/>
+        <text x="306" y="46" font-family="Liberation Sans,Arial,sans-serif" font-size="8" fill="#1e293b" text-anchor="middle">table</text>
+        <text x="306" y="57" font-family="Liberation Sans,Arial,sans-serif" font-size="8" fill="#1e293b" text-anchor="middle">rows</text>
+        <line x1="246" y1="31" x2="274" y2="31" stroke="#1e293b" stroke-width="1.1" marker-end="url(#arr17)"/>
+        <line x1="246" y1="49" x2="274" y2="49" stroke="#1e293b" stroke-width="1.1" marker-end="url(#arr17)"/>
+        <line x1="246" y1="67" x2="274" y2="67" stroke="#1e293b" stroke-width="1.1" marker-end="url(#arr17)"/>
+        <g font-family="Liberation Serif,serif" font-size="7.1" font-style="italic" fill="#475569" text-anchor="middle">
+          <text x="76" y="96">the rows live inside the index,</text>
+          <text x="76" y="106">so the table is sorted by it</text>
+          <text x="258" y="96">a separate sorted list of keys</text>
+          <text x="258" y="106">pointing to rows stored elsewhere</text>
+        </g>
+      </svg>
+      <div class="figcap">Question 7 as a picture. One clustered index per table; many non-clustered ones.</div>
+    </figure>
+    <div class="box learn">
+      <div class="learn-head">LEARN FROM &middot; INTERVIEWS</div>
+      <ul class="learn-list">
+        <li><span class="arr">&rsaquo;</span><b>DataLemur</b> by Nick Singh &middot; <em>100+ real SQL interview questions</em></li>
+        <li><span class="arr">&rsaquo;</span><b>Ankit Bansal</b> &mdash; YouTube &middot; <em>complex interview problems, step by step</em></li>
+        <li><span class="arr">&rsaquo;</span><b>techTFQ</b> &mdash; YouTube &middot; <em>interview queries with multiple solutions</em></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+</div>
+<footer class="foot"><span>SHUBH JAIN &middot; <svg class="x-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" fill="currentColor"/></svg>@SHUBH19</span></footer>
+</section>
+<section class="page" data-page="18">
+<div class="inner">
+<header class="runhead"><span>SQL FROM ZERO TO PRO 2027</span><span>18 / 20</span></header>
+
+<div class="cols">
+  <div class="col">
+    <div class="eyebrow">CRACK IT &middot; SECTION 33</div>
+    <h2 class="sec">The 8-Week Practice Plan</h2>
+    <p>One to two hours a day. Each week has a topic to learn and problems to solve. Solve without looking first; if you're stuck for 20 minutes, read a hint, not the answer.</p>
+    <table class="tbl compact">
+      <thead><tr><th style="width:10%">WK</th><th style="width:42%">LEARN</th><th>PRACTISE</th></tr></thead>
+      <tbody>
+        <tr><td><b>1</b></td><td>SELECT, WHERE, ORDER BY, NULL (p. 3)</td><td>SQLBolt 1&ndash;12, LeetCode SQL 50 "Select"</td></tr>
+        <tr><td><b>2</b></td><td>Aggregates, GROUP BY, HAVING (p. 4)</td><td>SQL 50 "Basic Aggregate Functions", "Sorting and Grouping"</td></tr>
+        <tr><td><b>3</b></td><td>Joins (p. 5)</td><td>SQL 50 "Basic Joins", SQLZoo joins</td></tr>
+        <tr><td><b>4</b></td><td>Subqueries, CTEs, sets (p. 6)</td><td>SQL 50 "Subqueries", "Advanced Select and Joins"</td></tr>
+        <tr><td><b>5</b></td><td>Window functions (pp. 7&ndash;8)</td><td>DataLemur window questions</td></tr>
+        <tr><td><b>6</b></td><td>Design, constraints, indexes (pp. 9&ndash;11)</td><td>Design a schema for a library app</td></tr>
+        <tr><td><b>7</b></td><td>Plans, transactions (pp. 12&ndash;13)</td><td>Tune a slow query with EXPLAIN</td></tr>
+        <tr><td><b>8</b></td><td>Analytics, interview set (pp. 14&ndash;17)</td><td>StrataScratch, DataLemur mediums</td></tr>
+      </tbody>
+    </table>
+    <figure class="fig" style="margin-top:0.12in">
+      <svg viewBox="0 0 340 62" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Suggested split of each week's hours">
+        <text x="4" y="10" font-family="Liberation Sans,Arial,sans-serif" font-size="7.6" font-weight="700" fill="#1e293b">Suggested split of each week's hours</text>
+        <rect x="4" y="16" width="83" height="22" fill="#fff" stroke="#1e293b" stroke-width="1.2"/>
+        <text x="45.5" y="30" font-family="Liberation Sans,Arial,sans-serif" font-size="7.4" fill="#1e293b" text-anchor="middle">learn &middot; 25%</text>
+        <rect x="87" y="16" width="182.6" height="22" fill="#dce5f3" stroke="#1e3a63" stroke-width="1.3"/>
+        <text x="178.3" y="30" font-family="Liberation Sans,Arial,sans-serif" font-size="7.4" font-weight="700" fill="#1e3a63" text-anchor="middle">solve problems &middot; 55%</text>
+        <rect x="269.6" y="16" width="66.4" height="22" fill="#1e3a63" stroke="#1e3a63" stroke-width="1.2"/>
+        <text x="302.8" y="30" font-family="Liberation Sans,Arial,sans-serif" font-size="7.4" fill="#fff" text-anchor="middle">build &middot; 20%</text>
+        <text x="170" y="54" font-family="Liberation Serif,serif" font-size="7.2" font-style="italic" fill="#64748b" text-anchor="middle">A suggested split, not a measured one: most of the learning happens while you solve.</text>
+      </svg>
+    </figure>
+  </div>
+  <div class="col">
+    <div class="eyebrow">SECTION 34</div>
+    <h2 class="sec">Where to Practise</h2>
+    <table class="tbl compact">
+      <thead><tr><th style="width:38%">PLATFORM</th><th>BEST FOR</th></tr></thead>
+      <tbody>
+        <tr><td><b>SQLBolt</b></td><td>First week, zero setup</td></tr>
+        <tr><td><b>LeetCode Top SQL 50</b></td><td>A structured 50-problem interview path</td></tr>
+        <tr><td><b>HackerRank SQL</b></td><td>Easy-to-medium drills, campus OAs</td></tr>
+        <tr><td><b>DataLemur</b></td><td>Real company questions, analytics focus</td></tr>
+        <tr><td><b>StrataScratch</b></td><td>Longer analytics problems</td></tr>
+        <tr><td><b>Kaggle Learn SQL</b></td><td>Practice on real datasets</td></tr>
+      </tbody>
+    </table>
+    <h3 class="sub">Three Projects for Your CV</h3>
+    <p><b>1. Analyse a public dataset.</b> Load a Kaggle CSV into PostgreSQL and answer ten business questions with a funnel, a cohort table and a streak. Publish the queries and findings on GitHub.</p>
+    <p><b>2. Design an app's database.</b> A library or food-delivery app: an ER diagram, tables in 3NF, constraints and seed data, with the reasoning in a README.</p>
+    <p><b>3. Tune a slow query.</b> Generate a million rows with <code>generate_series</code>, time a slow query, add the right index, and show both plans side by side.</p>
+    <div class="rule">
+      <span class="rk">RULE</span>
+      <p>Solve every problem twice: once to get it right, and again a week later without notes.</p>
+    </div>
+    <div class="box try">
+      <div class="box-head">TRACK IT</div>
+      <div class="box-body">Keep one sheet of every problem: date, pattern, time taken, and the mistake you made. Re-solve the ones you got wrong every Sunday.</div>
+    </div>
+  </div>
+</div>
+
+</div>
+<footer class="foot"><span>SHUBH JAIN &middot; <svg class="x-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" fill="currentColor"/></svg>@SHUBH19</span></footer>
+</section>
+<section class="page" data-page="19">
+<div class="inner">
+<header class="runhead"><span>SQL FROM ZERO TO PRO 2027</span><span>19 / 20</span></header>
+
+<div class="full-top">
+  <div class="eyebrow">SECTION 35</div>
+  <h2 class="sec">Dialect Cheat Sheet: Same Idea, Different Words</h2>
+  <table class="tbl mono-tbl">
+    <thead><tr><th style="width:22%">task</th><th style="width:28%">PostgreSQL</th><th style="width:26%">MySQL</th><th style="width:24%">SQL Server</th></tr></thead>
+    <tbody>
+      <tr><td>First 10 rows</td><td>LIMIT 10</td><td>LIMIT 10</td><td>TOP 10 / OFFSET...FETCH</td></tr>
+      <tr><td>Join text</td><td>a || b</td><td>CONCAT(a, b)</td><td>CONCAT(a, b) or a + b</td></tr>
+      <tr><td>Today's date</td><td>CURRENT_DATE</td><td>CURDATE()</td><td>CAST(GETDATE() AS date)</td></tr>
+      <tr><td>Auto-increment ID</td><td>GENERATED ... AS IDENTITY</td><td>AUTO_INCREMENT</td><td>IDENTITY(1,1)</td></tr>
+      <tr><td>Insert or update</td><td>ON CONFLICT ... DO UPDATE</td><td>ON DUPLICATE KEY UPDATE</td><td>MERGE</td></tr>
+      <tr><td>Ignore case</td><td>ILIKE</td><td>LIKE (default collation)</td><td>LIKE (default collation)</td></tr>
+      <tr><td>List into text</td><td>STRING_AGG(x, ',')</td><td>GROUP_CONCAT(x)</td><td>STRING_AGG(x, ',')</td></tr>
+      <tr><td>True / false</td><td>BOOLEAN</td><td>BOOLEAN (= TINYINT(1))</td><td>BIT</td></tr>
+      <tr><td>Default isolation</td><td>Read Committed</td><td>Repeatable Read</td><td>Read Committed</td></tr>
+    </tbody>
+  </table>
+</div>
+<div class="cols">
+  <div class="col">
+    <p>SQLite, common in mobile apps and tests, follows PostgreSQL for <code>LIMIT</code> and <code>||</code>. The core (SELECT, joins, GROUP BY, windows, CTEs) is the same everywhere: learn one dialect well and the rest is vocabulary.</p>
+    <div class="eyebrow">SECTION 36</div>
+    <h2 class="sec">Ten Mistakes Everyone Makes Once</h2>
+    <div class="box"><div class="box-head">1 &middot; = NULL</div><div class="box-body"><code>WHERE x = NULL</code> matches nothing. Use <code>IS NULL</code>.</div></div>
+    <div class="box"><div class="box-head">2 &middot; NOT IN WITH A NULL</div><div class="box-body">One NULL in the list returns zero rows. Use <code>NOT EXISTS</code>.</div></div>
+    <div class="box"><div class="box-head">3 &middot; INTEGER DIVISION</div><div class="box-body">In PostgreSQL <code>5 / 2</code> is 2. Write <code>5.0 / 2</code> or cast first, especially for percentages.</div></div>
+    <div class="box"><div class="box-head">4 &middot; BETWEEN ON TIMESTAMPS</div><div class="box-body"><code>BETWEEN '2026-12-01' AND '2026-12-31'</code> misses most of the 31st. Use <code>&gt;= start AND &lt; next_day</code>.</div></div>
+    <div class="box"><div class="box-head">5 &middot; LEFT JOIN FILTERED IN WHERE</div><div class="box-body">Silently turns it into an inner join. Move the condition into <code>ON</code>.</div></div>
+  </div>
+  <div class="col">
+    <div class="box" style="margin-top:0"><div class="box-head">6 &middot; DISTINCT TO HIDE A BAD JOIN</div><div class="box-body">Duplicates mean the join multiplied rows. Fix the join, don't paper over it.</div></div>
+    <div class="box"><div class="box-head">7 &middot; NO ORDER BY</div><div class="box-body">Without it, row order is not guaranteed, even if it looks sorted today.</div></div>
+    <div class="box"><div class="box-head">8 &middot; MONEY AS FLOAT</div><div class="box-body"><code>0.1 + 0.2</code> isn't exactly 0.3 in floating point. Use <code>NUMERIC</code>.</div></div>
+    <div class="box"><div class="box-head">9 &middot; SELECT * IN APP CODE</div><div class="box-body">Slower, breaks when columns change, blocks index-only scans. Name the columns.</div></div>
+    <div class="box"><div class="box-head">10 &middot; STRING-BUILT QUERIES</div><div class="box-body">Opens the door to SQL injection. Always use parameters.</div></div>
+  </div>
+</div>
+
+</div>
+<footer class="foot"><span>SHUBH JAIN &middot; <svg class="x-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" fill="currentColor"/></svg>@SHUBH19</span></footer>
+</section>
+<section class="page" data-page="20">
+<div class="inner">
+<header class="runhead"><span>SQL FROM ZERO TO PRO 2027</span><span>20 / 20</span></header>
+
+<div class="full-top">
+  <div class="eyebrow">SECTION 37</div>
+  <h2 class="sec">Every Resource, One Page</h2>
+  <table class="tbl compact">
+    <thead><tr><th style="width:16%">STAGE</th><th style="width:42%">START HERE (FREE)</th><th>GO DEEPER</th></tr></thead>
+    <tbody>
+      <tr><td><b>Basics</b></td><td>SQLBolt &middot; freeCodeCamp.org (YouTube) &middot; Alex The Analyst</td><td><i>Learning SQL</i>, Alan Beaulieu (3rd ed.)</td></tr>
+      <tr><td><b>Joins, subqueries</b></td><td>SQLZoo &middot; techTFQ (YouTube)</td><td>PostgreSQL docs: Tutorial, WITH Queries</td></tr>
+      <tr><td><b>Windows</b></td><td>PostgreSQL tutorial: Window Functions</td><td>DataLemur window questions</td></tr>
+      <tr><td><b>Design</b></td><td>&mdash;</td><td><i>Grokking Relational Database Design</i>; <i>SQL Antipatterns</i>, Bill Karwin</td></tr>
+      <tr><td><b>Performance</b></td><td><i>Use The Index, Luke</i>, Markus Winand (free online)</td><td><i>More SQL Antipatterns</i>, Bill Karwin (2026)</td></tr>
+      <tr><td><b>Internals</b></td><td>CMU 15-445, Andy Pavlo (YouTube, Fall 2025)</td><td><i>Designing Data-Intensive Applications</i>, 2nd ed.</td></tr>
+      <tr><td><b>Analytics</b></td><td>Luke Barousse: SQL for Data Analytics (YouTube)</td><td><i>SQL for Data Analysis</i>, Cathy Tanimura; <i>The Data Warehouse Toolkit</i></td></tr>
+      <tr><td><b>Interviews</b></td><td>LeetCode Top SQL 50 &middot; DataLemur &middot; HackerRank</td><td>Ankit Bansal (YouTube) &middot; StrataScratch</td></tr>
+    </tbody>
+  </table>
+</div>
+<div class="cols">
+  <div class="col">
+    <div class="eyebrow">FINAL CHECKLIST</div>
+    <h2 class="sec">You Are Ready When...</h2>
+    <ul class="chk-list">
+      <li><span class="chk-box"></span><span>You can draw the logical order of a query from memory.</span></li>
+      <li><span class="chk-box"></span><span>You predict NULL behaviour before running a query.</span></li>
+      <li><span class="chk-box"></span><span>You know a join's row count before you run it.</span></li>
+      <li><span class="chk-box"></span><span>You write CTEs in steps you can explain out loud.</span></li>
+      <li><span class="chk-box"></span><span>RANK vs DENSE_RANK vs ROW_NUMBER is automatic.</span></li>
+      <li><span class="chk-box"></span><span>You can design a 3NF schema with constraints.</span></li>
+      <li><span class="chk-box"></span><span>You read an EXPLAIN plan and fix the slow step.</span></li>
+      <li><span class="chk-box"></span><span>You can explain isolation levels and deadlocks.</span></li>
+      <li><span class="chk-box"></span><span>You've solved all of LeetCode's Top SQL 50.</span></li>
+      <li><span class="chk-box"></span><span>Three SQL projects are public on GitHub.</span></li>
+    </ul>
+    <div class="rule" style="margin-top:0.2in">
+      <span class="rk">WRITTEN BY</span>
+      <p style="font-style:normal;font-size:10pt">Shubh Jain &middot; <svg class="x-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" fill="currentColor"/></svg>@shubh19</p>
+    </div>
+  </div>
+  <div class="col">
+    <div class="eyebrow">ALL THE RULES</div>
+    <h2 class="sec">Thirteen Lines to Remember</h2>
+    <ol class="rule-list">
+      <li><span class="rn">1</span><span>Ask what happens to the NULL rows.</span></li>
+      <li><span class="rn">2</span><span>Filter rows with WHERE, groups with HAVING.</span></li>
+      <li><span class="rn">3</span><span>Name the join's cardinality before you write it.</span></li>
+      <li><span class="rn">4</span><span>UNION ALL unless you need duplicates gone.</span></li>
+      <li><span class="rn">5</span><span>Totals beside every row? Window, not GROUP BY.</span></li>
+      <li><span class="rn">6</span><span>Recursion needs an anchor, a step and a stop.</span></li>
+      <li><span class="rn">7</span><span>Put every rule you can into constraints.</span></li>
+      <li><span class="rn">8</span><span>Normalise first; denormalise only when measured.</span></li>
+      <li><span class="rn">9</span><span>Index what you filter, join and sort by. Verify with EXPLAIN.</span></li>
+      <li><span class="rn">10</span><span>Measure, change one thing, measure again.</span></li>
+      <li><span class="rn">11</span><span>Unit, time bucket, compare: that's analytics.</span></li>
+      <li><span class="rn">12</span><span>Ties, NULLs and empty results win interviews.</span></li>
+      <li><span class="rn">13</span><span>Solve every problem twice.</span></li>
+    </ol>
+  </div>
+</div>
+
+</div>
+<footer class="foot"><span>SHUBH JAIN &middot; <svg class="x-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" fill="currentColor"/></svg>@SHUBH19</span></footer>
+</section>
+</body>
+</html>
