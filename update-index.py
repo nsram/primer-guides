@@ -29,6 +29,7 @@ GUIDES = [
     ("forward-deployed-engineer", "How to Become a Forward Deployed Engineer in 2027", "engineering", 12),
     ("system-design-playbook", "The System Design Playbook 2027", "engineering", 12),
     ("dsa-roadmap", "The DSA Roadmap: From Zero to OA Ready for 2027", "engineering", 12),
+    ("fde-interview-playbook", "The FDE Interview Playbook 2027", "engineering", 12),
 ]
 TOPICS = {"thinking", "strategy", "behavior", "health", "engineering", "more"}
 

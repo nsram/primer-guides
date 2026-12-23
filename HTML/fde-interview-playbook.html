@@ -1,0 +1,1121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=816">
+<title>The FDE Interview Playbook 2027</title>
+<style>
+@page{size:8.5in 11in;margin:0}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:#ececeb;color:#161616;font-family:"Liberation Serif","Times New Roman",Times,serif;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+.page{position:relative;background:#fff;width:8.5in;height:11in;margin:0 auto;break-after:page;break-inside:avoid;overflow:hidden}
+.page:last-of-type{break-after:auto}
+.inner{position:absolute;left:0.56in;right:0.56in;top:0.42in;bottom:0.52in;display:flex;flex-direction:column}
+.cover-page .inner{top:0.46in}
+.runhead{display:flex;justify-content:space-between;align-items:center;font-family:"Liberation Sans",Arial,sans-serif;font-size:7.6pt;letter-spacing:.12em;color:#4a5568;margin-bottom:0.18in;flex:none}
+.cover-bar{height:5pt;background:#161616;margin-bottom:0.2in}
+.cover-title{margin:0;font-size:35pt;line-height:1.05;font-weight:700;letter-spacing:-0.015em;color:#111}
+.cover-sub{margin:0.1in 0 0.12in;font-size:19pt;line-height:1.15;font-weight:400;font-style:italic;color:#1e3a63}
+.cover-meta{border-top:0.8pt solid #9ca3af;padding-top:0.08in;margin-bottom:0.18in;font-family:"Liberation Sans",Arial,sans-serif;font-size:7.6pt;letter-spacing:.14em;color:#4a5568;display:flex;align-items:center;gap:0.06in}
+.x-mark{display:inline-block;width:0.85em;height:0.85em;vertical-align:-0.08em;margin-right:1pt}
+.cols{display:grid;grid-template-columns:1fr 1fr;column-gap:0.36in;position:relative;flex:1;min-height:0}
+.cols::after{content:"";position:absolute;top:0;bottom:0;left:50%;width:0.8pt;background:#2d3748;transform:translateX(-0.4pt)}
+.col{min-width:0;display:flex;flex-direction:column}
+.eyebrow{font-family:"Liberation Sans",Arial,sans-serif;font-size:7.4pt;font-weight:400;letter-spacing:.16em;color:#4a5568;text-transform:uppercase;margin:0 0 0.06in}
+h2.sec{margin:0 0 0.1in;font-size:15.5pt;line-height:1.14;font-weight:700;letter-spacing:-0.01em;color:#111}
+.col > .eyebrow:not(:first-child){margin-top:0.16in}
+h3.sub{margin:0.13in 0 0.06in;font-size:11.6pt;line-height:1.2;font-weight:700;color:#111}
+p{margin:0 0 0.095in;font-size:9.6pt;line-height:1.38;color:#181818;text-align:left}
+p.tight{margin-bottom:0.07in}
+p.lead{font-size:9.7pt;line-height:1.4}
+b,strong{font-weight:700}
+.dropcap{float:left;font-weight:700;color:#111;font-size:40pt;line-height:0.78;padding:0.03in 0.08in 0 0;font-family:"Liberation Serif",Georgia,serif}
+code{font-family:"Liberation Mono","Courier New",monospace;font-size:8.4pt;background:#eef2f7;padding:0.5pt 3pt;border-radius:2pt;color:#16243b}
+pre.sql{margin:0.04in 0 0.1in;background:#eef2f8;border-left:2.4pt solid #1e3a63;padding:0.08in 0.1in;font-family:"Liberation Mono","Courier New",monospace;font-size:7.9pt;line-height:1.38;color:#1a202c;white-space:pre;overflow:hidden}
+pre.sql .kw{font-weight:700;color:#1e3a63}
+pre.sql .cm{font-style:italic;color:#64748b}
+.res-cap{font-size:8pt;font-style:italic;color:#4a5568;margin:0.02in 0 0.03in}
+table.tbl{width:100%;border-collapse:collapse;margin:0.04in 0 0.1in;font-size:8.6pt;line-height:1.32}
+table.tbl th{font-family:"Liberation Sans",Arial,sans-serif;font-size:7pt;font-weight:400;letter-spacing:.12em;text-transform:uppercase;color:#4a5568;text-align:left;padding:0.04in 0.05in 0.05in 0;border-bottom:1.1pt solid #1e293b}
+table.tbl td{padding:0.055in 0.05in 0.055in 0;border-bottom:0.5pt solid #cbd5e1;vertical-align:top}
+table.tbl.mono-tbl th{font-family:"Liberation Mono","Courier New",monospace;font-size:7.5pt;text-transform:none;letter-spacing:0;color:#334155}
+table.tbl.mono-tbl td{font-family:"Liberation Mono","Courier New",monospace;font-size:7.7pt;padding:0.04in 0.05in 0.04in 0}
+table.tbl.compact td{padding:0.04in 0.04in 0.04in 0;font-size:8.3pt}
+.box{border:0.9pt solid #2c4a70;border-radius:3.5pt;margin:0.06in 0 0.1in;overflow:hidden;background:#fff}
+.box-head{font-family:"Liberation Sans",Arial,sans-serif;font-size:6.8pt;letter-spacing:.14em;text-transform:uppercase;color:#2c4a70;padding:0.055in 0.1in;border-bottom:0.7pt solid #2c4a70;background:#fff}
+.box.try .box-head{background:#e4ebf5;color:#1e3a63;font-weight:700}
+.box.learn{padding:0.08in 0.1in}
+.box.learn .learn-head{font-family:"Liberation Sans",Arial,sans-serif;font-size:6.8pt;letter-spacing:.14em;text-transform:uppercase;color:#4a5568;margin:0 0 0.06in}
+.box-body{padding:0.075in 0.1in;font-size:8.7pt;line-height:1.36}
+.box-body p:last-child{margin-bottom:0}
+.learn-list{list-style:none;margin:0;padding:0;font-size:8.4pt;line-height:1.35}
+.learn-list li{margin-bottom:0.055in;padding-left:0.11in;text-indent:-0.11in}
+.learn-list li:last-child{margin-bottom:0}
+.learn-list .arr{color:#1e3a63;font-weight:700;margin-right:3pt}
+.learn-list em{color:#334155}
+.arrow-list{list-style:none;margin:0;padding:0;font-size:8.6pt;line-height:1.38}
+.arrow-list li{margin-bottom:0.06in;padding-left:0.16in;text-indent:-0.16in}
+.arrow-list li:last-child{margin-bottom:0}
+.arrow-list .a{color:#1e3a63;margin-right:4pt}
+.rule{background:#eef2f8;padding:0.09in 0.12in;margin:0.06in 0 0.1in}
+.rule .rk{font-family:"Liberation Sans",Arial,sans-serif;font-size:6.8pt;letter-spacing:.15em;text-transform:uppercase;color:#4a5568;margin:0 0 0.04in;display:block}
+.rule p{margin:0;font-size:9pt;line-height:1.36;font-style:italic;color:#111}
+.fig{margin:0.05in 0 0.09in;text-align:center}
+.fig svg{display:block;width:100%;height:auto;overflow:visible}
+.figcap{font-size:7.8pt;font-style:italic;color:#4a5568;margin-top:0.04in;line-height:1.3}
+.bad{color:#b91c1c;font-weight:700}
+.good{color:#1e3a63;font-weight:700}
+.qa-item{margin:0 0 0.075in;font-size:8.6pt;line-height:1.34}
+.qa-item b{color:#111}
+.chk-list{list-style:none;margin:0.06in 0 0.1in;padding:0;font-size:8.9pt;line-height:1.38}
+.chk-list li{display:flex;align-items:flex-start;gap:0.08in;margin-bottom:0.075in}
+.chk-box{flex:none;width:8.5pt;height:8.5pt;border:0.9pt solid #2c4a70;margin-top:2pt;display:inline-block}
+.rule-list{list-style:none;margin:0.06in 0 0;padding:0;font-size:8.9pt;line-height:1.4}
+.rule-list li{display:flex;gap:0.09in;margin-bottom:0.07in}
+.rule-list .rn{flex:none;width:0.18in;font-family:"Liberation Sans",Arial,sans-serif;font-weight:700;font-size:8.3pt;color:#1e3a63;text-align:right}
+.full-top{margin-bottom:0.14in;flex:none}
+footer.foot{position:absolute;left:0.56in;right:0.56in;bottom:0.24in;text-align:center;font-family:"Liberation Sans",Arial,sans-serif;font-size:7.5pt;letter-spacing:.14em;color:#4a5568}
+@media screen{body{padding:0 0 20px}.page{margin:0 auto 20px;box-shadow:0 1px 8px #0002}.guide-nav{position:sticky;top:0;z-index:100;background:rgba(249,248,242,.95);backdrop-filter:blur(6px);border-bottom:1px solid #c9cdc2;padding:10px 16px;margin-bottom:20px;font-family:Arial,"Helvetica Neue",sans-serif}.guide-nav-inner{max-width:8.5in;margin:0 auto;display:flex;align-items:center}.guide-back{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border-radius:99px;background:#152520;color:#f9f8f2;text-decoration:none;font-size:13px;font-weight:600;letter-spacing:.02em}.guide-back:hover{background:#e34a26}}
+@media print{body{background:white}.page{margin:0}.guide-nav{display:none!important}}
+
+/* r06 additions */
+.stack{display:flex;flex-direction:column;gap:0.045in;margin:0.06in 0 0.02in}
+.stack .sb{border:1pt solid #1f2937;border-radius:4pt;text-align:center;font-family:"Liberation Sans",Arial,sans-serif;font-size:7.6pt;padding:0.045in 0.04in;background:#fff}
+.stack .sb.hl{border:1.6pt solid #1e3a63;background:#dce5f3;font-weight:700;color:#1e3a63}
+.note{font-size:7.7pt;font-style:italic;color:#4a5568;margin:0.02in 0 0.08in;line-height:1.3}
+.note.c{text-align:center}
+hr.sep{border:0;border-top:0.8pt solid #64748b;margin:0.08in 0}
+hr.sep2{border:0;border-top:0.8pt solid #64748b;margin:0.02in 0 0.08in}
+.dash-list{list-style:none;margin:0.05in 0 0.09in;padding:0;font-size:8.7pt;line-height:1.36}
+.dash-list li{margin-bottom:0.06in;padding-left:0.15in;text-indent:-0.15in}
+.dash-list li::before{content:"\2192";color:#1e3a63;margin-right:4pt}
+.lbl-list{margin:0.04in 0 0.09in;font-size:8.4pt;line-height:1.34}
+.lbl-list div{margin-bottom:0.045in}
+.t-label{font-family:"Liberation Sans",Arial,sans-serif;font-size:6.8pt;letter-spacing:.14em;text-transform:uppercase;color:#4a5568;margin:0.1in 0 0.05in}
+table.tbl td.n{font-family:"Liberation Sans",Arial,sans-serif;font-weight:700;color:#1e3a63;width:0.2in}
+.mono-block{margin:0.04in 0 0.1in;background:#eef2f8;border-left:2.4pt solid #1e3a63;padding:0.08in 0.1in;font-family:"Liberation Mono","Courier New",monospace;font-size:7.6pt;line-height:1.42;white-space:pre;overflow:hidden}
+.mono-block b{color:#1e3a63}
+.tmpl{display:grid;grid-template-columns:auto 1fr;column-gap:0.12in;row-gap:0.02in}
+.closing{margin-top:0.25in;text-align:center;font-size:15pt;color:#111}
+.closing i{color:#1e3a63}
+.src-list{margin:0.04in 0 0.08in;padding:0 0 0 0.2in;font-size:8pt;line-height:1.34}
+.src-list li{margin-bottom:0.05in}
+
+/* r07 additions */
+.cover-sub2{margin:0.12in 0 0.16in;font-size:11.5pt;font-style:italic;color:#1e3a63}
+.learn-plain{border-top:0.8pt solid #64748b;border-bottom:0.8pt solid #64748b;padding:0.07in 0;margin:0.08in 0 0.1in;font-size:8.4pt;line-height:1.36}
+.learn-plain .learn-head{font-family:"Liberation Sans",Arial,sans-serif;font-size:6.8pt;letter-spacing:.14em;text-transform:uppercase;color:#4a5568;margin:0 0 0.05in}
+.learn-plain p{font-size:8.4pt;line-height:1.36;margin:0}
+table.tbl td.q{width:48%}
+.budget{display:flex;border:1pt solid #1f2937;margin:0.04in 0 0}
+.budget div{border-right:0.7pt solid #1f2937;text-align:center;font-family:"Liberation Sans",Arial,sans-serif;font-size:6.6pt;padding:0.04in 0.01in;line-height:1.25}
+.budget div:last-child{border-right:0}
+.budget div.hl{background:#dce5f3;font-weight:700}
+
+</style>
+</head>
+<body>
+<nav class="guide-nav" aria-label="Guide navigation"><div class="guide-nav-inner"><a class="guide-back" href="../">&larr; All Field Guides</a></div></nav>
+<section class="page cover-page" data-page="1">
+<div class="inner">
+<div class="cover-bar"></div>
+<h1 class="cover-title">The FDE Interview<br><span style="font-style:italic;font-weight:400;color:#1e3a63">Playbook</span><br>2027</h1>
+<div class="cover-sub2">Part 2: how Palantir, OpenAI, Anthropic &amp; Databricks actually hire</div>
+<div class="cover-meta"><span>PART 2</span><span>&middot;</span><span>2027 EDITION</span></div>
+<div class="cols">
+  <div class="col">
+    <p class="lead"><span class="dropcap">P</span>art 1 showed the path to becoming a Forward Deployed Engineer. This part is about the hardest door on that path: the interview. FDE loops look nothing like the coding interviews most engineers have practised for, and strong coders fail them every week.</p>
+    <p>Everything here comes from candidate reports, published prep guides, job posts and talks by people who have run these loops. No company publishes its official FDE loop, so treat every round count and timing as typical, not guaranteed, and confirm yours with the recruiter.</p>
+    <hr class="sep">
+    <div class="eyebrow">INSIDE THIS WORKBOOK</div>
+    <p style="font-size:8.9pt">The full loop and what each round really tests &middot; round-by-round loops at Palantir, OpenAI, Anthropic, Databricks, Google, ElevenLabs and more &middot; the decomposition case, with a worked answer &middot; take-homes and staged builds &middot; coding, system design and AI deployment rounds &middot; customer role-plays and values rounds &middot; 40 real questions with what a good answer covers &middot; the mistakes that sink strong engineers &middot; a four-week sprint.</p>
+    <hr class="sep2">
+    <p style="font-size:8.9pt">Read it in order once. Then keep the section for your next round open the night before, and the four-week plan on your wall.</p>
+  </div>
+  <div class="col">
+    <div class="eyebrow">SECTION 01</div>
+    <h2 class="sec">Why FDE Loops Are<br>Different</h2>
+    <p>A normal software loop asks: can you solve a well-defined problem alone? An FDE loop asks: can you take a vague business problem, a messy dataset and a nervous customer, and ship something that works? The job is judged in production, so the interview is too.</p>
+    <table class="tbl compact">
+      <thead><tr><th style="width:22%"></th><th style="width:36%">SWE loop</th><th>FDE loop</th></tr></thead>
+      <tbody>
+        <tr><td><b>Problem</b></td><td>Clearly specified</td><td>Vague, often one sentence</td></tr>
+        <tr><td><b>Coding</b></td><td>Algorithm puzzles</td><td>Messy data, APIs, staged builds</td></tr>
+        <tr><td><b>Signature round</b></td><td>System design</td><td>Open-ended decomposition case</td></tr>
+        <tr><td><b>People skills</b></td><td>Behavioural round</td><td>Tested in every round, plus a customer role-play</td></tr>
+      </tbody>
+    </table>
+    <p class="note">Compiled from Aced (formerly Exponent) and AI Codex FDE guides, 2026.</p>
+    <div class="rule">
+      <span class="rk">RULE</span>
+      <p>Prepare for the job, not the puzzle. FDE interviews grade how you think with a customer in the room.</p>
+    </div>
+  </div>
+</div>
+</div>
+<footer class="foot"></footer>
+</section>
+<section class="page" data-page="2">
+<div class="inner">
+<header class="runhead"><span>THE FDE INTERVIEW PLAYBOOK &middot; 2027</span><span>02 / 14</span></header>
+<div class="cols">
+  <div class="col">
+    <p>The demand is real. Employers posted 35,745 jobs with &ldquo;forward deployed&rdquo; in the title from January to November 2026, 6.1 times the same months of 2025, by FourWeekMBA&rsquo;s count. In early December 2026, Databricks, Palantir and OpenAI alone held 188 of 358 open FDE roles at the AI companies it tracks.</p>
+    <p>That popularity raises the bar. More candidates now apply with good r&eacute;sum&eacute;s, so the loop is where the decision happens, and the open-ended case round decides more outcomes than any other. One analysis estimates only about four in ten candidates clear it.</p>
+    <div class="rule">
+      <span class="rk">RULE</span>
+      <p>Every round is a customer meeting in disguise. Ask, scope, ship, explain.</p>
+    </div>
+    <div class="eyebrow">SECTION 02</div>
+    <h2 class="sec">The Full Loop, Round by<br>Round</h2>
+    <p>Most FDE loops run <b>five to eight rounds over three to six weeks</b>. AI startups move fastest, around three to four weeks; Palantir, OpenAI and Anthropic usually take four to six. Here is the full menu. Your loop will use most of it, in some order.</p>
+    <figure class="fig">
+      <svg viewBox="0 0 340 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The typical FDE loop, eight rounds">
+        <defs><marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1f2937"/></marker></defs>
+        <g stroke="#1f2937" stroke-width="1.1" fill="none">
+          <line x1="156" y1="22" x2="180" y2="22" marker-end="url(#ar2)"/>
+          <line x1="257" y1="40" x2="257" y2="49" marker-end="url(#ar2)"/>
+          <line x1="184" y1="70" x2="160" y2="70" marker-end="url(#ar2)"/>
+          <line x1="82" y1="88" x2="82" y2="97" marker-end="url(#ar2)"/>
+          <line x1="156" y1="118" x2="180" y2="118" marker-end="url(#ar2)"/>
+          <line x1="257" y1="136" x2="257" y2="145" marker-end="url(#ar2)"/>
+          <line x1="184" y1="166" x2="160" y2="166" marker-end="url(#ar2)"/>
+        </g>
+        <g fill="#fff" stroke="#1f2937" stroke-width="1.2">
+          <rect x="9" y="4" width="147" height="36" rx="4"/>
+          <rect x="184" y="4" width="147" height="36" rx="4"/>
+          <rect x="9" y="52" width="147" height="36" rx="4"/>
+          <rect x="184" y="52" width="147" height="36" rx="4"/>
+          <rect x="9" y="100" width="147" height="36" rx="4"/>
+          <rect x="9" y="148" width="147" height="36" rx="4"/>
+          <rect x="184" y="148" width="147" height="36" rx="4"/>
+        </g>
+        <rect x="184" y="100" width="147" height="36" rx="4" fill="#dce5f3" stroke="#1e3a63" stroke-width="1.8"/>
+        <g font-family="Liberation Sans,Arial,sans-serif" text-anchor="start">
+          <text x="17" y="19" font-size="7.6" font-weight="700" fill="#111">1 &middot; Recruiter screen</text>
+          <text x="17" y="32" font-size="6.6" fill="#64748b">30 min &middot; why FDE, why us</text>
+          <text x="192" y="19" font-size="7.6" font-weight="700" fill="#111">2 &middot; Hiring manager</text>
+          <text x="192" y="32" font-size="6.6" fill="#64748b">45&ndash;60 min &middot; one project, deep</text>
+          <text x="17" y="67" font-size="7.6" font-weight="700" fill="#111">3 &middot; Practical coding</text>
+          <text x="17" y="80" font-size="6.6" fill="#64748b">60 min &middot; messy, staged tasks</text>
+          <text x="192" y="67" font-size="7.6" font-weight="700" fill="#111">4 &middot; System design</text>
+          <text x="192" y="80" font-size="6.6" fill="#64748b">60 min &middot; a real deployment</text>
+          <text x="17" y="115" font-size="7.6" font-weight="700" fill="#111">5 &middot; Take-home (some)</text>
+          <text x="17" y="128" font-size="6.6" fill="#64748b">4 hrs to 1 week &middot; build + defend</text>
+          <text x="192" y="115" font-size="7.6" font-weight="700" fill="#1e3a63">6 &middot; Decomposition case</text>
+          <text x="192" y="128" font-size="6.6" fill="#1e3a63">45&ndash;60 min &middot; vague problem &rarr; plan</text>
+          <text x="17" y="163" font-size="7.6" font-weight="700" fill="#111">7 &middot; Customer role-play</text>
+          <text x="17" y="176" font-size="6.6" fill="#64748b">45 min &middot; bad news, pushback</text>
+          <text x="192" y="163" font-size="7.6" font-weight="700" fill="#111">8 &middot; Behaviour and values</text>
+          <text x="192" y="176" font-size="6.6" fill="#64748b">45&ndash;60 min &middot; stories, ethics</text>
+        </g>
+      </svg>
+      <div class="figcap" style="font-size:7pt">Order varies by company; the shaded round decides most loops</div>
+      <div class="figcap">The typical FDE loop. Durations from candidate-reported guides, 2026.</div>
+    </figure>
+  </div>
+  <div class="col">
+    <table class="tbl compact">
+      <thead><tr><th style="width:30%">Round</th><th>What it really tests</th></tr></thead>
+      <tbody>
+        <tr><td><b>Recruiter</b></td><td>A specific answer to &ldquo;why FDE, not SWE?&rdquo; Generic motivation gets people cut here.</td></tr>
+        <tr><td><b>Hiring manager</b></td><td>Ownership: what <i>you</i> built, decided and would change.</td></tr>
+        <tr><td><b>Coding</b></td><td>Working, tested code on messy input, narrated aloud.</td></tr>
+        <tr><td><b>System design</b></td><td>Data flow, security boundaries, failure and rollback for a real customer.</td></tr>
+        <tr><td><b>Take-home</b></td><td>Product sense, build quality and how you defend choices.</td></tr>
+        <tr><td><b>Decomposition</b></td><td>Structure under ambiguity: questions before answers.</td></tr>
+        <tr><td><b>Customer role-play</b></td><td>Calm, honest, options-based communication.</td></tr>
+        <tr><td><b>Values</b></td><td>Judgment and self-awareness. At some labs, the hardest round.</td></tr>
+      </tbody>
+    </table>
+    <div class="t-label">FIVE QUESTIONS FOR YOUR RECRUITER</div>
+    <ul class="chk-list">
+      <li><span class="chk-box"></span><span>Which rounds are in my loop, in what order, and how long is each?</span></li>
+      <li><span class="chk-box"></span><span>Is there a take-home? What are the deliverables and the time limit?</span></li>
+      <li><span class="chk-box"></span><span>Which rounds allow AI coding tools, if any?</span></li>
+      <li><span class="chk-box"></span><span>What industry or customers would this team serve?</span></li>
+      <li><span class="chk-box"></span><span>Which round do candidates find hardest here?</span></li>
+    </ul>
+    <div class="t-label">THE HIRING MANAGER ROUND</div>
+    <p>Pick two projects you can discuss for 30 minutes each: one customer-facing build and one hard technical system. For each, know the problem, your decisions, the numbers, what broke and what you would change. Anthropic engineer Kevin Bai, a former Palantir FDE, puts the job simply: customers buy an outcome, not software or time. Tell your project as an outcome story.</p>
+    <div class="rule">
+      <span class="rk">RULE</span>
+      <p>Ask the recruiter for the exact rounds and which allow AI tools. Prepare for your loop, not the average one.</p>
+    </div>
+  </div>
+</div>
+</div>
+<footer class="foot"></footer>
+</section>
+<section class="page" data-page="3">
+<div class="inner">
+<header class="runhead"><span>THE FDE INTERVIEW PLAYBOOK &middot; 2027</span><span>03 / 14</span></header>
+<div class="cols">
+  <div class="col">
+    <div class="eyebrow">SECTION 03</div>
+    <h2 class="sec">Loops by Company: The Big<br>Three</h2>
+    <p><b>Palantir</b> invented the role (it calls it Forward Deployed Software Engineer, FDSE) and the open-ended round everyone copies. About three to four weeks.</p>
+    <table class="tbl compact">
+      <thead><tr><th style="width:30%">Stage</th><th>Format</th></tr></thead>
+      <tbody>
+        <tr><td><b>Recruiter, 30 min</b></td><td>Motivation, favourite and least favourite projects</td></tr>
+        <tr><td><b>Technical screen</b></td><td>Live coding (CodePair or Karat), or HackerRank with a coding task, a SQL query and an API task</td></tr>
+        <tr><td><b>Onsite, 3 &times; 60 min</b></td><td>Drawn from: <b>decomposition</b>, learning (extend unfamiliar code with docs), coding, re-engineering (find bugs in hundreds of lines), system design</td></tr>
+        <tr><td><b>Hiring manager, 60 min</b></td><td>Re-tests your weakest area; makes the final call</td></tr>
+      </tbody>
+    </table>
+    <p>Behavioural questions take 15&ndash;20 minutes inside each technical round. AI tools are prohibited throughout. Some candidates report a &ldquo;Build to Apply&rdquo; take-home on Palantir&rsquo;s Foundry platform first. Deployment Strategist candidates get a data case and SQL in place of coding.</p>
+    <p><b>OpenAI</b> runs one of three early technical formats depending on team: a take-home plus an AI-enabled coding screen, back-to-back coding and design screens, or one screen built around a project you led. About three to six weeks.</p>
+    <table class="tbl compact">
+      <thead><tr><th style="width:30%">Stage</th><th>Format</th></tr></thead>
+      <tbody>
+        <tr><td><b>Recruiter, 30 min</b></td><td>Why FDE, why now, what you built with the OpenAI API</td></tr>
+        <tr><td><b>Take-home, ~1 week</b></td><td>Working code, a running app and a recorded walkthrough, then a live deep-dive. Some teams set only a few hours or a design doc</td></tr>
+        <tr><td><b>Final, 4&ndash;6 interviews</b></td><td>Over 1&ndash;2 days: staged coding, solution design, project deep dive, behavioural</td></tr>
+      </tbody>
+    </table>
+    <p>Some OpenAI rounds allow AI assistance and others ban it; be ready to explain every line a tool writes. OpenAI aims to decide within a week of the final round.</p>
+  </div>
+  <div class="col">
+    <p><b>Anthropic</b> calls the role Applied AI Engineer or FDE. About four to six weeks.</p>
+    <table class="tbl compact">
+      <thead><tr><th style="width:30%">Stage</th><th>Format</th></tr></thead>
+      <tbody>
+        <tr><td><b>Recruiter, 30 min</b></td><td>Background, level, references requested early</td></tr>
+        <tr><td><b>Use-case screen</b></td><td>Deploy Claude with MCP tools for a long-running task; reliability and context limits</td></tr>
+        <tr><td><b>Staged coding</b></td><td>CodeSignal-style; each stage adds a requirement that forces a refactor</td></tr>
+        <tr><td><b>Hiring manager</b></td><td>One project in depth: why an LLM fit, adoption, time to production</td></tr>
+        <tr><td><b>Final panel</b></td><td>Solution design, plus behavioural and company values</td></tr>
+      </tbody>
+    </table>
+    <p>Prep guides call the values round the hardest at Anthropic; strong technical candidates are cut there. AI tools are not allowed in live interviews unless the interviewer says so.</p>
+    <div class="t-label">QUESTIONS CANDIDATES REPORT</div>
+    <table class="tbl compact">
+      <thead><tr><th style="width:26%">Company</th><th>Reported question</th></tr></thead>
+      <tbody>
+        <tr><td><b>Palantir</b></td><td>Tell me about a time you pushed back on a customer.</td></tr>
+        <tr><td><b>Palantir</b></td><td>Find the double-counting bug in this tally code (re-engineering).</td></tr>
+        <tr><td><b>OpenAI</b></td><td>Have you used the OpenAI API? What did you build?</td></tr>
+        <tr><td><b>OpenAI</b></td><td>How would you change your take-home if the customer&rsquo;s needs shifted?</td></tr>
+        <tr><td><b>OpenAI</b></td><td>Diagnose high latency in an LLM inference pipeline.</td></tr>
+        <tr><td><b>Anthropic</b></td><td>Build a reliable Claude workflow for a long task that risks timing out.</td></tr>
+        <tr><td><b>Anthropic</b></td><td>How would you manage the context window with a very large document?</td></tr>
+        <tr><td><b>Anthropic</b></td><td>Do you have critiques of Anthropic&rsquo;s approach?</td></tr>
+        <tr><td><b>Anthropic</b></td><td>Handle security and compliance for a government contractor using Claude.</td></tr>
+      </tbody>
+    </table>
+    <p>On the critique question, guides report that honest scepticism lands better than pure enthusiasm.</p>
+    <div class="rule">
+      <span class="rk">RULE</span>
+      <p>Read the company&rsquo;s own product docs before the loop. Every case round is easier when you know what they actually sell.</p>
+    </div>
+  </div>
+</div>
+</div>
+<footer class="foot"></footer>
+</section>
+<section class="page" data-page="4">
+<div class="inner">
+<header class="runhead"><span>THE FDE INTERVIEW PLAYBOOK &middot; 2027</span><span>04 / 14</span></header>
+<div class="cols">
+  <div class="col">
+    <div class="eyebrow">SECTION 04</div>
+    <h2 class="sec">Loops by Company:<br>Everyone Else</h2>
+    <p><b>Databricks</b> (most open FDE roles in December 2026): fully remote, four to six weeks. A recruiter call; a 45&ndash;60 minute screen mixing SQL, data manipulation and AI concepts; a 60-minute notebook coding round on dictionaries, strings and lists; a 60-minute decomposition from a vague business goal; and a leadership round mapped to its six values. A hiring committee makes the final call.</p>
+    <p><b>Google</b> runs a newer 2026 FDE format: recruiter, coding and algorithms, a &ldquo;vibe coding&rdquo; session on loose requirements, agentic and ML system design, and Googleyness. Expect six to eight weeks including team matching.</p>
+    <p><b>ElevenLabs</b>: five stages over four to five weeks. A timed CodeSignal test, live Python in a shared doc, a customer case drawn on Excalidraw, then a founder interview. There is no separate behavioural round; it is inside every round.</p>
+    <p><b>Scale AI</b> leans toward defence and government work, with PySpark, data cleaning and cases on unifying messy data. <b>Sierra</b>, <b>Ramp</b> and other startups test their own domain: agent evals, or integrations like SSO and accounting systems.</p>
+    <figure class="fig" style="margin-top:0.12in">
+      <svg viewBox="0 0 340 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Typical time from first call to decision, in weeks, by company">
+        <text x="0" y="9" font-family="Liberation Serif,serif" font-size="7.4" fill="#1e293b">Typical time from first call to decision (weeks)</text>
+        <g stroke="#e2e8f0" stroke-width="0.7">
+          <line x1="150" y1="20" x2="150" y2="166"/>
+          <line x1="176.7" y1="20" x2="176.7" y2="166"/>
+          <line x1="203.3" y1="20" x2="203.3" y2="166"/>
+          <line x1="230" y1="20" x2="230" y2="166"/>
+          <line x1="256.7" y1="20" x2="256.7" y2="166"/>
+          <line x1="283.3" y1="20" x2="283.3" y2="166"/>
+          <line x1="310" y1="20" x2="310" y2="166"/>
+        </g>
+        <line x1="150" y1="20" x2="150" y2="166" stroke="#94a3b8" stroke-width="0.8"/>
+        <g font-family="Liberation Serif,serif" font-size="7.4" fill="#1e293b" text-anchor="end">
+          <text x="142" y="33">Palantir</text>
+          <text x="142" y="53">OpenAI</text>
+          <text x="142" y="73">Anthropic</text>
+          <text x="142" y="93">Databricks</text>
+          <text x="142" y="113">ElevenLabs</text>
+          <text x="142" y="133">AI startups</text>
+          <text x="142" y="153">Google</text>
+        </g>
+        <g fill="#fff" stroke="#1f2937" stroke-width="1.1">
+          <rect x="176.7" y="25" width="26.6" height="12"/>
+          <rect x="176.7" y="45" width="80" height="12"/>
+          <rect x="203.3" y="65" width="53.4" height="12"/>
+          <rect x="203.3" y="85" width="53.4" height="12"/>
+          <rect x="203.3" y="105" width="26.7" height="12"/>
+          <rect x="176.7" y="125" width="26.6" height="12"/>
+        </g>
+        <rect x="256.7" y="145" width="53.3" height="12" fill="#dce5f3" stroke="#1e3a63" stroke-width="1.6"/>
+        <g font-family="Liberation Serif,serif" font-size="7" fill="#334155" text-anchor="middle">
+          <text x="150" y="176">2</text><text x="176.7" y="176">3</text><text x="203.3" y="176">4</text><text x="230" y="176">5</text><text x="256.7" y="176">6</text><text x="283.3" y="176">7</text><text x="310" y="176">8</text>
+        </g>
+        <text x="230" y="188" font-family="Liberation Serif,serif" font-size="6.4" font-style="italic" fill="#475569" text-anchor="middle">Reported ranges; competing offers can shorten them</text>
+      </svg>
+      <div class="figcap">From candidate-reported company guides (Aced, 2026). Google includes team matching.</div>
+    </figure>
+  </div>
+  <div class="col">
+    <table class="tbl compact">
+      <thead><tr><th style="width:26%">Company</th><th>Signature round</th><th style="width:28%">AI in interview</th></tr></thead>
+      <tbody>
+        <tr><td><b>Palantir</b></td><td>Decomposition</td><td>Banned</td></tr>
+        <tr><td><b>OpenAI</b></td><td>1-week take-home + defence</td><td>Some rounds</td></tr>
+        <tr><td><b>Anthropic</b></td><td>Values; Claude use-case</td><td>Only if told</td></tr>
+        <tr><td><b>Databricks</b></td><td>Decomposition to a KPI</td><td>Ask recruiter</td></tr>
+        <tr><td><b>Google</b></td><td>Vibe coding; agent design</td><td>Unconfirmed</td></tr>
+        <tr><td><b>ElevenLabs</b></td><td>Customer case study</td><td>Ask recruiter</td></tr>
+      </tbody>
+    </table>
+    <div class="t-label">WHAT IT PAYS</div>
+    <table class="tbl compact">
+      <thead><tr><th style="width:36%">Employer</th><th>Reported pay</th></tr></thead>
+      <tbody>
+        <tr><td><b>Palantir FDSE</b> (US)</td><td>$171K&ndash;$295K total, median ~$211K</td></tr>
+        <tr><td><b>OpenAI FDE (US)</b></td><td>Base ~$145K&ndash;$325K plus equity</td></tr>
+        <tr><td><b>Google FDE (US)</b></td><td>Base $127K&ndash;$265K by level</td></tr>
+        <tr><td><b>HackerRank FDE, Bengaluru</b></td><td>&#8377;30&ndash;45 lakh, 3+ years</td></tr>
+        <tr><td><b>Startup FDE, Bengaluru</b></td><td>&#8377;20&ndash;80 lakh, 2+ years (Weekday client post)</td></tr>
+      </tbody>
+    </table>
+    <p class="note">US figures: Levels.fyi via Aced, and company listings. India: job posts, 2026.</p>
+    <p><b>In India,</b> Google Cloud is hiring FDEs in Bengaluru, Mumbai and Gurugram, and startups like HackerRank, NanoNets and DevRev post FDE roles in Bengaluru. Indian startup loops are rarely documented, but their posts stress the same three things: shipping code, working with customers and AI in production. Prepare for the same rounds.</p>
+    <div class="t-label">BEFORE ANY LOOP</div>
+    <ul class="chk-list">
+      <li><span class="chk-box"></span><span>Use the product, or its free tier, for an evening.</span></li>
+      <li><span class="chk-box"></span><span>Read two customer case studies from its website.</span></li>
+      <li><span class="chk-box"></span><span>Know which industries its FDE posts mention.</span></li>
+      <li><span class="chk-box"></span><span>Prepare one idea for how you&rsquo;d deploy it at a customer.</span></li>
+    </ul>
+    <div class="rule">
+      <span class="rk">RULE</span>
+      <p>Same skills, different signature round. Find out which round your company weights most and over-prepare for it.</p>
+    </div>
+  </div>
+</div>
+</div>
+<footer class="foot"></footer>
+</section>
+<section class="page" data-page="5">
+<div class="inner">
+<header class="runhead"><span>THE FDE INTERVIEW PLAYBOOK &middot; 2027</span><span>05 / 14</span></header>
+<div class="cols">
+  <div class="col">
+    <div class="eyebrow">SECTION 05</div>
+    <h2 class="sec">The Decomposition Case</h2>
+    <p>You get a deliberately vague, real-world problem in one or two sentences, like &ldquo;help a city cut 911 response times&rdquo;, and 45&ndash;60 minutes. There is no single right answer and usually little or no code. Palantir created the format and publishes its own guide, <b><i>Navigating Open-Ended Questions</i></b>; Databricks, OpenAI, Anthropic and others now run their own version.</p>
+    <table class="tbl compact">
+      <thead><tr><th style="width:36%">What they score</th><th>What it looks like</th></tr></thead>
+      <tbody>
+        <tr><td><b>Clarify first</b></td><td>Questions about users, goal and &ldquo;done&rdquo; before any design</td></tr>
+        <tr><td><b>Stakeholders and metrics</b></td><td>Who decides, who uses it, which number must move</td></tr>
+        <tr><td><b>Data reasoning</b></td><td>What data exists, who owns it, how fresh and dirty it is</td></tr>
+        <tr><td><b>Assumptions</b></td><td>Stated out loud, and revisited when facts change</td></tr>
+        <tr><td><b>Sequencing</b></td><td>Parts ordered by risk and value; a small first version</td></tr>
+        <tr><td><b>Failure modes</b></td><td>What breaks, and what happens then</td></tr>
+        <tr><td><b>Communication</b></td><td>Thinking aloud the whole time; adjusting to pushback</td></tr>
+      </tbody>
+    </table>
+    <p class="note">From Aced&rsquo;s decomposition guidance and techinterview.org, 2026.</p>
+    <p>The most common reason for rejection is jumping to a technical solution in the first minute. Strong candidates spend about the first ten minutes asking questions.</p>
+    <div class="t-label">THE FIVE-STEP FRAMEWORK</div>
+    <ol class="rule-list">
+      <li><span class="rn">1</span><span><b>Clarify the problem.</b> Who suffers, how often, how bad is it today?</span></li>
+      <li><span class="rn">2</span><span><b>Name stakeholders and the success metric.</b> One number that proves it worked.</span></li>
+      <li><span class="rn">3</span><span><b>Map the inputs.</b> Data sources, owners, access, freshness, quality.</span></li>
+      <li><span class="rn">4</span><span><b>Decompose.</b> Split into sub-problems; order them by risk and value.</span></li>
+      <li><span class="rn">5</span><span><b>Propose a walking skeleton,</b> the thinnest end-to-end version that works, then iterate.</span></li>
+    </ol>
+  </div>
+  <div class="col">
+    <p style="font-size:8.4pt;margin-bottom:0.05in"><b>How to spend 60 minutes</b></p>
+    <div class="budget">
+      <div class="hl" style="flex:12"><b>Clarify</b><br><span style="color:#475569">12 min</span></div>
+      <div style="flex:9"><b>Metric</b><br>9</div>
+      <div style="flex:9"><b>Data</b><br>9</div>
+      <div style="flex:20"><b>Decompose + skeleton</b><br>20</div>
+      <div style="flex:7"><b>Risks</b><br>7</div>
+      <div style="flex:3"><b>Wrap</b><br>3</div>
+    </div>
+    <div style="display:flex;justify-content:space-between;font-size:7pt;color:#475569;margin:0.02in 0 0.1in"><span>0</span><span>60 min</span></div>
+    <p class="note c">A suggested budget, not a rule: keep a third of the time before any design</p>
+    <p class="figcap" style="text-align:center;margin-bottom:0.1in">Illustrative time plan built from the scoring guidance above.</p>
+    <div class="box">
+      <div class="box-head">WEAK OPENING</div>
+      <div class="box-body">&ldquo;OK, so I&rsquo;d build a real-time pipeline with Kafka, train a model to predict demand, and put an LLM on top for dispatchers&hellip;&rdquo;</div>
+    </div>
+    <div class="box try">
+      <div class="box-head">STRONG OPENING</div>
+      <div class="box-body">&ldquo;Before I design anything: which calls matter most, how is response time measured today, and what number would make this a success for you?&rdquo;</div>
+    </div>
+    <div class="t-label">QUESTIONS THAT WORK IN ANY CASE</div>
+    <ul class="chk-list">
+      <li><span class="chk-box"></span><span>Who uses this every day, and what do they do now without it?</span></li>
+      <li><span class="chk-box"></span><span>What does success look like in numbers, and by when?</span></li>
+      <li><span class="chk-box"></span><span>What data exists, who owns it, and can we get access?</span></li>
+      <li><span class="chk-box"></span><span>What can&rsquo;t change: systems, rules, budget, people?</span></li>
+      <li><span class="chk-box"></span><span>What is the cost of a wrong answer from this system?</span></li>
+    </ul>
+    <p><b>Deployment Strategist version.</b> Palantir&rsquo;s Deployment Strategist loop keeps this round but uses a business lens: you break the problem into data, logic and a query you could actually run.</p>
+    <div class="rule">
+      <span class="rk">RULE</span>
+      <p>No design before the metric. If you can&rsquo;t say which number moves, you aren&rsquo;t ready to draw boxes.</p>
+    </div>
+  </div>
+</div>
+</div>
+<footer class="foot"></footer>
+</section>
+<section class="page" data-page="6">
+<div class="inner">
+<header class="runhead"><span>THE FDE INTERVIEW PLAYBOOK &middot; 2027</span><span>06 / 14</span></header>
+<div class="cols">
+  <div class="col">
+    <div class="eyebrow">SECTION 06</div>
+    <h2 class="sec">A Decomposition, Worked</h2>
+    <div class="box">
+      <div class="box-head">THE PROMPT</div>
+      <div class="box-body">&ldquo;Our city wants to cut 911 emergency response times. Help us.&rdquo;</div>
+    </div>
+    <p><b>1 &middot; Clarify (first ~12 minutes).</b> Response time from what to what: call answered to unit arriving? Which calls: medical, fire, police? Where is it worst? What is the target, and who set it? What happens today when a call comes in?</p>
+    <p>Suppose the customer says: medical calls, median 11 minutes, target 8, worst in two outer districts, dispatchers pick units by radio and memory.</p>
+    <p><b>2 &middot; Stakeholders and metric.</b> Dispatchers use it; the fire and EMS chief owns the target; the city&rsquo;s IT team owns the systems. The success metric is median call-to-arrival time for medical calls, with a guardrail: no other call type gets slower.</p>
+    <p><b>3 &middot; Inputs.</b> Call logs with timestamps (dispatch system), unit GPS (vehicle tracking), road and traffic data, and hospital locations. Ask: who owns each, can we get read access, how fresh is it, and how clean? Timestamps from two systems rarely agree.</p>
+    <p><b>4 &middot; Decompose.</b> Split the 11 minutes into parts: call handling, dispatch decision, travel. Measure each before fixing anything; the fix depends on where the minutes go.</p>
+    <table class="tbl compact">
+      <thead><tr><th style="width:50%">Sub-problem</th><th style="width:20%">Risk</th><th>Value</th></tr></thead>
+      <tbody>
+        <tr><td><b>Join call logs to GPS; break time into stages</b></td><td>Low</td><td>High: shows where time goes</td></tr>
+        <tr><td><b>Live map of the nearest free unit for dispatchers</b></td><td>Medium</td><td>High if dispatch is slow</td></tr>
+        <tr><td><b>Reposition idle units by predicted demand</b></td><td>High</td><td>High, later</td></tr>
+        <tr><td><b>AI triage of call transcripts</b></td><td>High (safety)</td><td>Unclear; needs evidence</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="col">
+    <p><b>5 &middot; Walking skeleton.</b> Week one: a read-only dashboard that shows each medical call split into handling, dispatch and travel time, by district. No AI, no writes to live systems. It answers the first question safely and earns trust for the next step.</p>
+    <p><b>Risks to name.</b> Bad GPS in the outer districts; dispatcher distrust of a tool that second-guesses them; privacy of call data; and the rule that the system must never block or delay a live dispatch.</p>
+    <div class="box try">
+      <div class="box-head">WHY THIS ANSWER SCORES</div>
+      <div class="box-body">It asks before designing, ties everything to one metric, finds the data owners, ships something safe first, and keeps AI until the data says it helps.</div>
+    </div>
+    <div class="t-label">PRACTICE PROMPTS REPORTED BY CANDIDATES</div>
+    <ul class="chk-list">
+      <li><span class="chk-box"></span><span>Sync two employee record systems after an acquisition.</span></li>
+      <li><span class="chk-box"></span><span>Unify fraud detection across three acquired banks, each with its own system.</span></li>
+      <li><span class="chk-box"></span><span>A hospital with six unconnected record systems.</span></li>
+      <li><span class="chk-box"></span><span>Let teams query a shared dataset without exposing the raw data.</span></li>
+      <li><span class="chk-box"></span><span>A customer says their dashboard is wrong but can&rsquo;t name the number.</span></li>
+      <li><span class="chk-box"></span><span>Summarise 30 million insurance claims.</span></li>
+    </ul>
+    <div class="learn-plain">
+      <div class="learn-head">LEARN FROM &middot; DECOMPOSITION</div>
+      <p><b>Navigating Open-Ended Questions</b>, Palantir&rsquo;s own guide: read it before any loop. <b>Case in Point</b> by Marc Cosentino: the classic book for structuring business cases out loud. <b>Aced (Exponent) FDE course</b>: mock decomposition answers by real FDE interviewers.</p>
+    </div>
+    <div class="rule">
+      <span class="rk">RULE</span>
+      <p>Ship the boring, safe slice first. Trust earned in week one pays for the ambitious idea in week four.</p>
+    </div>
+  </div>
+</div>
+</div>
+<footer class="foot"></footer>
+</section>
+<section class="page" data-page="7">
+<div class="inner">
+<header class="runhead"><span>THE FDE INTERVIEW PLAYBOOK &middot; 2027</span><span>07 / 14</span></header>
+<div class="cols">
+  <div class="col">
+    <div class="eyebrow">SECTION 07</div>
+    <h2 class="sec">Take-Homes and Live Builds</h2>
+    <p>Many AI labs add a take-home: usually four to eight hours, and at OpenAI often about a week, ending with working code, a running app and a recorded walkthrough you then defend live. One reported OpenAI prompt: build semantic search over Amazon product data that ChatGPT can query. Palantir candidates report a &ldquo;Build to Apply&rdquo; project on Foundry.</p>
+    <p>Graders look for customer framing, build quality, adaptability and clear reasons for every decision. A simple system that clearly solves one user&rsquo;s problem beats a clever one without a story.</p>
+    <div class="t-label">HOW TO RUN A TAKE-HOME</div>
+    <ol class="rule-list">
+      <li><span class="rn">1</span><span><b>Confirm the rules.</b> Deliverables, time limit and whether AI tools are allowed. Ask in writing.</span></li>
+      <li><span class="rn">2</span><span><b>Write the customer down.</b> One paragraph: who uses it, for what, and what &ldquo;good&rdquo; means.</span></li>
+      <li><span class="rn">3</span><span><b>Ship a thin end-to-end version on day one,</b> then improve the weakest part.</span></li>
+      <li><span class="rn">4</span><span><b>Add a small eval set:</b> 20&ndash;50 test queries with expected results and a score you can quote.</span></li>
+      <li><span class="rn">5</span><span><b>Test it as the customer would,</b> including bad input and empty results.</span></li>
+      <li><span class="rn">6</span><span><b>Record a 5&ndash;8 minute walkthrough</b> that ties every decision to a customer need.</span></li>
+    </ol>
+    <div class="mono-block">README
+1. Problem: who, what, why now
+2. Demo: link + 3 sample queries
+3. Design: diagram + 3 trade-offs
+4. Evals: 40 queries, 87% top-3 hit
+5. Limits: what fails, what&rsquo;s next
+6. Run it: one command</div>
+    <p class="note">Example README shape; numbers illustrative.</p>
+    <div class="t-label">STAGED LIVE BUILDS</div>
+    <p>Onsite coding at OpenAI and Anthropic is often staged: once your first version works, the interviewer adds a requirement. Reported examples include a credit system with expiry rules,</p>
+  </div>
+  <div class="col">
+    <p>an LRU cache that grows new constraints, refactoring deeply nested code while keeping tests passing, and simulating spread on a 2D grid with tests at each stage.</p>
+    <ul class="chk-list">
+      <li><span class="chk-box"></span><span>Get a correct, simple version passing first; optimise later.</span></li>
+      <li><span class="chk-box"></span><span>Write a quick test before each extension.</span></li>
+      <li><span class="chk-box"></span><span>Keep functions small, so the next requirement is a change, not a rewrite.</span></li>
+    </ul>
+    <div class="t-label">THE WALKTHROUGH VIDEO, IN FIVE BEATS</div>
+    <ol class="rule-list">
+      <li><span class="rn">1</span><span><b>The user and the problem</b> in two sentences.</span></li>
+      <li><span class="rn">2</span><span><b>A live demo</b> of the main path, then one failure case.</span></li>
+      <li><span class="rn">3</span><span><b>The design</b> on one diagram, with the three biggest trade-offs.</span></li>
+      <li><span class="rn">4</span><span><b>The eval score,</b> and what you&rsquo;d fix to raise it.</span></li>
+      <li><span class="rn">5</span><span><b>What you&rsquo;d do with another week,</b> and what you&rsquo;d ask the customer.</span></li>
+    </ol>
+    <div class="t-label">PALANTIR&rsquo;S LEARNING AND RE-ENGINEERING ROUNDS</div>
+    <p>In the <b>learning round</b> you get an unfamiliar library or codebase with documentation and extend it in short stages, in Python, Java or TypeScript. Narrate your understanding so the interviewer can correct you, and treat the docs as your map. In the <b>re-engineering round</b> you hunt bugs in several hundred lines of unfamiliar code: read it all first, then trace the wrong output backwards.</p>
+    <div class="rule">
+      <span class="rk">RULE</span>
+      <p>A take-home is a product demo, not a homework submission. Lead with the user, prove it with an eval, defend it with reasons.</p>
+    </div>
+  </div>
+</div>
+</div>
+<footer class="foot"></footer>
+</section>
+<section class="page" data-page="8">
+<div class="inner">
+<header class="runhead"><span>THE FDE INTERVIEW PLAYBOOK &middot; 2027</span><span>08 / 14</span></header>
+<div class="cols">
+  <div class="col">
+    <div class="eyebrow">SECTION 08</div>
+    <h2 class="sec">Coding and Dirty-Data<br>Rounds</h2>
+    <p>FDE coding is rarely hard LeetCode. Expect practical tasks on messy input: the kind of code you write on day three at a customer. Databricks uses a notebook with dictionaries, strings and lists; Palantir favours everyday structures over graphs and trees; OpenAI and Anthropic stage the problem and add requirements as you go.</p>
+    <table class="tbl compact">
+      <thead><tr><th style="width:58%">Pattern</th><th>Where it&rsquo;s reported</th></tr></thead>
+      <tbody>
+        <tr><td><b>Parse a messy CSV or JSON with missing, malformed rows</b></td><td>Many loops</td></tr>
+        <tr><td><b>Rate limiter, per user and global</b></td><td>Anthropic favourite; many others</td></tr>
+        <tr><td><b>Retry a flaky API with backoff and jitter</b></td><td>Many loops</td></tr>
+        <tr><td><b>LRU cache, extended as rules change</b></td><td>Anthropic</td></tr>
+        <tr><td><b>Small retrieval pipeline: chunk, embed, search</b></td><td>AI labs</td></tr>
+        <tr><td><b>Paginated REST fetch; SQL join and aggregate</b></td><td>Palantir</td></tr>
+        <tr><td><b>File permissions with inheritance and time rules</b></td><td>ElevenLabs</td></tr>
+        <tr><td><b>Refactor nested code, keep tests passing</b></td><td>OpenAI</td></tr>
+      </tbody>
+    </table>
+    <p class="note">Patterns from Aced and AI Codex candidate reports, 2026.</p>
+    <p><b>Know this one cold.</b> Customer APIs time out. Instant or fixed-timer retries pile up; exponential backoff with random jitter spreads them out.</p>
+    <div class="mono-block"><b>from</b> random <b>import</b> uniform
+<b>from</b> time <b>import</b> sleep
+
+<b>def</b> call_with_retry(fn, tries=5):
+    <b>for</b> n <b>in</b> range(tries):
+        <b>try</b>:
+            <b>return</b> fn()
+        <b>except</b> TimeoutError:
+            <b>if</b> n == tries - 1:
+                <b>raise</b>
+            <span class="cm" style="font-style:italic;color:#64748b"># full jitter: wait 0..2^n s</span>
+            sleep(uniform(0, 2**n))</div>
+  </div>
+  <div class="col">
+    <p>Follow-ups: which errors <b>not</b> to retry (a 400), how to cap the wait, and why the call must be idempotent.</p>
+    <div class="t-label">HOW CODING IS SCORED</div>
+    <ol class="rule-list">
+      <li><span class="rn">1</span><span><b>Clarify</b> inputs, outputs and edge cases before typing.</span></li>
+      <li><span class="rn">2</span><span><b>Working code first</b>, then structure, then speed.</span></li>
+      <li><span class="rn">3</span><span><b>Narrate</b> as you go; catch your own bugs out loud.</span></li>
+      <li><span class="rn">4</span><span><b>Test</b> the ugly cases: empty, duplicate, malformed, huge.</span></li>
+      <li><span class="rn">5</span><span><b>Keep it easy to change,</b> because the next requirement is coming.</span></li>
+    </ol>
+    <p>OpenAI also asks about iterators, generators, async and concurrency, and expects you to explain every line an AI tool writes.</p>
+    <hr class="sep">
+    <div class="t-label" style="margin-top:0">PRACTICE TASK</div>
+    <p>Take a public CSV with real mess in it (a government open-data file works). In 60 minutes, write a parser that reports bad rows instead of crashing, then add a second requirement on a timer: dedupe by a key, or group by a date. Talk out loud the whole time.</p>
+    <div class="learn-plain">
+      <div class="learn-head">LEARN FROM &middot; CODING</div>
+      <p><b>Fluent Python</b> by Luciano Ramalho: the internals OpenAI asks about. <b>Effective Python</b> by Brett Slatkin: clean, testable everyday Python. <b>NeetCode</b> (YouTube): clear walkthroughs to cover the algorithm basics a screen can still test.</p>
+    </div>
+    <div class="rule">
+      <span class="rk">RULE</span>
+      <p>Correct and clear beats clever. The code you write in an FDE interview should look like code a customer could maintain.</p>
+    </div>
+  </div>
+</div>
+</div>
+<footer class="foot"></footer>
+</section>
+<section class="page" data-page="9">
+<div class="inner">
+<header class="runhead"><span>THE FDE INTERVIEW PLAYBOOK &middot; 2027</span><span>09 / 14</span></header>
+<div class="cols">
+  <div class="col">
+    <div class="eyebrow">SECTION 09</div>
+    <h2 class="sec">System Design and AI<br>Deployment</h2>
+    <p>The design round is about one customer&rsquo;s real constraints: their cloud, their security rules, their old systems and their users. AI labs add model choices, evals and agents. OpenAI&rsquo;s guidance, as candidates report it, favours the simplest design that works.</p>
+    <div class="t-label">PROMPTS CANDIDATES REPORT</div>
+    <ul class="chk-list">
+      <li><span class="chk-box"></span><span>Private document search with RAG for a hospital: 50 million documents, health-privacy rules, data stays in their cloud.</span></li>
+      <li><span class="chk-box"></span><span>Cut an LLM search answer from 1.5 seconds to 100 milliseconds.</span></li>
+      <li><span class="chk-box"></span><span>Version prompts and roll back a bad one safely.</span></li>
+      <li><span class="chk-box"></span><span>An eval harness for an agent before it reaches production.</span></li>
+      <li><span class="chk-box"></span><span>Keep latency and cost on target when traffic jumps 10&times;.</span></li>
+      <li><span class="chk-box"></span><span>Combine Salesforce, ERP and Zendesk data for stock decisions.</span></li>
+    </ul>
+    <figure class="fig" style="margin-top:0.1in">
+      <svg viewBox="0 0 340 215" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A safe default shape for an enterprise AI design answer">
+        <defs><marker id="ar9" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1f2937"/></marker></defs>
+        <rect x="8" y="30" width="222" height="160" fill="none" stroke="#1e3a63" stroke-width="1.3" stroke-dasharray="5 3"/>
+        <rect x="62" y="2" width="92" height="20" rx="4" fill="#fff" stroke="#1f2937" stroke-width="1.2"/>
+        <text x="108" y="15" font-family="Liberation Sans,Arial,sans-serif" font-size="7" font-weight="700" fill="#111" text-anchor="middle">Users (SSO login)</text>
+        <line x1="108" y1="22" x2="108" y2="44" stroke="#1f2937" stroke-width="1.2" marker-end="url(#ar9)"/>
+        <g fill="#fff" stroke="#1f2937" stroke-width="1.2">
+          <rect x="62" y="46" width="92" height="30" rx="4"/>
+          <rect x="62" y="98" width="92" height="30" rx="4"/>
+          <rect x="18" y="146" width="84" height="28" rx="4"/>
+          <rect x="122" y="146" width="84" height="28" rx="4"/>
+          <rect x="246" y="46" width="88" height="30" rx="4"/>
+          <rect x="246" y="98" width="88" height="30" rx="4"/>
+        </g>
+        <rect x="246" y="146" width="88" height="28" rx="4" fill="#dce5f3" stroke="#1e3a63" stroke-width="1.8"/>
+        <g stroke="#1f2937" stroke-width="1.2">
+          <line x1="108" y1="76" x2="108" y2="96" marker-end="url(#ar9)"/>
+          <line x1="92" y1="128" x2="66" y2="144" marker-end="url(#ar9)"/>
+          <line x1="124" y1="128" x2="158" y2="144" marker-end="url(#ar9)"/>
+        </g>
+        <g stroke="#1f2937" stroke-width="1.1" stroke-dasharray="3 2.5">
+          <line x1="154" y1="61" x2="244" y2="61"/>
+          <line x1="154" y1="113" x2="244" y2="113"/>
+          <line x1="290" y1="128" x2="290" y2="144"/>
+        </g>
+        <g font-family="Liberation Sans,Arial,sans-serif" text-anchor="middle">
+          <text x="108" y="59" font-size="7.2" font-weight="700" fill="#111">App + auth</text>
+          <text x="108" y="70" font-size="6.2" fill="#64748b">permissions per user</text>
+          <text x="108" y="111" font-size="7.2" font-weight="700" fill="#111">Orchestrator</text>
+          <text x="108" y="122" font-size="6.2" fill="#64748b">prompts, tools, guardrails</text>
+          <text x="60" y="158" font-size="7.2" font-weight="700" fill="#111">Retrieval index</text>
+          <text x="60" y="168" font-size="6.2" fill="#64748b">docs + access tags</text>
+          <text x="164" y="158" font-size="7.2" font-weight="700" fill="#111">Model endpoint</text>
+          <text x="164" y="168" font-size="6.2" fill="#64748b">hosted or self-hosted</text>
+          <text x="290" y="59" font-size="7.2" font-weight="700" fill="#111">Observability</text>
+          <text x="290" y="70" font-size="6.2" fill="#64748b">logs, cost, latency</text>
+          <text x="290" y="111" font-size="7.2" font-weight="700" fill="#111">Prompt versions</text>
+          <text x="290" y="122" font-size="6.2" fill="#64748b">one-step rollback</text>
+          <text x="290" y="158" font-size="7.2" font-weight="700" fill="#1e3a63">Eval suite</text>
+          <text x="290" y="168" font-size="6.2" fill="#1e3a63">release gate</text>
+        </g>
+        <text x="16" y="184" font-family="Liberation Serif,serif" font-size="6.6" font-style="italic" fill="#1e293b">Customer&rsquo;s cloud (VPC): data never leaves</text>
+      </svg>
+      <div class="figcap" style="font-size:7pt">Solid arrows: request path. Dashed: the controls interviewers ask about.</div>
+      <div class="figcap">A safe default shape for an enterprise AI design answer. Illustrative.</div>
+    </figure>
+  </div>
+  <div class="col">
+    <div class="t-label" style="margin-top:0">WHAT A STRONG ANSWER COVERS</div>
+    <table class="tbl compact">
+      <thead><tr><th style="width:30%">Area</th><th>Say out loud</th></tr></thead>
+      <tbody>
+        <tr><td><b>Data flow</b></td><td>Where data lives, who can read it, what leaves the customer&rsquo;s cloud</td></tr>
+        <tr><td><b>Trust boundaries</b></td><td>Auth, per-user permissions in retrieval, secrets handling</td></tr>
+        <tr><td><b>Evals</b></td><td>A test set, a score, and a gate before every release</td></tr>
+        <tr><td><b>Observability</b></td><td>Logs, traces, cost and latency per request</td></tr>
+        <tr><td><b>Failure modes</b></td><td>Timeouts, bad answers, prompt injection, safe fallbacks</td></tr>
+        <tr><td><b>Rollback</b></td><td>Versioned prompts and models; one-step revert</td></tr>
+        <tr><td><b>Scale</b></td><td>What breaks first at 10&times; and 100&times;, and the fix</td></tr>
+      </tbody>
+    </table>
+    <div class="t-label">PROMPT, RAG OR FINE-TUNE</div>
+    <table class="tbl compact">
+      <thead><tr><th style="width:26%">Choice</th><th>Use when</th></tr></thead>
+      <tbody>
+        <tr><td><b>Prompting</b></td><td>The model knows enough; you need format or behaviour. Always try first.</td></tr>
+        <tr><td><b>RAG</b></td><td>Answers depend on the customer&rsquo;s private or changing documents.</td></tr>
+        <tr><td><b>Fine-tuning</b></td><td>A narrow, repeated task where style or format must be exact, and you have good examples.</td></tr>
+      </tbody>
+    </table>
+    <p>For the 1.5-second-to-100-millisecond question, walk the latency budget: cache frequent queries, shrink retrieval, use a smaller or faster model for the first step, stream the answer, and measure each stage before guessing.</p>
+    <div class="learn-plain">
+      <div class="learn-head">LEARN FROM &middot; DESIGN AND AI</div>
+      <p><b>Designing Data-Intensive Applications</b> by Martin Kleppmann: the foundations. <b>AI Engineering</b> by Chip Huyen: RAG, evals and deployment trade-offs. <b>ByteByteGo</b> (YouTube, Alex Xu): short, visual system design explainers.</p>
+    </div>
+    <div class="rule">
+      <span class="rk">RULE</span>
+      <p>Draw the customer&rsquo;s security boundary first. Every AI design answer is a data-access answer underneath.</p>
+    </div>
+  </div>
+</div>
+</div>
+<footer class="foot"></footer>
+</section>
+<section class="page" data-page="10">
+<div class="inner">
+<header class="runhead"><span>THE FDE INTERVIEW PLAYBOOK &middot; 2027</span><span>10 / 14</span></header>
+<div class="cols">
+  <div class="col">
+    <div class="eyebrow">SECTION 10</div>
+    <h2 class="sec">Customer and Values Rounds</h2>
+    <p>In the customer role-play, about 45 minutes, the interviewer becomes a customer: sometimes friendly, sometimes frustrated or non-technical. It is the round candidates under-prepare for most. Scorers listen for ownership language, questions before solutions, honesty about what the customer is right about, options with costs, and no over-promising.</p>
+    <figure class="fig">
+      <svg viewBox="0 0 340 70" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A response pattern built from the scoring guidance in FDE prep guides">
+        <defs><marker id="ar10" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1f2937"/></marker></defs>
+        <g fill="#fff" stroke="#1f2937" stroke-width="1.2">
+          <rect x="2" y="6" width="72" height="40" rx="4"/>
+          <rect x="90" y="6" width="72" height="40" rx="4"/>
+          <rect x="178" y="6" width="72" height="40" rx="4"/>
+        </g>
+        <rect x="266" y="6" width="72" height="40" rx="4" fill="#dce5f3" stroke="#1e3a63" stroke-width="1.6"/>
+        <g stroke="#1f2937" stroke-width="1.1">
+          <line x1="74" y1="26" x2="87" y2="26" marker-end="url(#ar10)"/>
+          <line x1="162" y1="26" x2="175" y2="26" marker-end="url(#ar10)"/>
+          <line x1="250" y1="26" x2="263" y2="26" marker-end="url(#ar10)"/>
+        </g>
+        <g font-family="Liberation Sans,Arial,sans-serif" text-anchor="middle">
+          <text x="38" y="22" font-size="7" font-weight="700" fill="#111">Acknowledge</text>
+          <text x="38" y="33" font-size="6" fill="#64748b">what they&rsquo;re</text><text x="38" y="41" font-size="6" fill="#64748b">right about</text>
+          <text x="126" y="22" font-size="7" font-weight="700" fill="#111">Diagnose</text>
+          <text x="126" y="33" font-size="6" fill="#64748b">ask before</text><text x="126" y="41" font-size="6" fill="#64748b">you answer</text>
+          <text x="214" y="22" font-size="7" font-weight="700" fill="#111">Two options</text>
+          <text x="214" y="33" font-size="6" fill="#64748b">each with</text><text x="214" y="41" font-size="6" fill="#64748b">its cost</text>
+          <text x="302" y="22" font-size="7" font-weight="700" fill="#1e3a63">Next step</text>
+          <text x="302" y="33" font-size="6" fill="#1e3a63">owner + date,</text><text x="302" y="41" font-size="6" fill="#1e3a63">agreed now</text>
+        </g>
+        <text x="170" y="60" font-family="Liberation Serif,serif" font-size="6.6" font-style="italic" fill="#475569" text-anchor="middle">Use this shape for every pushback scenario</text>
+      </svg>
+      <div class="figcap">A response pattern built from the scoring guidance in FDE prep guides.</div>
+    </figure>
+    <table class="tbl compact">
+      <thead><tr><th style="width:44%">Scenario</th><th>The key move</th></tr></thead>
+      <tbody>
+        <tr><td><b>Tell the CTO the project will slip three weeks</b></td><td>Say it early and plainly; give the cause without blame and a recovery plan</td></tr>
+        <tr><td><b>A VP says the AI is wrong 10% of the time and wants it fixed by Friday</b></td><td>Ask which 10% and what a wrong answer costs; offer a quick guardrail now and a real fix with evals later</td></tr>
+        <tr><td><b>The customer wants a feature that breaks their own data rules</b></td><td>Find the problem underneath; offer a compliant way to solve it</td></tr>
+        <tr><td><b>Production credentials pending for two weeks</b></td><td>Unblock yourself: build on a sandbox, escalate with a clear ask and owner</td></tr>
+        <tr><td><b>Their architect insists on a design you expect to fail</b></td><td>Agree on a test that decides it, with data, not opinion</td></tr>
+      </tbody>
+    </table>
+    <div class="box try">
+      <div class="box-head">EXAMPLE &middot; THE THREE-WEEK SLIP</div>
+      <div class="box-body">&ldquo;I want to flag this now rather than on the deadline: we&rsquo;ll be about three weeks late on the claims integration. The cause is that the old system&rsquo;s export drops fields we need, which we found on Tuesday. Two options: launch on time with the two most-used claim types and add the rest in three weeks, or hold everything for the full launch. I&rsquo;d suggest the first. Can we decide by Thursday?&rdquo;</div>
+    </div>
+  </div>
+  <div class="col">
+    <div class="t-label" style="margin-top:0">VALUES ROUNDS</div>
+    <table class="tbl compact">
+      <thead><tr><th style="width:26%">Company</th><th>What they probe</th></tr></thead>
+      <tbody>
+        <tr><td><b>Anthropic</b></td><td>Mission, moral grey areas, executive pressure, giving and receiving tough feedback</td></tr>
+        <tr><td><b>Databricks</b></td><td>Six values: customer obsessed, raise the bar, truth seeking, first principles, bias for action, company first</td></tr>
+        <tr><td><b>Palantir</b></td><td>Mission fit, including comfort with government and defence work</td></tr>
+        <tr><td><b>Google</b></td><td>Googleyness: ambiguity, failure, influence without authority</td></tr>
+      </tbody>
+    </table>
+    <p>Bring stories about being wrong, about a moral grey area and about conflict, and be ready to say how you felt. Rehearsed, flawless stories score worse than honest ones.</p>
+    <div class="t-label">BUILD A STORY BANK</div>
+    <p>Prepare six to eight stories of 60&ndash;90 seconds: ownership, a difficult stakeholder, a reversed decision, aligning without authority, a deadline, a failure, a cross-customer pattern, saying no. Say &ldquo;I&rdquo;, not &ldquo;we&rdquo;.</p>
+    <div class="box">
+      <div class="box-head">STORY SHAPE (STAR)</div>
+      <div class="box-body"><b>Situation</b> in one line &middot; <b>Task</b>: what you owned &middot; <b>Action</b>: the three things you did, with the hard choice &middot; <b>Result</b>: a number and what you learned.</div>
+    </div>
+    <div class="learn-plain">
+      <div class="learn-head">LEARN FROM &middot; CUSTOMERS</div>
+      <p><b>The Mom Test</b> by Rob Fitzpatrick: how to ask customers questions that reveal the real problem. <b>Crucial Conversations</b> by Patterson, Grenny, McMillan and Switzler: staying calm and clear when stakes are high. <b>Lenny&rsquo;s Podcast with Nabeel Qureshi</b> (YouTube): eight years as a Palantir FDE, in his words.</p>
+    </div>
+    <div class="rule">
+      <span class="rk">RULE</span>
+      <p>Bad news early, options always. Never promise in the role-play what you couldn&rsquo;t deliver at a real customer.</p>
+    </div>
+  </div>
+</div>
+</div>
+<footer class="foot"></footer>
+</section>
+<section class="page" data-page="11">
+<div class="inner">
+<header class="runhead"><span>THE FDE INTERVIEW PLAYBOOK &middot; 2027</span><span>11 / 14</span></header>
+<div class="cols">
+  <div class="col">
+    <div class="eyebrow">SECTION 11</div>
+    <h2 class="sec">40 Questions, Part 1:<br>Technical and AI</h2>
+    <p>Real questions from candidate reports (Aced, AI Codex, 2026); the answer notes are this workbook&rsquo;s. Practise them out loud.</p>
+    <table class="tbl compact">
+      <thead><tr><th class="q">Question</th><th>A good answer covers</th></tr></thead>
+      <tbody>
+        <tr><td><b>1. Build a rate limiter with per-user and global limits.</b></td><td>Token bucket or sliding window; where state lives; thread safety; what happens at the limit</td></tr>
+        <tr><td><b>2. Retry a flaky API.</b></td><td>Backoff with jitter; which errors to retry; a cap; idempotency</td></tr>
+        <tr><td><b>3. Parse a CSV with missing and malformed rows.</b></td><td>Report bad rows, don&rsquo;t crash; clear rules for defaults; tests</td></tr>
+        <tr><td><b>4. Implement an LRU cache, then add a size limit in bytes.</b></td><td>Hash map plus ordered list; changing eviction cleanly</td></tr>
+        <tr><td><b>5. Diagnose a slow SQL query.</b></td><td>Read the query plan; indexes; filter early; check data volume</td></tr>
+      </tbody>
+    </table>
+    <table class="tbl compact">
+      <thead><tr><th class="q">Question</th><th>A good answer covers</th></tr></thead>
+      <tbody>
+        <tr><td><b>6. Top-k search over 10 million vectors with no hosted service.</b></td><td>Approximate indexes (like HNSW); memory; recall vs speed</td></tr>
+        <tr><td><b>7. Design retrieval for a private knowledge base.</b></td><td>Chunking and why; metadata and permissions; hybrid search; evals</td></tr>
+        <tr><td><b>8. When do you prompt, use RAG or fine-tune?</b></td><td>Start simple; RAG for private or changing facts; fine-tune for narrow repeated tasks</td></tr>
+        <tr><td><b>9. How do you know an LLM system is good, beyond &ldquo;looks right&rdquo;?</b></td><td>A labelled test set; task metrics; human review of samples; a release gate</td></tr>
+        <tr><td><b>10. Defend an agent that reads customer email from prompt injection.</b></td><td>Treat content as data; least-privilege tools; approval for risky actions; logging</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="col">
+    <table class="tbl compact">
+      <thead><tr><th class="q">Question</th><th>A good answer covers</th></tr></thead>
+      <tbody>
+        <tr><td><b>11. Design a tool-using agent that fails safely.</b></td><td>Limited tools; timeouts; human hand-off; which steps stay deterministic</td></tr>
+        <tr><td><b>12. Hosted or self-hosted model for a regulated customer?</b></td><td>Data rules, cost, latency, quality, who operates it</td></tr>
+        <tr><td><b>13. Version prompts and roll back a bad one.</b></td><td>Prompts in version control; evals per version; feature flags</td></tr>
+        <tr><td><b>14. Diagnose high latency in an LLM pipeline.</b></td><td>Measure each stage; retrieval, model and network; caching; streaming</td></tr>
+        <tr><td><b>15. Batch LLM queries for cost and latency.</b></td><td>Queueing, batch size vs wait, retries, priorities</td></tr>
+      </tbody>
+    </table>
+    <table class="tbl compact">
+      <thead><tr><th class="q">Question</th><th>A good answer covers</th></tr></thead>
+      <tbody>
+        <tr><td><b>16. A third-party API times out intermittently. What do you do?</b></td><td>Measure; retries and circuit breaker; fallback; talk to the vendor</td></tr>
+        <tr><td><b>17. Answers got worse this month. Investigate.</b></td><td>Compare eval scores over time; data or model change; roll back</td></tr>
+        <tr><td><b>18. Write a post-mortem for a P0 outage.</b></td><td>Timeline, impact, root cause, fixes with owners, no blame</td></tr>
+        <tr><td><b>19. Explain your take-home to a non-technical VP.</b></td><td>The user, the outcome, one picture, the limits, no jargon</td></tr>
+        <tr><td><b>20. Your system works for one customer. How does it scale to ten?</b></td><td>What stays custom vs moves into the platform; config over code</td></tr>
+      </tbody>
+    </table>
+    <div class="t-label">HOW TO PRACTISE THESE</div>
+    <ol class="rule-list">
+      <li><span class="rn">1</span><span>Pick five questions a day, mixing coding, design and AI.</span></li>
+      <li><span class="rn">2</span><span>Answer each out loud in two minutes, on a timer.</span></li>
+      <li><span class="rn">3</span><span>Record it, then compare with the notes above.</span></li>
+      <li><span class="rn">4</span><span>Write a better version and say it once more.</span></li>
+      <li><span class="rn">5</span><span>For coding questions, actually build them in 60 minutes.</span></li>
+    </ol>
+    <div class="rule">
+      <span class="rk">RULE</span>
+      <p>Every technical answer ends with a trade-off. &ldquo;It depends&rdquo; is fine only if you say on what.</p>
+    </div>
+  </div>
+</div>
+</div>
+<footer class="foot"></footer>
+</section>
+<section class="page" data-page="12">
+<div class="inner">
+<header class="runhead"><span>THE FDE INTERVIEW PLAYBOOK &middot; 2027</span><span>12 / 14</span></header>
+<div class="cols">
+  <div class="col">
+    <div class="eyebrow">SECTION 12</div>
+    <h2 class="sec">40 Questions, Part 2:<br>Customer and Behavioural</h2>
+    <table class="tbl compact">
+      <thead><tr><th class="q">Question</th><th>A good answer covers</th></tr></thead>
+      <tbody>
+        <tr><td><b>21. Why FDE and not a normal engineering job?</b></td><td>A real user moment, a build, a number, and why this company</td></tr>
+        <tr><td><b>22. Why this company?</b></td><td>Its customers and product, specifically; one idea you&rsquo;d bring</td></tr>
+        <tr><td><b>23. Tell me about a deployment that went badly.</b></td><td>What broke, your part in it, what changed after</td></tr>
+        <tr><td><b>24. Tell me about delivering bad news to a customer.</b></td><td>Timing, the words you used, their reaction, the outcome</td></tr>
+      </tbody>
+    </table>
+    <table class="tbl compact">
+      <thead><tr><th class="q">Question</th><th>A good answer covers</th></tr></thead>
+      <tbody>
+        <tr><td><b>25. When did you say no to a customer?</b></td><td>The real need underneath; the alternative you offered</td></tr>
+        <tr><td><b>26. A technical decision you reversed.</b></td><td>What new evidence changed your mind; how you told people</td></tr>
+        <tr><td><b>27. A project you owned end to end.</b></td><td>Problem to production, with what you did, in numbers</td></tr>
+        <tr><td><b>28. Explain a complex idea to a non-technical person.</b></td><td>Do it live: analogy, one picture, check understanding</td></tr>
+      </tbody>
+    </table>
+    <table class="tbl compact">
+      <thead><tr><th class="q">Question</th><th>A good answer covers</th></tr></thead>
+      <tbody>
+        <tr><td><b>29. Aligning teams without authority.</b></td><td>Shared goal, data, small wins, follow-through</td></tr>
+        <tr><td><b>30. A pattern you saw across customers and fed back to product.</b></td><td>The signal, how you proved it, what got built</td></tr>
+        <tr><td><b>31. Your 30&ndash;60&ndash;90 day plan here.</b></td><td>Learn the product and customers; ship one painful workflow; productionise and hand off</td></tr>
+        <tr><td><b>32. A time you built something that went against your values.</b></td><td>Honest reflection; what you did; what you&rsquo;d do now</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="col">
+    <table class="tbl compact">
+      <thead><tr><th class="q">Question</th><th>A good answer covers</th></tr></thead>
+      <tbody>
+        <tr><td><b>33. Giving and receiving negative feedback.</b></td><td>Specific words, how it landed, what changed</td></tr>
+        <tr><td><b>34. A decision made with limited information.</b></td><td>Your assumptions, the risk you accepted, how you checked</td></tr>
+        <tr><td><b>35. Pushing back on an unrealistic timeline.</b></td><td>Exactly what you said, and the senior person&rsquo;s response</td></tr>
+        <tr><td><b>36. What do you learn outside work?</b></td><td>Real projects; what you built with new AI tools</td></tr>
+      </tbody>
+    </table>
+    <div class="t-label">QUESTIONS TO ASK THEM</div>
+    <ul class="chk-list">
+      <li><span class="chk-box"></span><span>37. What does an FDE&rsquo;s first 90 days look like on this team?</span></li>
+      <li><span class="chk-box"></span><span>38. How do FDE learnings get back into the product?</span></li>
+      <li><span class="chk-box"></span><span>39. How much travel, and how many customers at once?</span></li>
+      <li><span class="chk-box"></span><span>40. What separates your best FDEs from good ones?</span></li>
+    </ul>
+    <div class="box try">
+      <div class="box-head">QUESTION 21, ANSWERED</div>
+      <div class="box-body">&ldquo;My best work happened when I sat with the ops team using my tool. I rebuilt their ticket export in a week after watching them copy data by hand, and it cut their weekly report from a day to an hour. I want a job where that is the whole job, and your logistics customers have exactly that kind of messy, high-stakes data.&rdquo;</div>
+    </div>
+    <div class="t-label">ANSWERS THAT QUIETLY HURT YOU</div>
+    <ul class="chk-list">
+      <li><span class="chk-box"></span><span>&ldquo;We did&hellip;&rdquo; for every step, so nobody knows what you did.</span></li>
+      <li><span class="chk-box"></span><span>&ldquo;I&rsquo;ve never really failed.&rdquo; Everyone has; interviewers want the lesson.</span></li>
+      <li><span class="chk-box"></span><span>&ldquo;I&rsquo;d just use a vector database&rdquo; with no reason or trade-off.</span></li>
+      <li><span class="chk-box"></span><span>Criticising a past customer or teammate without owning your part</span></li>
+    </ul>
+    <div class="rule">
+      <span class="rk">RULE</span>
+      <p>One true story with a number beats three polished stories without one.</p>
+    </div>
+  </div>
+</div>
+</div>
+<footer class="foot"></footer>
+</section>
+<section class="page" data-page="13">
+<div class="inner">
+<header class="runhead"><span>THE FDE INTERVIEW PLAYBOOK &middot; 2027</span><span>13 / 14</span></header>
+<div class="cols">
+  <div class="col">
+    <div class="eyebrow">SECTION 13</div>
+    <h2 class="sec">Mistakes That Sink Strong<br>Engineers</h2>
+    <table class="tbl compact">
+      <thead><tr><th style="width:48%">Mistake</th><th>Do this instead</th></tr></thead>
+      <tbody>
+        <tr><td><b>Preparing only LeetCode</b></td><td>Split prep across case, coding, design and customer rounds</td></tr>
+        <tr><td><b>Jumping to a solution in the case round</b></td><td>Ten minutes of questions first</td></tr>
+        <tr><td><b>A generic &ldquo;why this company&rdquo;</b></td><td>Name its customers, product and one idea</td></tr>
+        <tr><td><b>Saying &ldquo;we&rdquo; all the time</b></td><td>Say what you built and decided</td></tr>
+        <tr><td><b>Silence while coding or designing</b></td><td>Narrate; interviewers can&rsquo;t score what they can&rsquo;t hear</td></tr>
+        <tr><td><b>Skipping customer role-play prep</b></td><td>Run two mock role-plays with a friend</td></tr>
+        <tr><td><b>Vague answers on evaluating AI</b></td><td>Bring a real eval set and a score</td></tr>
+        <tr><td><b>Over-promising in a role-play</b></td><td>Options with costs; never a date you can&rsquo;t hit</td></tr>
+        <tr><td><b>No knowledge of the company&rsquo;s recent work</b></td><td>Use the product; read two case studies</td></tr>
+        <tr><td><b>Prepping for a culture round that isn&rsquo;t there</b></td><td>Ask the recruiter; at ElevenLabs it&rsquo;s inside every round</td></tr>
+      </tbody>
+    </table>
+    <p class="note">Based on the top rejection reasons in Aced&rsquo;s 2026 FDE guide.</p>
+    <div class="t-label">WHAT INTERVIEWERS ARE REALLY LOOKING FOR</div>
+    <p>People who hire FDEs describe the same traits. Former Palantir FDE and recruiting lead Shilpa Balaji looks for compulsive builders without a fixed playbook and with grit she calls a &ldquo;willingness to eat pain&rdquo;, and her gut check is whether you&rsquo;d want to be in the trenches with the candidate. Tiffany Siu, a former Palantir recruiter, stresses that Palantir&rsquo;s FDEs passed the same coding loops as its software engineers: the technical bar is not lower.</p>
+    <p>Bob McGrew, an early Palantir executive and former OpenAI research chief, describes FDEs as building a &ldquo;gravel road&rdquo; to where the product needs to go, which the product team later paves. Interviewers want to see that instinct: prototype fast, learn from the customer, then make it solid.</p>
+  </div>
+  <div class="col">
+    <div class="box">
+      <div class="box-head">THE FIVE SIGNALS</div>
+      <div class="box-body">
+        <ul class="dash-list" style="margin:0">
+          <li>Ambiguity: you make progress when the problem is fuzzy.</li>
+          <li>Speed: time to a first working slice.</li>
+          <li>Ownership: you finish the boring parts too.</li>
+          <li>Customer empathy: you ask about the user before the stack.</li>
+          <li>Judgment: you can say no, and explain why.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="eyebrow">SECTION 14</div>
+    <h2 class="sec">The Four-Week Sprint</h2>
+    <p>About two hours a day, plus one longer weekend session. Shift the weights toward your target company&rsquo;s signature round.</p>
+    <table class="tbl compact">
+      <thead><tr><th style="width:8%">Week</th><th>Focus</th><th style="width:38%">Finish with</th></tr></thead>
+      <tbody>
+        <tr><td class="n">1</td><td>Loop research, &ldquo;why FDE&rdquo;, story bank, decomposition basics</td><td>Recruiter questions asked; 8 stories drafted; 3 timed cases recorded</td></tr>
+        <tr><td class="n">2</td><td>Practical coding: CSV parser, rate limiter, retries, LRU, small RAG</td><td>Five 60-minute builds, narrated, each with tests</td></tr>
+        <tr><td class="n">3</td><td>System design and AI: four enterprise designs; one small project with an eval set</td><td>A public repo with a README and an eval score</td></tr>
+        <tr><td class="n">4</td><td>Customer role-plays, values stories, two full mock loops</td><td>Mocks reviewed; weakest round drilled twice more</td></tr>
+      </tbody>
+    </table>
+    <div class="t-label">PRACTICE CASES FOR THIS WEEK</div>
+    <ul class="chk-list">
+      <li><span class="chk-box"></span><span>Hospital billing PDFs fail on scanned, messy tables. Scope a fix.</span></li>
+      <li><span class="chk-box"></span><span>A supply-chain system&rsquo;s webhooks arrive 12 hours late. Design around it.</span></li>
+      <li><span class="chk-box"></span><span>A support team refuses to trust an internal AI assistant. Win them over.</span></li>
+    </ul>
+    <p>These three are practice prompts written for this workbook, in the style of real cases.</p>
+    <div class="rule">
+      <span class="rk">RULE</span>
+      <p>Record yourself. You&rsquo;ll hear the jumped solution and the silent minutes that an interviewer would.</p>
+    </div>
+  </div>
+</div>
+</div>
+<footer class="foot"></footer>
+</section>
+<section class="page" data-page="14">
+<div class="inner">
+<header class="runhead"><span>THE FDE INTERVIEW PLAYBOOK &middot; 2027</span><span>14 / 14</span></header>
+<div class="cols">
+  <div class="col">
+    <div class="eyebrow">SECTION 15</div>
+    <h2 class="sec">Every Rule, in One Place</h2>
+    <ol class="rule-list">
+      <li><span class="rn">1</span><span>Prepare for the job, not the puzzle.</span></li>
+      <li><span class="rn">2</span><span>Every round is a customer meeting in disguise.</span></li>
+      <li><span class="rn">3</span><span>Ask the recruiter for your exact loop.</span></li>
+      <li><span class="rn">4</span><span>Read the company&rsquo;s product docs before the loop.</span></li>
+      <li><span class="rn">5</span><span>Over-prepare for the company&rsquo;s signature round.</span></li>
+      <li><span class="rn">6</span><span>No design before the metric.</span></li>
+      <li><span class="rn">7</span><span>Ship the boring, safe slice first.</span></li>
+      <li><span class="rn">8</span><span>A take-home is a product demo.</span></li>
+      <li><span class="rn">9</span><span>Correct and clear beats clever.</span></li>
+      <li><span class="rn">10</span><span>Draw the security boundary first.</span></li>
+      <li><span class="rn">11</span><span>Bad news early, options always.</span></li>
+      <li><span class="rn">12</span><span>Every technical answer ends with a trade-off.</span></li>
+      <li><span class="rn">13</span><span>One true story with a number beats three polished ones.</span></li>
+      <li><span class="rn">14</span><span>Record yourself, then fix what you hear.</span></li>
+    </ol>
+    <div class="box">
+      <div class="box-head">YOU ARE READY WHEN</div>
+      <div class="box-body">
+        <ul class="dash-list" style="margin:0">
+          <li>You can run a 45-minute decomposition and never design before the metric.</li>
+          <li>You can build, test and extend a messy-data task in 60 minutes while talking.</li>
+          <li>You can draw an enterprise AI design with evals, security and rollback.</li>
+          <li>You can deliver bad news in the four-step shape without notes.</li>
+          <li>You have eight stories, each with a number, in under 90 seconds.</li>
+          <li>You have one public project with an eval score to discuss.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="t-label">THE NIGHT BEFORE</div>
+    <ul class="chk-list">
+      <li><span class="chk-box"></span><span>Re-read this workbook&rsquo;s section for tomorrow&rsquo;s round.</span></li>
+      <li><span class="chk-box"></span><span>Say your &ldquo;why FDE&rdquo; answer and two stories out loud once.</span></li>
+      <li><span class="chk-box"></span><span>Test your camera, mic, editor and drawing tool.</span></li>
+      <li><span class="chk-box"></span><span>Write three questions to ask at the end.</span></li>
+    </ul>
+  </div>
+  <div class="col">
+    <ul class="chk-list" style="margin-top:0">
+      <li><span class="chk-box"></span><span>Sleep. A rested mind decomposes better.</span></li>
+    </ul>
+    <div class="t-label" style="margin-top:0">RESOURCES BY STAGE</div>
+    <table class="tbl compact">
+      <thead><tr><th style="width:28%">Stage</th><th>Best picks</th></tr></thead>
+      <tbody>
+        <tr><td><b>Understand the role</b></td><td>Lenny&rsquo;s Podcast with Nabeel Qureshi; Y Combinator&rsquo;s &ldquo;The FDE Playbook for AI Startups&rdquo; with Bob McGrew; AI Engineer channel&rsquo;s &ldquo;Forward Deployed Engineering 101&rdquo; by Kevin Bai (all on YouTube)</td></tr>
+        <tr><td><b>Decomposition</b></td><td>Palantir&rsquo;s <i>Navigating Open-Ended Questions</i>; <i>Case in Point</i> by Marc Cosentino; Aced (Exponent) FDE course</td></tr>
+        <tr><td><b>Coding</b></td><td><i>Fluent Python</i> by Luciano Ramalho; <i>Effective Python</i> by Brett Slatkin; NeetCode</td></tr>
+        <tr><td><b>Design and AI</b></td><td><i>Designing Data-Intensive Applications</i> by Martin Kleppmann; <i>AI Engineering</i> by Chip Huyen; ByteByteGo</td></tr>
+        <tr><td><b>Customers and values</b></td><td><i>The Mom Test</i> by Rob Fitzpatrick; <i>Crucial Conversations</i> by Patterson, Grenny, McMillan and Switzler</td></tr>
+        <tr><td><b>Mock interviews</b></td><td>Aced (Exponent) mocks and YouTube channel; a friend playing an evasive customer</td></tr>
+      </tbody>
+    </table>
+    <div class="t-label">AFTER EACH ROUND</div>
+    <ul class="chk-list">
+      <li><span class="chk-box"></span><span>Write down every question within an hour, while you remember.</span></li>
+      <li><span class="chk-box"></span><span>Note one thing to fix; drill it before the next round.</span></li>
+      <li><span class="chk-box"></span><span>Send a short thank-you that mentions one detail you discussed.</span></li>
+    </ul>
+    <div class="box try">
+      <div class="box-head">THE FDE SERIES</div>
+      <div class="box-body"><b>Part 1:</b> How to Become a Forward Deployed Engineer in 2027, the skills roadmap. <b>Part 2:</b> this workbook, the interview. Learn the skills, then walk into the loop knowing exactly what each round wants.</div>
+    </div>
+  </div>
+</div>
+</div>
+<footer class="foot"></footer>
+</section>
+<script src="../progress.js"></script>
+</body>
+</html>
