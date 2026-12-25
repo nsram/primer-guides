@@ -2,7 +2,9 @@
    localStorage under "primer-guides-progress", keyed by guide file stem.
    Example: {"sql-from-zero-to-pro": {"done": false, "pages": [2, 3],
               "ratings": {"2": {"difficulty": 3, "explained": 4}}}}
-   Page ratings: difficulty 1 (easy) to 5 (hard), explained 1 (poorly) to 5 (well). */
+   Page ratings: difficulty (shown as "Level") 1 (easy) to 5 (hard), explained
+   (shown as "Quality") 1 (low) to 5 (high). Ratings are always saved under the
+   keys "difficulty" and "explained"; older "level" / "quality" keys are read too. */
 (function () {
   "use strict";
   var KEY = "primer-guides-progress";
@@ -25,6 +27,15 @@
     g.pages = g.pages.map(Number).filter(function (n) { return n > 0; });
     return g;
   }
+  // Read a page rating: the stored "difficulty"/"explained" key first, then a
+  // "level"/"quality" alias if one is ever present.
+  var ALIAS = { difficulty: "level", explained: "quality" };
+  function ratingOf(r, field) {
+    if (!r || typeof r !== "object") return 0;
+    var v = Number(r[field]);
+    if (!(v >= 1 && v <= 5)) v = Number(r[ALIAS[field]]);
+    return v >= 1 && v <= 5 ? v : 0;
+  }
   function ratings(g) {
     if (!g.ratings || typeof g.ratings !== "object") g.ratings = {};
     return g.ratings;
@@ -37,7 +48,7 @@
     var rs = ratings(g);
     return Object.keys(rs).some(function (k) {
       var r = rs[k];
-      return r && typeof r === "object" && (r.difficulty || r.explained);
+      return r && typeof r === "object" && (ratingOf(r, "difficulty") || ratingOf(r, "explained"));
     });
   }
   function prune(data, stem) {
@@ -47,9 +58,11 @@
     Object.keys(rs).forEach(function (k) {
       var r = rs[k];
       if (!r || typeof r !== "object") { delete rs[k]; return; }
-      if (!r.difficulty) delete r.difficulty;
-      if (!r.explained) delete r.explained;
-      if (!r.difficulty && !r.explained) delete rs[k];
+      var d = ratingOf(r, "difficulty"), q = ratingOf(r, "explained");
+      delete r.level; delete r.quality;
+      if (d) r.difficulty = d; else delete r.difficulty;
+      if (q) r.explained = q; else delete r.explained;
+      if (!d && !q) delete rs[k];
     });
     if (!Object.keys(rs).length) delete g.ratings;
     if (!g.done && !g.pages.length && !g.ratings) delete data[stem];
@@ -58,7 +71,7 @@
   function average(g, field) {
     var rs = ratings(g), sum = 0, n = 0;
     Object.keys(rs).forEach(function (k) {
-      var v = rs[k] && Number(rs[k][field]);
+      var v = ratingOf(rs[k], field);
       if (v >= 1 && v <= 5) { sum += v; n++; }
     });
     return n ? sum / n : null;
@@ -66,11 +79,11 @@
   function averagesText(g) {
     var d = average(g, "difficulty"), e = average(g, "explained");
     if (d === null && e === null) return "";
-    return "Difficulty " + (d === null ? "–" : d.toFixed(1)) + " · Explained " + (e === null ? "–" : e.toFixed(1));
+    return "Level " + (d === null ? "–" : d.toFixed(1)) + " · Quality " + (e === null ? "–" : e.toFixed(1));
   }
   var RATING_ROWS = [
-    ["difficulty", "Difficulty", "1 easy to 5 hard"],
-    ["explained", "Explained", "1 poorly to 5 well"]
+    ["difficulty", "Level", "1 easy to 5 hard"],
+    ["explained", "Quality", "1 low to 5 high"]
   ];
   function stemOf(href) {
     var name = (href || "").split("#")[0].split("?")[0].split("/").pop() || "";
@@ -100,23 +113,45 @@
     "@media screen{.pg-page-controls{position:relative;width:8.5in;max-width:100%;margin:0 auto;padding:0 4px 6px;box-sizing:border-box}}" +
     ".pg-page-controls{z-index:50;display:flex;flex-direction:row;align-items:center;gap:6px;font:600 12px/1 Arial,'Helvetica Neue',sans-serif}" +
     ".pg-page-buttons{display:flex;gap:6px;align-items:center}" +
-    ".pg-ratings{display:flex;flex-direction:column;gap:2px;padding:3px 6px;border-radius:8px;background:rgba(249,248,242,.88)}" +
-    ".pg-rating-row{display:flex;align-items:center;gap:3px}" +
-    ".pg-rating-label{width:52px;font:600 9px/1 Arial,'Helvetica Neue',sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#566059}" +
-    ".pg-page-controls button.pg-dot{cursor:pointer;width:11px;height:11px;padding:0;border-radius:50%;border:1.5px solid #9aa39b;background:transparent;box-sizing:border-box}" +
-    ".pg-page-controls button.pg-dot.pg-on{background:#e34a26;border-color:#e34a26}" +
-    ".pg-page-controls button.pg-dot:hover{border-color:#ad3d21;background:transparent}" +
-    ".pg-page-controls button.pg-dot:focus-visible{outline:2px solid #ad3d21;outline-offset:1px}" +
+    ".pg-ratings{display:flex;flex-direction:column;gap:9px;padding:4px 6px;border-radius:8px;background:rgba(249,248,242,.88)}" +
+    ".pg-rating-row{display:flex;align-items:center;gap:1px}" +
+    ".pg-rating-label{width:46px;font:600 9px/1 Arial,'Helvetica Neue',sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#566059}" +
+    /* Rating buttons are transparent hit areas; the visible shape is the inner .pg-shape. */
+    ".pg-page-controls button.pg-dot{cursor:pointer;display:inline-flex;justify-content:center;align-items:center;min-width:18px;min-height:20px;margin:0;padding:2px 3px;border:0;border-radius:4px;background:transparent;box-sizing:border-box;-webkit-tap-highlight-color:transparent}" +
+    ".pg-page-controls button.pg-dot .pg-shape{display:block;box-sizing:border-box;border:1.5px solid #9aa39b;background:transparent;pointer-events:none}" +
+    ".pg-page-controls button.pg-level{align-items:flex-end}" +
+    ".pg-page-controls button.pg-level .pg-shape{width:6px;border-radius:1.5px}" +
+    ".pg-page-controls button.pg-level .pg-shape-1{height:6px}" +
+    ".pg-page-controls button.pg-level .pg-shape-2{height:8px}" +
+    ".pg-page-controls button.pg-level .pg-shape-3{height:10px}" +
+    ".pg-page-controls button.pg-level .pg-shape-4{height:12px}" +
+    ".pg-page-controls button.pg-level .pg-shape-5{height:14px}" +
+    ".pg-page-controls button.pg-quality .pg-shape{width:12px;height:12px;border-radius:3px}" +
+    ".pg-page-controls button.pg-level.pg-on .pg-shape{background:#e34a26;border-color:#e34a26}" +
+    ".pg-page-controls button.pg-quality.pg-on .pg-shape{background:#1d7a4c;border-color:#1d7a4c}" +
+    ".pg-page-controls button.pg-dot:focus-visible{outline:2px solid #ad3d21;outline-offset:0}" +
     ".pg-avg{white-space:nowrap;color:#566059}" +
     ".pg-guide .pg-avg{font-size:12px}" +
     ".pg-card-avg{margin:5px 0 0;color:#566059;font:600 10px/1.3 'Helvetica Neue',Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase}" +
     ".pg-page-controls button,.pg-guide button{cursor:pointer;border-radius:99px;border:1px solid #152520;background:#f9f8f2;color:#152520;font:600 12px/1 Arial,'Helvetica Neue',sans-serif;padding:6px 11px}" +
-    ".pg-page-controls button:hover,.pg-guide button:hover{background:#e34a26;border-color:#e34a26;color:#fff}" +
-    ".pg-page-controls button.pg-is-done,.pg-guide button.pg-is-done{background:#152520;color:#f9f8f2}" +
+    ".pg-guide button.pg-is-done{background:#152520;color:#f9f8f2}" +
     ".pg-page-controls .pg-reset,.pg-guide .pg-reset{border-color:#9aa39b;color:#566059;background:transparent}" +
+    /* Page Done button: gray with a muted check until done, then green with a white check. */
+    ".pg-page-controls button.pg-mark-page{display:inline-flex;align-items:center;gap:4px;background:#e9ebe8;border-color:#c2c7c2;color:#5a635d}" +
+    ".pg-page-controls button.pg-mark-page .pg-done-check{display:inline-block;font:700 12px/1 Arial,sans-serif;color:#8a938c}" +
+    ".pg-page-controls button.pg-mark-page.pg-is-done{background:#1d7a4c;border-color:#1d7a4c;color:#fff}" +
+    ".pg-page-controls button.pg-mark-page.pg-is-done .pg-done-check{color:#fff}" +
+    /* Hover only on devices with a real pointer, and never on the rating shapes or the page Done button's state colors. */
+    "@media (hover:hover){" +
+      ".pg-guide button:hover{background:#e34a26;border-color:#e34a26;color:#fff}" +
+      ".pg-page-controls .pg-reset:hover{background:#e34a26;border-color:#e34a26;color:#fff}" +
+      ".pg-page-controls button.pg-mark-page:not(.pg-is-done):hover{background:#dde0dc;border-color:#a9afa9;color:#3f4742}" +
+      ".pg-page-controls button.pg-mark-page.pg-is-done:hover{background:#17653e;border-color:#17653e;color:#fff}" +
+      ".pg-page-controls button.pg-level:not(.pg-on):hover .pg-shape{border-color:#e34a26}" +
+      ".pg-page-controls button.pg-quality:not(.pg-on):hover .pg-shape{border-color:#1d7a4c}" +
+    "}" +
     ".pg-page-controls button:focus-visible,.pg-guide button:focus-visible{outline:3px solid #ad3d21;outline-offset:2px}" +
-    ".pg-check[hidden],.pg-page-controls [hidden],.pg-guide [hidden]{display:none!important}" +
-    ".pg-check{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;background:#e34a26;color:#fff;font:700 13px/1 Arial,sans-serif}" +
+    ".pg-page-controls [hidden],.pg-guide [hidden]{display:none!important}" +
     ".pg-guide{display:flex;align-items:center;gap:8px;margin-left:auto;flex-wrap:wrap;font:600 13px/1 Arial,'Helvetica Neue',sans-serif;color:#152520}" +
     ".pg-guide .pg-count{white-space:nowrap;margin-right:4px}" +
     ".pg-bar{display:inline-block;position:relative;overflow:hidden;background:#e3e1d6;border-radius:99px;vertical-align:middle}" +
@@ -130,7 +165,7 @@
     ".pg-card.pg-is-done{background:#152520;border-color:#152520;color:#f9f8f2}" +
     "@media (max-width:720px){.top{flex-wrap:wrap}.mark{order:0}.totals{order:1}.pg-overall{order:2}.pg-overall{flex:1 0 100%;min-width:0;flex-wrap:wrap;justify-content:flex-end;row-gap:6px;margin:9px 0 0}.views{top:calc(92px + clamp(30px,5.45vw,36px) + 10px)}.pg-guide .pg-bar{width:70px}}" +
     "@media (max-width:420px){.pg-overall .pg-bar{width:70px}.pg-guide .pg-bar{display:none}}" +
-    "@media print{.pg-page-controls,.pg-ratings,.pg-card-avg,.pg-guide,.pg-card,.pg-card-progress,.pg-overall,.pg-bar,.pg-check{display:none!important}}";
+    "@media print{.pg-page-controls,.pg-ratings,.pg-card-avg,.pg-guide,.pg-card,.pg-card-progress,.pg-overall,.pg-bar{display:none!important}}";
 
   function addStyles() {
     var s = el("style");
@@ -171,15 +206,15 @@
     var controls = pages.map(function (page) {
       var num = page.getAttribute("data-page");
       var box = el("div", "pg-page-controls");
-      var check = el("span", "pg-check", CHECK);
-      check.setAttribute("role", "img");
-      check.setAttribute("aria-label", "Page " + num + " done");
-      var mark = el("button", "pg-mark-page", "Mark done");
+      var mark = el("button", "pg-mark-page");
+      var check = el("span", "pg-done-check", CHECK);
+      check.setAttribute("aria-hidden", "true");
+      mark.appendChild(check);
+      mark.appendChild(el("span", "pg-done-text", "Done"));
       var reset = el("button", "pg-reset", "Reset");
-      mark.setAttribute("aria-label", "Mark page " + num + " done");
+      mark.setAttribute("aria-label", "Page " + num + " done");
       reset.setAttribute("aria-label", "Reset page " + num);
       var buttons = el("div", "pg-page-buttons");
-      buttons.appendChild(check);
       buttons.appendChild(mark);
       buttons.appendChild(reset);
       box.appendChild(buttons);
@@ -188,20 +223,25 @@
       RATING_ROWS.forEach(function (row) {
         var field = row[0];
         var line = el("div", "pg-rating-row pg-rating-" + field);
+        var kind = field === "difficulty" ? "pg-level" : "pg-quality";
         line.setAttribute("role", "group");
         line.setAttribute("aria-label", row[1] + " of page " + num + ", " + row[2]);
         line.appendChild(el("span", "pg-rating-label", row[1]));
         dots[field] = [];
         for (var v = 1; v <= 5; v++) {
           (function (value) {
-            var dot = el("button", "pg-dot");
+            var dot = el("button", "pg-dot " + kind);
+            var shape = el("span", "pg-shape pg-shape-" + value);
+            shape.setAttribute("aria-hidden", "true");
+            dot.appendChild(shape);
             dot.setAttribute("aria-label", row[1] + " " + value + " of 5, page " + num);
             dot.title = row[1] + ": " + value + " of 5 (" + row[2] + ")";
             dot.addEventListener("click", function () {
               var data = load(), g = entry(data, stem), rs = ratings(g), key = String(num);
               var r = rs[key] && typeof rs[key] === "object" ? rs[key] : {};
-              if (Number(r[field]) === value) delete r[field];
+              if (ratingOf(r, field) === value) delete r[field];
               else r[field] = value;
+              delete r[ALIAS[field]];
               rs[key] = r;
               data[stem] = g;
               prune(data, stem);
@@ -234,7 +274,7 @@
         save(data);
         render();
       });
-      return { num: Number(num), check: check, mark: mark, reset: reset, dots: dots };
+      return { num: Number(num), mark: mark, reset: reset, dots: dots };
     });
 
     markGuide.addEventListener("click", function () {
@@ -256,13 +296,11 @@
       controls.forEach(function (c) {
         var done = g.pages.indexOf(c.num) >= 0;
         var r = pageRating(g, c.num);
-        c.mark.textContent = done ? "Done" : "Mark done";
         c.mark.classList.toggle("pg-is-done", done);
         c.mark.setAttribute("aria-pressed", done ? "true" : "false");
-        c.reset.hidden = !done && !r.difficulty && !r.explained;
-        c.check.hidden = !done;
+        c.reset.hidden = !done && !ratingOf(r, "difficulty") && !ratingOf(r, "explained");
         RATING_ROWS.forEach(function (row) {
-          var value = Number(r[row[0]]) || 0;
+          var value = ratingOf(r, row[0]);
           c.dots[row[0]].forEach(function (dot, i) {
             var on = i < value;
             dot.classList.toggle("pg-on", on);
