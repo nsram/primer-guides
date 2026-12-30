@@ -1,0 +1,700 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Why Structures Stand: Forces, Shapes, and Margins from Joist to Tower</title>
+<style>
+@page{size:7.2in 9.0in;margin:0}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:#ececeb;color:#1A1E1C;font-family:"EB Garamond",Georgia,"Liberation Serif","Times New Roman",serif;font-size:10pt;line-height:1.42;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+.guide-nav{position:sticky;top:0;z-index:100;background:rgba(249,248,242,.95);backdrop-filter:blur(6px);border-bottom:1px solid #c9cdc2;padding:10px 16px;margin-bottom:20px;font-family:Arial,"Helvetica Neue",sans-serif}
+.guide-nav-inner{max-width:7.2in;margin:0 auto;display:flex;align-items:center;justify-content:space-between}
+.guide-back{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border-radius:99px;background:#152520;color:#f9f8f2;text-decoration:none;font-size:13px;font-weight:600;letter-spacing:.02em}
+.guide-back:hover{background:#C43A24}
+.guide-tag{font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#566059}
+.page{position:relative;background:#fff;width:7.2in;min-height:9.0in;margin:0 auto 20px;padding:0.52in 0.52in 0.50in;box-shadow:0 1px 10px rgba(0,0,0,.12);break-after:page;break-inside:avoid}
+.page:last-of-type{break-after:auto}
+.runhead{display:flex;justify-content:space-between;align-items:center;font-family:"Helvetica Neue",Arial,sans-serif;font-size:6.8pt;letter-spacing:.09em;text-transform:uppercase;color:#5C6460;border-bottom:0.5pt solid #C8CDC6;padding-bottom:5pt;margin-bottom:12pt}
+.title-bar{height:2.6pt;background:linear-gradient(90deg,#1E4D7B 0%,#3A7BBF 48%,#D4861E 50%,#C43A24 100%);margin-bottom:7pt}
+h1.primer-title{margin:0;font-weight:400;font-size:22.5pt;line-height:1.16;color:#1A1E1C}
+h1.primer-title em{font-style:italic}
+.title-rule{height:0.6pt;background:#C8CDC6;margin:8pt 0 10pt}
+.cols{display:grid;grid-template-columns:1fr 1fr;column-gap:0.34in;position:relative}
+.cols::after{content:"";position:absolute;top:0;bottom:0;left:50%;width:0.5pt;background:#C8CDC6;transform:translateX(-0.25pt)}
+.col{min-width:0}
+.dropcap::first-letter{float:left;font-size:34pt;line-height:0.82;padding-right:5pt;padding-top:3pt;font-weight:400;color:#1A1E1C}
+p{margin:0 0 6pt;text-align:justify;hyphens:auto}
+.sec-label{font-family:"Helvetica Neue",Arial,sans-serif;font-size:6.8pt;letter-spacing:.12em;text-transform:uppercase;color:#5C6460;margin:8pt 0 2pt}
+.col > .sec-label:first-child{margin-top:0}
+h2.sec-head{margin:0 0 5pt;font-size:11.4pt;line-height:1.18;font-weight:700;color:#1A1E1C;text-align:left}
+.fig{margin:6pt 0 7pt;text-align:center}
+.fig svg{width:100%;height:auto;display:block}
+.rule-box{background:#F7F6F1;border:0.6pt solid #C8CDC6;border-left:2.2pt solid #C43A24;padding:6pt 8pt;margin:6pt 0 7pt}
+.rule-tag{font-family:"Helvetica Neue",Arial,sans-serif;font-size:6.4pt;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#C43A24;margin-bottom:2pt}
+.rule-box p{margin:0;font-style:italic;font-size:9.1pt;line-height:1.34;text-align:left}
+.note{border-top:0.5pt solid #C8CDC6;padding-top:4pt;margin-top:8pt;font-size:7.8pt;line-height:1.32;color:#5C6460;text-align:left}
+.note b{font-family:"Helvetica Neue",Arial,sans-serif;font-size:6.2pt;letter-spacing:.1em;text-transform:uppercase;margin-right:4pt;color:#5C6460}
+.eq-table{width:100%;border-collapse:collapse;font-family:"Helvetica Neue",Arial,sans-serif;font-size:6.8pt;margin-top:3pt}
+.eq-table td{padding:2.5pt 3pt 2.5pt 0;vertical-align:top}
+.eq-table td:first-child{font-weight:700;white-space:nowrap}
+.eq-table td:nth-child(2){font-family:"EB Garamond",Georgia,serif;font-style:italic;font-size:8.4pt;white-space:nowrap}
+.eq-table td:last-child{color:#5C6460}
+.audit-box{background:#fff;border:0.6pt solid #C8CDC6;padding:7pt 8pt;margin:7pt 0}
+.audit-line{display:flex;align-items:flex-end;gap:5pt;margin:7pt 0;font-size:8.6pt}
+.audit-line span{flex:1;border-bottom:0.6pt solid #5C6460;min-height:11pt}
+@media (max-width:720px){
+  .page{width:100%;min-height:auto;padding:22px 18px;margin-bottom:14px}
+  .cols{grid-template-columns:1fr;row-gap:16px}
+  .cols::after{display:none}
+}
+@media print{
+  body{background:#fff}
+  .guide-nav{display:none!important}
+  .page{margin:0;box-shadow:none;width:7.2in;height:9.0in;overflow:hidden}
+}
+@media screen{
+  .guide-nav .guide-nav-inner{max-width:1100px;flex-wrap:wrap;justify-content:flex-start;gap:8px 16px}
+  .guide-nav .guide-back,.guide-nav .guide-tag{flex:0 0 auto;white-space:nowrap}
+  .guide-nav .pg-guide{min-width:0;max-width:100%;gap:6px 8px}
+  body .pg-page-controls{width:7.2in;max-width:100%}
+}
+@media screen and (max-width:1000px){
+  .guide-nav .guide-tag{display:none}
+}
+@media screen and (max-width:720px){
+  .guide-nav{padding:8px 12px}
+  .guide-nav .guide-nav-inner{gap:6px 10px}
+  .guide-nav .pg-guide{flex:1 1 100%;margin-left:0;justify-content:flex-start;font-size:12px}
+}
+</style>
+</head>
+<body>
+<nav class="guide-nav" aria-label="Guide navigation">
+  <div class="guide-nav-inner">
+    <a class="guide-back" href="../">&larr; All Field Guides</a>
+    <span class="guide-tag">Engineering &middot; 8 Pages</span>
+  </div>
+</nav>
+
+<!-- ==================== PAGE 1 ==================== -->
+<section class="page" data-page="1">
+  <div class="title-bar"></div>
+  <h1 class="primer-title">Why Structures Stand<br><em>Forces, Shapes, and Margins</em> from Joist to Tower</h1>
+  <div class="title-rule"></div>
+  <div class="cols">
+    <div class="col">
+      <p class="dropcap">You stand in the middle of a 6&nbsp;m by 6&nbsp;m bare concrete floor slab, 200&nbsp;mm thick. Before one desk enters the room, that slab weighs 17.6 tonnes, hovering in midair on hidden pushes and pulls. Every joist, bridge, arch, and tower must route those loads into the earth without snapping, sagging too far, buckling, or shaking.</p>
+
+      <div class="sec-label">Section 01</div>
+      <h2 class="sec-head">Where Does Every Kilonewton Go?</h2>
+      <p>Before choosing the size of any beam or column, engineers count two kinds of gravity load. <em>Dead load</em> is the permanent weight of the building itself. <em>Live load</em> is everything that moves in and out, including people, desks, and books.</p>
+      <div class="fig">
+        <svg viewBox="0 0 280 112" xmlns="http://www.w3.org/2000/svg" font-family="Arial,Helvetica,sans-serif">
+          <text x="0" y="11" font-size="8.2" font-weight="700" fill="#1A1E1C">Nominal floor loads (kN/m&sup2;)</text>
+          <text x="78" y="29" font-size="7.6" text-anchor="end" fill="#1A1E1C">Home floor</text>
+          <rect x="84" y="20" width="42" height="11" fill="#6B9FD1"/>
+          <text x="131" y="29" font-size="7.6" fill="#1A1E1C">1.9</text>
+          <text x="78" y="45" font-size="7.6" text-anchor="end" fill="#1A1E1C">Office floor</text>
+          <rect x="84" y="36" width="53" height="11" fill="#3A7BBF"/>
+          <text x="142" y="45" font-size="7.6" fill="#1A1E1C">2.4</text>
+          <text x="78" y="61" font-size="7.6" text-anchor="end" fill="#1A1E1C">200 mm slab</text>
+          <rect x="84" y="52" width="106" height="11" fill="#D4861E"/>
+          <text x="195" y="61" font-size="7.6" font-weight="700" fill="#1A1E1C">4.8 (dead)</text>
+          <text x="78" y="77" font-size="7.6" text-anchor="end" fill="#1A1E1C">Packed crowd</text>
+          <rect x="84" y="68" width="106" height="11" fill="#D95338"/>
+          <text x="195" y="77" font-size="7.6" fill="#1A1E1C">4.8</text>
+          <text x="78" y="93" font-size="7.6" text-anchor="end" fill="#1A1E1C">Library stacks</text>
+          <rect x="84" y="84" width="159" height="11" fill="#C43A24"/>
+          <text x="248" y="93" font-size="7.6" font-weight="700" fill="#1A1E1C">7.2</text>
+          <line x1="84" y1="16" x2="84" y2="99" stroke="#C8CDC6" stroke-width="0.8"/>
+          <text x="0" y="109" font-size="6.8" fill="#5C6460">1 kN equals roughly 102 kg under Earth gravity</text>
+        </svg>
+      </div>
+      <p>A bare 200&nbsp;mm concrete slab weighs 4.8&nbsp;kN/m&sup2;, twice the 2.4&nbsp;kN/m&sup2; live load of an office. Across a 6&nbsp;m by 6&nbsp;m bay, combined load reaches 7.2&nbsp;kN/m&sup2;, or 259.2&nbsp;kN. Four corner columns share that weight, giving 64.8&nbsp;kN per column per floor.</p>
+      <p>Force divided by area <em>A</em> gives <em>axial stress</em>, &sigma;&nbsp;=&nbsp;<em>F</em>/<em>A</em>. On a 250&nbsp;mm square column of area 62,500&nbsp;mm&sup2;, one floor creates 1.04&nbsp;MPa of compression. Ten floors deliver 648&nbsp;kN and 10.4&nbsp;MPa, well below 30&nbsp;MPa concrete strength.</p>
+      <div class="rule-box">
+        <div class="rule-tag">Rule</div>
+        <p>Count self-weight first, trace every kilonewton to a column, and check &sigma;&nbsp;=&nbsp;F/A before sizing any part.</p>
+      </div>
+    </div>
+    <div class="col">
+      <div class="sec-label">Section 02</div>
+      <h2 class="sec-head">Why Does a Beam Crack at Midspan?</h2>
+      <p>Place a 6.0&nbsp;m beam on simple end supports under a uniform load of <em>w</em>&nbsp;=&nbsp;12&nbsp;kN/m, totaling 72&nbsp;kN. Each support pushes up with 36&nbsp;kN. Overload that beam, and the first crack opens at the bottom center.</p>
+      <div class="fig">
+        <svg viewBox="0 0 280 140" xmlns="http://www.w3.org/2000/svg" font-family="Arial,Helvetica,sans-serif">
+          <text x="150" y="10" font-size="7.6" font-weight="700" text-anchor="middle" fill="#D4861E">w = 12 kN/m over L = 6.0 m</text>
+          <g stroke="#D4861E" stroke-width="1">
+            <line x1="65" y1="14" x2="65" y2="25"/><line x1="86" y1="14" x2="86" y2="25"/><line x1="107" y1="14" x2="107" y2="25"/>
+            <line x1="128" y1="14" x2="128" y2="25"/><line x1="150" y1="14" x2="150" y2="25"/><line x1="172" y1="14" x2="172" y2="25"/>
+            <line x1="193" y1="14" x2="193" y2="25"/><line x1="214" y1="14" x2="214" y2="25"/><line x1="235" y1="14" x2="235" y2="25"/>
+          </g>
+          <rect x="55" y="26" width="190" height="8" fill="#ECECE8" stroke="#1A1E1C" stroke-width="0.9"/>
+          <polygon points="55,34 49,43 61,43" fill="#fff" stroke="#1A1E1C" stroke-width="0.9"/>
+          <polygon points="245,34 239,43 251,43" fill="#fff" stroke="#1A1E1C" stroke-width="0.9"/>
+          <text x="45" y="42" font-size="7.2" text-anchor="end" fill="#1A1E1C">36 kN</text>
+          <text x="255" y="42" font-size="7.2" fill="#1A1E1C">36 kN</text>
+          <text x="48" y="72" font-size="7.5" font-weight="700" text-anchor="end" fill="#D4861E">Shear V</text>
+          <line x1="55" y1="70" x2="245" y2="70" stroke="#C8CDC6" stroke-width="0.8"/>
+          <polygon points="55,70 55,54 150,70" fill="#F7EEDB"/>
+          <polygon points="150,70 245,70 245,86" fill="#F7EEDB"/>
+          <polyline points="55,70 55,54 245,86 245,70" fill="none" stroke="#D4861E" stroke-width="1.3"/>
+          <text x="58" y="51" font-size="7.2" fill="#D4861E">+36 kN</text>
+          <text x="242" y="95" font-size="7.2" text-anchor="end" fill="#D4861E">&minus;36 kN</text>
+          <text x="150" y="65" font-size="7" text-anchor="middle" fill="#5C6460">0</text>
+          <text x="48" y="109" font-size="7.5" font-weight="700" text-anchor="end" fill="#C43A24">Moment M</text>
+          <line x1="55" y1="102" x2="245" y2="102" stroke="#C8CDC6" stroke-width="0.8"/>
+          <path d="M55,102 Q150,152 245,102 Z" fill="#F8EBE6"/>
+          <path d="M55,102 Q150,152 245,102" fill="none" stroke="#C43A24" stroke-width="1.4"/>
+          <line x1="150" y1="102" x2="150" y2="127" stroke="#1A1E1C" stroke-dasharray="3,2" stroke-width="0.7"/>
+          <text x="112" y="113" font-size="7" text-anchor="middle" fill="#C43A24">top squeezed</text>
+          <text x="188" y="113" font-size="7" text-anchor="middle" fill="#1E4D7B">bottom pulled</text>
+          <text x="150" y="137" font-size="7.6" font-weight="700" text-anchor="middle" fill="#C43A24">M_max = wL&sup2;/8 = 54 kN&middot;m</text>
+        </svg>
+      </div>
+      <p>Two internal actions resist gravity inside every slice. <em>Shear force</em> <em>V</em> slides adjacent vertical slices past one another, peaking at &plusmn;36&nbsp;kN at the supports and dropping to zero at midspan.</p>
+      <p><em>Bending moment</em> <em>M</em> curves the beam downward, rising from zero at the supports to <em>M</em><sub>max</sub>&nbsp;=&nbsp;<em>wL</em>&sup2;/8&nbsp;=&nbsp;54&nbsp;kN&middot;m at midspan. Top fibers squeeze together, bottom fibers stretch apart, and the center <em>neutral axis</em> stays unstressed. Cutting a pipe hole near the bottom center cripples bending capacity, while web thickness governs shear near the ends.</p>
+      <div class="rule-box">
+        <div class="rule-tag">Rule</div>
+        <p>Draw shear and bending first. Never notch the bottom center where tension peaks, and keep full web thickness at the supports.</p>
+      </div>
+      <div class="note"><b>Standards</b>ASCE/SEI 7-22, <em>Minimum Design Loads</em>, Table 4.3-1 (1.9&nbsp;kN/m&sup2; home, 2.4&nbsp;kN/m&sup2; office, 4.8&nbsp;kN/m&sup2; crowd, 7.2&nbsp;kN/m&sup2; library stacks).</div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== PAGE 2 ==================== -->
+<section class="page" data-page="2">
+  <div class="runhead"><span>Why Structures Stand: Forces, Shapes, and Margins</span><span>2</span></div>
+  <div class="cols">
+    <div class="col">
+      <div class="sec-label">Section 03</div>
+      <h2 class="sec-head">Why Does Turning a Plank on Edge Make It 16 Times Stiffer?</h2>
+      <p>Suppose you need a wooden joist to cross a cellar, and your timber measures 40&nbsp;mm by 160&nbsp;mm. Lay the board flat and walk across the middle, and it sags noticeably underfoot. Stand the exact same board upright on its narrow 40&nbsp;mm edge, and it feels rock solid. No extra wood was added.</p>
+      <div class="fig">
+        <svg viewBox="0 0 280 118" xmlns="http://www.w3.org/2000/svg" font-family="Arial,Helvetica,sans-serif">
+          <text x="64" y="11" font-size="7.8" font-weight="700" text-anchor="middle" fill="#1A1E1C">Flat (160 &times; 40 mm)</text>
+          <rect x="16" y="46" width="90" height="22" fill="#ECECE8" stroke="#1A1E1C" stroke-width="0.9"/>
+          <line x1="10" y1="57" x2="112" y2="57" stroke="#5C6460" stroke-dasharray="3,2" stroke-width="0.7"/>
+          <text x="16" y="39" font-size="7.2" fill="#C43A24">C: 46.9 MPa</text>
+          <text x="16" y="79" font-size="7.2" fill="#1E4D7B">T: 46.9 MPa</text>
+          <text x="12" y="96" font-size="7.2" fill="#1A1E1C">I = 0.85 &times; 10&#x2076; mm&#x2074;</text>
+          <text x="12" y="109" font-size="7.2" font-weight="700" fill="#C43A24">Snaps at M = 2.0 kN&middot;m</text>
+          <line x1="136" y1="6" x2="136" y2="114" stroke="#C8CDC6" stroke-width="0.7"/>
+          <text x="210" y="11" font-size="7.8" font-weight="700" text-anchor="middle" fill="#1A1E1C">Upright (40 &times; 160 mm)</text>
+          <rect x="162" y="21" width="22" height="70" fill="#ECECE8" stroke="#1A1E1C" stroke-width="0.9"/>
+          <line x1="154" y1="56" x2="192" y2="56" stroke="#5C6460" stroke-dasharray="3,2" stroke-width="0.7"/>
+          <polygon points="214,56 214,21 198,21" fill="#F8EBE6" stroke="#C43A24" stroke-width="1"/>
+          <polygon points="214,56 214,91 230,91" fill="#E7EEF5" stroke="#1E4D7B" stroke-width="1"/>
+          <text x="220" y="28" font-size="7.2" fill="#C43A24">11.7 MPa</text>
+          <text x="220" y="59" font-size="6.8" fill="#5C6460">neutral</text>
+          <text x="234" y="88" font-size="7.2" fill="#1E4D7B">11.7 MPa</text>
+          <text x="148" y="103" font-size="7.2" fill="#1A1E1C">I = 13.65 &times; 10&#x2076; mm&#x2074; (16&times;)</text>
+          <text x="148" y="114" font-size="7.2" font-weight="700" fill="#1E4D7B">Holds easily (4&times; lower stress)</text>
+        </svg>
+      </div>
+      <p>A beam resists bending through a pair of internal forces: compression above the neutral axis and tension below. Pushing those two opposing forces farther apart gives them a longer lever arm. The geometric measure of bending stiffness is the <em>second moment of area</em>, <em>I</em>&nbsp;=&nbsp;<em>bh</em>&sup3;/12, where <em>b</em> is width and <em>h</em> is vertical depth.</p>
+      <p>Depth enters the equation as a cube. Laying the 40&nbsp;mm by 160&nbsp;mm joist flat yields <em>I</em>&nbsp;=&nbsp;0.85&nbsp;&times;&nbsp;10<sup>6</sup>&nbsp;mm<sup>4</sup>. Standing the joist upright multiplies <em>I</em> by (160/40)&sup2;&nbsp;=&nbsp;16, raising <em>I</em> to 13.65&nbsp;&times;&nbsp;10<sup>6</sup>&nbsp;mm<sup>4</sup>.</p>
+      <p>Peak bending stress obeys Navier&rsquo;s formula, &sigma;&nbsp;=&nbsp;<em>My</em>/<em>I</em>, where <em>y</em>&nbsp;=&nbsp;<em>h</em>/2 is the distance from the neutral axis to the outer face. Under a 2.0&nbsp;kN&middot;m bending moment, the flat plank reaches 46.9&nbsp;MPa and splinters. Turned upright, peak stress drops fourfold to 11.7&nbsp;MPa. Doubling beam depth cuts stress fourfold and cuts sag eightfold.</p>
+      <div class="rule-box">
+        <div class="rule-tag">Rule</div>
+        <p>Buy depth before width. Increasing a beam&rsquo;s vertical height delivers cubic gains in stiffness and quadratic gains in bending strength.</p>
+      </div>
+    </div>
+    <div class="col">
+      <div class="sec-label">Section 04</div>
+      <h2 class="sec-head">Why Is an I-Beam Hollow in the Middle?</h2>
+      <p>In a solid rectangular beam, stress rises linearly from zero at the neutral axis to its peak at the top and bottom edges. Material near the middle sits close to zero stress and barely helps carry bending. You are paying for steel weight that does almost no bending work.</p>
+      <div class="fig">
+        <svg viewBox="0 0 280 120" xmlns="http://www.w3.org/2000/svg" font-family="Arial,Helvetica,sans-serif">
+          <text x="55" y="11" font-size="7.8" font-weight="700" text-anchor="middle" fill="#1A1E1C">Solid 60 &times; 60 mm</text>
+          <rect x="30" y="24" width="50" height="50" fill="#ECECE8" stroke="#1A1E1C" stroke-width="0.9"/>
+          <line x1="20" y1="49" x2="90" y2="49" stroke="#5C6460" stroke-dasharray="3,2" stroke-width="0.7"/>
+          <text x="55" y="88" font-size="7.2" text-anchor="middle" fill="#1A1E1C">A = 3,600 mm&sup2;</text>
+          <text x="55" y="100" font-size="7.2" text-anchor="middle" fill="#1A1E1C">I = 1.08 &times; 10&#x2076; mm&#x2074;</text>
+          <text x="55" y="112" font-size="7" text-anchor="middle" fill="#5C6460">28.3 kg/m</text>
+          <line x1="112" y1="6" x2="112" y2="116" stroke="#C8CDC6" stroke-width="0.7"/>
+          <text x="196" y="11" font-size="7.8" font-weight="700" text-anchor="middle" fill="#1A1E1C">Equal-weight I-beam (174 mm)</text>
+          <rect x="135" y="20" width="60" height="9" fill="#F2C8BF" stroke="#C43A24" stroke-width="1"/>
+          <rect x="162" y="29" width="6" height="46" fill="#F7EEDB" stroke="#D4861E" stroke-width="0.9"/>
+          <rect x="135" y="75" width="60" height="9" fill="#E7EEF5" stroke="#1E4D7B" stroke-width="1"/>
+          <line x1="126" y1="52" x2="202" y2="52" stroke="#5C6460" stroke-dasharray="3,2" stroke-width="0.7"/>
+          <text x="202" y="27" font-size="7.2" fill="#C43A24">Top flange (C)</text>
+          <text x="202" y="54" font-size="7.2" fill="#D4861E">Web: 8 mm shear</text>
+          <text x="202" y="82" font-size="7.2" fill="#1E4D7B">Bottom flange (T)</text>
+          <text x="126" y="100" font-size="7.2" fill="#1A1E1C">A = 3,600 mm&sup2; (same 28.3 kg/m)</text>
+          <text x="126" y="113" font-size="7.4" font-weight="700" fill="#1E4D7B">I = 18.03 &times; 10&#x2076; mm&#x2074; (16.7&times; stiffer)</text>
+        </svg>
+      </div>
+      <p>Compare two steel bars of identical cross-sectional area, 3,600&nbsp;mm&sup2;, weighing 28.3&nbsp;kg per metre. Shaped into a solid 60&nbsp;mm square, the bar has <em>I</em>&nbsp;=&nbsp;1.08&nbsp;&times;&nbsp;10<sup>6</sup>&nbsp;mm<sup>4</sup>. Now move two thirds of that steel into two wide flanges, 100&nbsp;mm by 12&nbsp;mm each, separated by a thin 150&nbsp;mm by 8&nbsp;mm central web. Total depth reaches 174&nbsp;mm, and total area stays 3,600&nbsp;mm&sup2;.</p>
+      <p>That reshaped I-beam achieves <em>I</em>&nbsp;=&nbsp;18.03&nbsp;&times;&nbsp;10<sup>6</sup>&nbsp;mm<sup>4</sup>, making it 16.7 times stiffer and 5.8 times stronger in bending than the solid square of identical weight. The two outer flanges supply 87.5 percent of the bending stiffness. The thin vertical web connects them and carries the vertical shear force.</p>
+      <p>Hollow tubes extend the same idea to twisting loads. A closed steel box or pipe resists <em>torsion</em> cleanly because shear flows around the full perimeter, while an open I-beam twists easily unless its top flange is braced sideways.</p>
+      <div class="rule-box">
+        <div class="rule-tag">Rule</div>
+        <p>Move material away from the neutral axis into flanges for bending, keep enough web for shear, and close the section into a tube when twisting matters.</p>
+      </div>
+      <div class="note"><b>Mechanics</b>Galileo Galilei, <em>Discorsi</em> (1638), posed the beam-strength problem; Claude-Louis Navier, <em>R&eacute;sum&eacute; des le&ccedil;ons</em> (1826), placed the neutral axis correctly and derived &sigma;&nbsp;=&nbsp;<em>My</em>/<em>I</em>.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== PAGE 3 ==================== -->
+<section class="page" data-page="3">
+  <div class="runhead"><span>Why Structures Stand: Forces, Shapes, and Margins</span><span>3</span></div>
+  <div class="cols">
+    <div class="col">
+      <div class="sec-label">Section 05</div>
+      <h2 class="sec-head">Why Do Long Floors Fail Before They Break?</h2>
+      <p>A structure can fail in two completely separate ways. A floor can fracture under extreme overload, or the floor can stand safely while bouncing underfoot, jamming doors, and cracking plaster ceilings. Engineers call the first check <em>strength</em> and the second check <em>serviceability</em>.</p>
+      <div class="fig">
+        <svg viewBox="0 0 280 112" xmlns="http://www.w3.org/2000/svg" font-family="Arial,Helvetica,sans-serif">
+          <text x="0" y="10" font-size="7.6" font-weight="700" fill="#1A1E1C">6.0 m steel beam (I = 22.0 &times; 10&#x2076; mm&#x2074;, w_L = 6 kN/m)</text>
+          <line x1="20" y1="24" x2="260" y2="24" stroke="#C8CDC6" stroke-dasharray="3,2" stroke-width="0.9"/>
+          <path d="M20,24 Q140,68 260,24" fill="none" stroke="#1E4D7B" stroke-width="1.8"/>
+          <rect x="14" y="18" width="7" height="14" fill="#ECECE8" stroke="#1A1E1C" stroke-width="0.8"/>
+          <rect x="259" y="18" width="7" height="14" fill="#ECECE8" stroke="#1A1E1C" stroke-width="0.8"/>
+          <line x1="140" y1="24" x2="140" y2="46" stroke="#C43A24" stroke-width="1.1"/>
+          <text x="146" y="37" font-size="7.4" font-weight="700" fill="#C43A24">23.0 mm sag</text>
+          <line x1="20" y1="40" x2="260" y2="40" stroke="#D4861E" stroke-dasharray="3,2" stroke-width="0.9"/>
+          <text x="258" y="55" font-size="7.2" font-weight="700" text-anchor="end" fill="#D4861E">L/360 = 16.7 mm limit</text>
+          <text x="0" y="72" font-size="7.4" font-weight="700" fill="#1A1E1C">Same beam, same load: doubling span multiplies sag by 16&times;</text>
+          <text x="56" y="88" font-size="7.4" text-anchor="end" fill="#1A1E1C">3.0 m span</text>
+          <rect x="62" y="79" width="11" height="11" fill="#3A7BBF"/>
+          <text x="78" y="88" font-size="7.4" fill="#1A1E1C">1.4 mm (passes)</text>
+          <text x="56" y="105" font-size="7.4" text-anchor="end" fill="#1A1E1C">6.0 m span</text>
+          <rect x="62" y="96" width="174" height="11" fill="#C43A24"/>
+          <text x="240" y="105" font-size="7.4" font-weight="700" fill="#C43A24">23.0 mm</text>
+        </svg>
+      </div>
+      <p>Return to our 6.0&nbsp;m beam carrying 12&nbsp;kN/m total load, of which 6&nbsp;kN/m is live load. A steel beam 200&nbsp;mm deep with <em>I</em>&nbsp;=&nbsp;22.0&nbsp;&times;&nbsp;10<sup>6</sup>&nbsp;mm<sup>4</sup> holds bending stress to 245.5&nbsp;MPa, safely below 250&nbsp;MPa yield strength.</p>
+      <p>Midspan deflection follows &delta;&nbsp;=&nbsp;5<em>wL</em><sup>4</sup>/(384<em>EI</em>), where <em>E</em>&nbsp;=&nbsp;200&nbsp;GPa is the elastic stiffness of steel. Under the 6&nbsp;kN/m live load, that 200&nbsp;mm beam sags 23.0&nbsp;mm. Building codes typically cap live-load floor sag at <em>L</em>/360, which equals 16.7&nbsp;mm on a 6.0&nbsp;m span. The beam passes strength yet fails livability.</p>
+      <p>Because deflection climbs with the fourth power of span <em>L</em><sup>4</sup>, doubling a span from 3.0&nbsp;m to 6.0&nbsp;m multiplies sag by 16, from 1.4&nbsp;mm to 23.0&nbsp;mm. Stepping up to a 258&nbsp;mm deep beam with <em>I</em>&nbsp;=&nbsp;48.9&nbsp;&times;&nbsp;10<sup>6</sup>&nbsp;mm<sup>4</sup> trims live sag to 10.4&nbsp;mm and leaves a wide strength reserve. On long spans, stiffness decides the beam size.</p>
+      <div class="rule-box">
+        <div class="rule-tag">Rule</div>
+        <p>Verify strength first, then check live-load deflection against L/360. On long spans, expect stiffness to govern the final beam depth.</p>
+      </div>
+    </div>
+    <div class="col">
+      <div class="sec-label">Section 06</div>
+      <h2 class="sec-head">Why Does a Slender Column Snap Sideways Before Crushing?</h2>
+      <p>Hold a solid 20&nbsp;mm diameter steel rod on its end and press straight down. That rod has a cross-sectional area of 314&nbsp;mm&sup2; and a yield strength of 250&nbsp;MPa. Pure crushing requires <em>F</em>&nbsp;=&nbsp;78.5&nbsp;kN, about eight tonnes. Yet a 1.0&nbsp;m length of that rod with pinned ends bows violently sideways at 15.5&nbsp;kN, one fifth of its crushing strength.</p>
+      <div class="fig">
+        <svg viewBox="0 0 280 120" xmlns="http://www.w3.org/2000/svg" font-family="Arial,Helvetica,sans-serif">
+          <line x1="36" y1="96" x2="268" y2="96" stroke="#1A1E1C" stroke-width="0.9"/>
+          <line x1="36" y1="96" x2="36" y2="10" stroke="#1A1E1C" stroke-width="0.9"/>
+          <text x="42" y="14" font-size="7.4" font-weight="700" fill="#1A1E1C">&sigma;_cr (MPa)</text>
+          <text x="155" y="116" font-size="7.4" text-anchor="middle" fill="#1A1E1C">Slenderness ratio KL/r</text>
+          <g stroke="#C8CDC6" stroke-width="0.5">
+            <line x1="36" y1="81" x2="260" y2="81"/><line x1="36" y1="65" x2="260" y2="65"/>
+            <line x1="36" y1="35" x2="260" y2="35"/><line x1="36" y1="20" x2="260" y2="20"/>
+          </g>
+          <g font-size="6.8" text-anchor="end" fill="#5C6460">
+            <text x="32" y="83">50</text><text x="32" y="67">100</text><text x="32" y="37">200</text><text x="32" y="22">250</text>
+          </g>
+          <g font-size="6.8" text-anchor="middle" fill="#5C6460">
+            <text x="90" y="105">100</text><text x="145" y="105">200</text><text x="200" y="105">300</text><text x="255" y="105">400</text>
+          </g>
+          <rect x="36" y="20" width="48" height="76" fill="#E7EEF5" opacity="0.75"/>
+          <line x1="36" y1="20" x2="84" y2="20" stroke="#1E4D7B" stroke-width="1.8"/>
+          <text x="60" y="60" font-size="7.2" font-weight="700" text-anchor="middle" fill="#1E4D7B">Crush</text>
+          <path d="M84,20 Q105,65 145,81 T255,92" fill="none" stroke="#C43A24" stroke-width="1.8"/>
+          <text x="116" y="37" font-size="7.4" font-weight="700" fill="#C43A24">Euler &pi;&sup2;E / (KL/r)&sup2;</text>
+          <circle cx="145" cy="81" r="2.8" fill="#C43A24"/>
+          <text x="152" y="74" font-size="7.2" fill="#1A1E1C">L = 1.0 m: 15.5 kN</text>
+          <circle cx="255" cy="92" r="2.8" fill="#C43A24"/>
+          <text x="262" y="85" font-size="7.2" text-anchor="end" fill="#1A1E1C">L = 2.0 m: 3.88 kN</text>
+        </svg>
+      </div>
+      <p>Leonhard Euler solved this sudden sideways collapse in 1744. A slender column buckles at the critical load <em>P</em><sub>cr</sub>&nbsp;=&nbsp;&pi;&sup2;<em>EI</em>/(<em>KL</em>)&sup2;, where <em>L</em> is unbraced length and <em>K</em> captures end restraint, equal to 1.0 for pinned ends.</p>
+      <p>Double the rod from 1.0&nbsp;m to 2.0&nbsp;m and capacity drops by a factor of four, to 3.88&nbsp;kN. Switching to 500&nbsp;MPa high-strength steel does not raise <em>P</em><sub>cr</sub> by a single newton, because every grade of carbon steel shares the same stiffness <em>E</em>&nbsp;=&nbsp;200&nbsp;GPa.</p>
+      <p>Two geometric moves defeat buckling. Spread material outward into a hollow tube to raise <em>I</em>, or brace the column at mid-height to cut <em>L</em> in half and quadruple <em>P</em><sub>cr</sub>. Floor slabs do that hidden job in every multistory frame.</p>
+      <div class="rule-box">
+        <div class="rule-tag">Rule</div>
+        <p>Never fight elastic buckling by buying higher-strength steel. Brace the column to shorten L or widen the section into a hollow tube.</p>
+      </div>
+      <div class="note"><b>History</b>Leonhard Euler, <em>Methodus inveniendi lineas curvas</em> (1744), Appendix I; J. M. Gere and B. J. Goodno, <em>Mechanics of Materials</em> (9th ed.).</div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== PAGE 4 ==================== -->
+<section class="page" data-page="4">
+  <div class="runhead"><span>Why Structures Stand: Forces, Shapes, and Margins</span><span>4</span></div>
+  <div class="cols">
+    <div class="col">
+      <div class="sec-label">Section 07</div>
+      <h2 class="sec-head">Why Do Triangles Hold Their Shape When Rectangles Fold?</h2>
+      <p>Pin four steel bars into a 2.0&nbsp;m square with loose bolts at the corners. Push the top corner sideways with 10&nbsp;kN. The square folds smoothly into a flat parallelogram without stretching or crushing a single bar. Add one diagonal bar, 2.83&nbsp;m long, across the frame. The square turns into two rigid triangles, and the diagonal locks the push with 14.1&nbsp;kN of axial force.</p>
+      <div class="fig">
+        <svg viewBox="0 0 280 128" xmlns="http://www.w3.org/2000/svg" font-family="Arial,Helvetica,sans-serif">
+          <rect x="20" y="14" width="44" height="44" fill="none" stroke="#5C6460" stroke-dasharray="3,2" stroke-width="0.7"/>
+          <polygon points="20,58 34,14 78,14 64,58" fill="none" stroke="#C43A24" stroke-width="1.3"/>
+          <line x1="6" y1="14" x2="30" y2="14" stroke="#D4861E" stroke-width="1.2"/>
+          <text x="48" y="69" font-size="7.2" text-anchor="middle" fill="#C43A24">Unbraced: folds</text>
+          <rect x="110" y="14" width="44" height="44" fill="none" stroke="#1A1E1C" stroke-width="1.2"/>
+          <line x1="110" y1="58" x2="154" y2="14" stroke="#1E4D7B" stroke-width="1.8"/>
+          <line x1="90" y1="14" x2="108" y2="14" stroke="#D4861E" stroke-width="1.2"/>
+          <text x="98" y="10" font-size="7.2" text-anchor="middle" fill="#D4861E">10 kN</text>
+          <text x="140" y="45" font-size="7" font-weight="700" fill="#1E4D7B">14.1</text>
+          <text x="132" y="69" font-size="7.2" text-anchor="middle" fill="#1E4D7B">Braced: rigid</text>
+          <line x1="4" y1="76" x2="276" y2="76" stroke="#C8CDC6" stroke-width="0.7"/>
+          <text x="6" y="88" font-size="7.4" font-weight="700" fill="#1A1E1C">6.0 m &times; 2.0 m roof truss</text>
+          <line x1="140" y1="79" x2="140" y2="92" stroke="#D4861E" stroke-width="1.4"/>
+          <text x="146" y="88" font-size="7.4" font-weight="700" fill="#D4861E">20 kN apex</text>
+          <line x1="36" y1="116" x2="140" y2="93" stroke="#C43A24" stroke-width="2"/>
+          <line x1="244" y1="116" x2="140" y2="93" stroke="#C43A24" stroke-width="2"/>
+          <line x1="36" y1="116" x2="244" y2="116" stroke="#1E4D7B" stroke-width="2"/>
+          <circle cx="36" cy="116" r="2.6" fill="#fff" stroke="#1A1E1C" stroke-width="0.9"/>
+          <circle cx="244" cy="116" r="2.6" fill="#fff" stroke="#1A1E1C" stroke-width="0.9"/>
+          <circle cx="140" cy="93" r="2.6" fill="#fff" stroke="#1A1E1C" stroke-width="0.9"/>
+          <text x="80" y="101" font-size="7.2" font-weight="700" text-anchor="middle" fill="#C43A24">18.0 kN (C)</text>
+          <text x="200" y="101" font-size="7.2" font-weight="700" text-anchor="middle" fill="#C43A24">18.0 kN (C)</text>
+          <text x="140" y="126" font-size="7.2" font-weight="700" text-anchor="middle" fill="#1E4D7B">15.0 kN tension (T)</text>
+          <text x="28" y="122" font-size="7" text-anchor="end" fill="#1A1E1C">10 kN</text>
+          <text x="252" y="122" font-size="7" fill="#1A1E1C">10 kN</text>
+        </svg>
+      </div>
+      <p>A triangle is the only polygon whose angles are locked by its side lengths. Engineers chain triangles together to build <em>trusses</em> for roofs, cranes, and bridges.</p>
+      <p>Consider a 6.0&nbsp;m roof truss rising 2.0&nbsp;m high with a 20&nbsp;kN load at its peak. Each support pushes upward with 10&nbsp;kN. Balancing vertical and horizontal forces at each pin shows that both sloped rafters carry 18.0&nbsp;kN of pure compression while the bottom horizontal tie carries 15.0&nbsp;kN of pure tension.</p>
+      <p>No bar has to bend. Every fibre across a truss member works at uniform axial stress, allowing steel trusses to cross wide stadium roofs with a fraction of the weight of a solid beam.</p>
+      <div class="rule-box">
+        <div class="rule-tag">Rule</div>
+        <p>Break every open rectangle into triangles. When loads enter at pinned joints, truss bars work in pure axial tension and compression.</p>
+      </div>
+    </div>
+    <div class="col">
+      <div class="sec-label">Section 08</div>
+      <h2 class="sec-head">How Do Concrete and Steel Team Up Inside One Beam?</h2>
+      <p>Concrete is artificial stone. Ordinary 30&nbsp;MPa concrete resists crushing well yet tears apart in tension at just 3.4&nbsp;MPa, one ninth of its compressive strength. Cast a plain concrete beam 300&nbsp;mm wide and 500&nbsp;mm deep, and the underside cracks and snaps abruptly at a bending moment of 42.4&nbsp;kN&middot;m.</p>
+      <div class="fig">
+        <svg viewBox="0 0 280 116" xmlns="http://www.w3.org/2000/svg" font-family="Arial,Helvetica,sans-serif">
+          <text x="48" y="11" font-size="7.8" font-weight="700" text-anchor="middle" fill="#1A1E1C">300 &times; 500 mm</text>
+          <rect x="20" y="18" width="56" height="90" fill="#ECECE8" stroke="#1A1E1C" stroke-width="0.9"/>
+          <rect x="20" y="18" width="56" height="11" fill="#F2C8BF" stroke="#C43A24" stroke-width="0.8"/>
+          <line x1="34" y1="108" x2="36" y2="90" stroke="#5C6460" stroke-width="0.7"/>
+          <line x1="48" y1="108" x2="46" y2="87" stroke="#5C6460" stroke-width="0.7"/>
+          <line x1="62" y1="108" x2="64" y2="91" stroke="#5C6460" stroke-width="0.7"/>
+          <circle cx="33" cy="96" r="3.4" fill="#1E4D7B"/><circle cx="48" cy="96" r="3.4" fill="#1E4D7B"/><circle cx="63" cy="96" r="3.4" fill="#1E4D7B"/>
+          <text x="82" y="26" font-size="7.2" font-weight="700" fill="#C43A24">a = 52 mm</text>
+          <text x="82" y="99" font-size="7.2" font-weight="700" fill="#1E4D7B">3 &times; 20 mm rebar</text>
+          <line x1="212" y1="24" x2="165" y2="24" stroke="#C43A24" stroke-width="2"/>
+          <polygon points="165,24 172,20 172,28" fill="#C43A24"/>
+          <text x="216" y="27" font-size="7.6" font-weight="700" fill="#C43A24">C = 396 kN</text>
+          <line x1="165" y1="96" x2="212" y2="96" stroke="#1E4D7B" stroke-width="2"/>
+          <polygon points="212,96 205,92 205,100" fill="#1E4D7B"/>
+          <text x="216" y="99" font-size="7.6" font-weight="700" fill="#1E4D7B">T = 396 kN</text>
+          <line x1="188" y1="29" x2="188" y2="91" stroke="#1A1E1C" stroke-width="0.9"/>
+          <text x="194" y="63" font-size="7.4" fill="#1A1E1C">z = 414 mm</text>
+          <text x="86" y="51" font-size="7.2" fill="#5C6460">Plain: 42.4 kN&middot;m</text>
+          <text x="86" y="64" font-size="7.5" font-weight="700" fill="#1E4D7B">Reinforced: 164 kN&middot;m</text>
+          <text x="86" y="77" font-size="7.2" fill="#1A1E1C">3.9&times; stronger, ductile</text>
+        </svg>
+      </div>
+      <p>Now embed three 20&nbsp;mm steel reinforcing bars, totaling 942&nbsp;mm&sup2; of steel, 60&nbsp;mm above the bottom face. Steel yields in tension at 420&nbsp;MPa, supplying a bottom pull of <em>T</em>&nbsp;=&nbsp;396&nbsp;kN. Concrete near the top face supplies an equal compressive push of <em>C</em>&nbsp;=&nbsp;396&nbsp;kN across a 52&nbsp;mm stress block.</p>
+      <p>Separated by an internal lever arm of <em>z</em>&nbsp;=&nbsp;414&nbsp;mm, that push-pull pair resists <em>M</em><sub>n</sub>&nbsp;=&nbsp;164&nbsp;kN&middot;m, nearly four times the plain beam. Even better, engineers size the steel so the bars stretch and yield before the top concrete crushes. The beam sags visibly and warns occupants long before collapse.</p>
+      <p>Two quiet properties make this partnership work. Steel and concrete expand at almost the exact same rate when heated, and alkaline concrete shields embedded steel from rust as long as concrete cover stays thick and uncracked.</p>
+      <div class="rule-box">
+        <div class="rule-tag">Rule</div>
+        <p>Put steel bars wherever bending creates tension: at the bottom of simple spans, and near the top over continuous supports and cantilevers.</p>
+      </div>
+      <div class="note"><b>Structures</b>ACI 318-19, <em>Building Code Requirements for Structural Concrete</em>; J. E. Gordon, <em>Structures: Or Why Things Don&rsquo;t Fall Down</em> (1978).</div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== PAGE 5 ==================== -->
+<section class="page" data-page="5">
+  <div class="runhead"><span>Why Structures Stand: Forces, Shapes, and Margins</span><span>5</span></div>
+  <div class="cols">
+    <div class="col">
+      <div class="sec-label">Section 09</div>
+      <h2 class="sec-head">Why Can a Stone Arch Span a River With Zero Mortar Tension?</h2>
+      <p>Dry-stacked stone blocks have virtually zero tensile strength. Lay them flat as a bridge lintel and the blocks drop into the river past two metres. Curve those exact same stones into a 12.0&nbsp;m parabolic arch rising 3.0&nbsp;m, and they carry 20&nbsp;kN/m across the entire stream with zero steel.</p>
+      <div class="fig">
+        <svg viewBox="0 0 280 120" xmlns="http://www.w3.org/2000/svg" font-family="Arial,Helvetica,sans-serif">
+          <text x="140" y="11" font-size="7.6" font-weight="700" text-anchor="middle" fill="#C43A24">Thrust line inside middle third (h = 3.0 m)</text>
+          <rect x="12" y="54" width="28" height="44" fill="#ECECE8" stroke="#1A1E1C" stroke-width="0.9"/>
+          <rect x="240" y="54" width="28" height="44" fill="#ECECE8" stroke="#1A1E1C" stroke-width="0.9"/>
+          <path d="M40,72 Q140,-10 240,72 L240,88 Q140,6 40,88 Z" fill="#ECECE8" stroke="#1A1E1C" stroke-width="0.9"/>
+          <path d="M40,80 Q140,-2 240,80" fill="none" stroke="#C43A24" stroke-width="2"/>
+          <path d="M40,80 Q140,36 240,80" fill="none" stroke="#D4861E" stroke-dasharray="4,2" stroke-width="1.2"/>
+          <text x="140" y="72" font-size="7.2" text-anchor="middle" fill="#D4861E">Flat h = 1.5 m &rarr; H = 240 kN</text>
+          <line x1="40" y1="80" x2="10" y2="80" stroke="#C43A24" stroke-width="1.5"/>
+          <polygon points="10,80 16,77 16,83" fill="#C43A24"/>
+          <text x="44" y="94" font-size="7.2" font-weight="700" fill="#C43A24">H = 120 kN outward</text>
+          <line x1="26" y1="108" x2="26" y2="99" stroke="#1A1E1C" stroke-width="1.3"/>
+          <text x="26" y="117" font-size="7.2" text-anchor="middle" fill="#1A1E1C">V = 120 kN</text>
+          <line x1="56" y1="108" x2="236" y2="108" stroke="#5C6460" stroke-width="0.7"/>
+          <rect x="96" y="101" width="102" height="12" fill="#fff"/>
+          <text x="147" y="110" font-size="7.2" text-anchor="middle" fill="#5C6460">L = 12.0 m, w = 20 kN/m</text>
+        </svg>
+      </div>
+      <p>An arch trades vertical bending for curved compression. Hang a flexible chain from two pegs and every link pulls in pure tension along a curve called a <em>catenary</em>. Freeze that chain and flip it upside down, and every stone presses against its neighbor in pure compression.</p>
+      <p>Gravity still demands 120&nbsp;kN of upward support at each bank. To keep the arch from spreading flat, both banks must also push inward with a horizontal thrust <em>H</em>&nbsp;=&nbsp;<em>wL</em>&sup2;/(8<em>h</em>). For our 12.0&nbsp;m arch rising 3.0&nbsp;m under 20&nbsp;kN/m, horizontal thrust equals 120&nbsp;kN. Cut the rise in half to 1.5&nbsp;m, and outward thrust doubles to 240&nbsp;kN.</p>
+      <p>Jacques Heyman proved that a stone arch stands safely as long as at least one compression thrust line fits inside the masonry thickness. Keeping that line inside the middle third prevents any mortar joint from opening.</p>
+      <div class="rule-box">
+        <div class="rule-tag">Rule</div>
+        <p>Arches eliminate tension only when the supports resist horizontal thrust. Always check whether the banks or a bottom tie rod can hold H&nbsp;=&nbsp;wL&sup2;/(8h).</p>
+      </div>
+    </div>
+    <div class="col">
+      <div class="sec-label">Section 10</div>
+      <h2 class="sec-head">Why Do Buildings Usually Fail Where Two Parts Meet?</h2>
+      <p>Ask an experienced forensic engineer where frames break, and the answer is rarely the center of a beam. Failures cluster at <em>joints</em>, where every kilonewton of shear and bending must funnel through a handful of bolts, welds, or overlapping steel bars.</p>
+      <div class="fig">
+        <svg viewBox="0 0 280 116" xmlns="http://www.w3.org/2000/svg" font-family="Arial,Helvetica,sans-serif">
+          <text x="68" y="11" font-size="7.8" font-weight="700" text-anchor="middle" fill="#1A1E1C">Pinned ends</text>
+          <line x1="14" y1="28" x2="122" y2="28" stroke="#1A1E1C" stroke-width="1.6"/>
+          <circle cx="14" cy="28" r="2.8" fill="#fff" stroke="#1A1E1C" stroke-width="1"/>
+          <circle cx="122" cy="28" r="2.8" fill="#fff" stroke="#1A1E1C" stroke-width="1"/>
+          <line x1="14" y1="54" x2="122" y2="54" stroke="#C8CDC6" stroke-width="0.8"/>
+          <path d="M14,54 Q68,116 122,54 Z" fill="#F8EBE6"/>
+          <path d="M14,54 Q68,116 122,54" fill="none" stroke="#C43A24" stroke-width="1.5"/>
+          <text x="68" y="47" font-size="7" text-anchor="middle" fill="#5C6460">Ends: 0</text>
+          <text x="68" y="96" font-size="7.5" font-weight="700" text-anchor="middle" fill="#C43A24">+54 kN&middot;m</text>
+          <text x="68" y="111" font-size="7.2" text-anchor="middle" fill="#1A1E1C">Deflection: 5&times;</text>
+          <line x1="140" y1="4" x2="140" y2="114" stroke="#C8CDC6" stroke-width="0.7"/>
+          <text x="212" y="11" font-size="7.8" font-weight="700" text-anchor="middle" fill="#1A1E1C">Fixed ends</text>
+          <line x1="158" y1="28" x2="266" y2="28" stroke="#1A1E1C" stroke-width="1.6"/>
+          <rect x="152" y="19" width="6" height="18" fill="#1E4D7B"/>
+          <rect x="266" y="19" width="6" height="18" fill="#1E4D7B"/>
+          <line x1="158" y1="54" x2="266" y2="54" stroke="#C8CDC6" stroke-width="0.8"/>
+          <path d="M158,54 L158,31 Q212,102 266,31 L266,54 Z" fill="#E7EEF5"/>
+          <path d="M158,31 Q212,102 266,31" fill="none" stroke="#1E4D7B" stroke-width="1.5"/>
+          <text x="174" y="25" font-size="7.2" font-weight="700" fill="#1E4D7B">&minus;36</text>
+          <text x="248" y="25" font-size="7.2" font-weight="700" fill="#1E4D7B">&minus;36</text>
+          <text x="212" y="79" font-size="7.5" font-weight="700" text-anchor="middle" fill="#C43A24">+18 kN&middot;m</text>
+          <text x="212" y="111" font-size="7.4" font-weight="700" text-anchor="middle" fill="#1E4D7B">Deflection: 1&times; (5&times; stiffer)</text>
+        </svg>
+      </div>
+      <p>Connections fall into two families. A <em>pinned joint</em> transfers vertical shear while allowing the beam end to rotate slightly. A <em>fixed joint</em> locks the right angle between beam and column so both bend together.</p>
+      <p>Compare our 6.0&nbsp;m beam under 12&nbsp;kN/m with pinned ends versus fixed ends. Pinned ends put +54&nbsp;kN&middot;m of bending at midspan and zero at the supports. Fixing both ends pulls &minus;36&nbsp;kN&middot;m of negative bending into the joints and slashes midspan bending to +18&nbsp;kN&middot;m. Midspan sag drops by a factor of five.</p>
+      <p>Joints also govern sideways stability. Every building needs a lateral system in both compass directions, built from diagonal bracing, concrete shear walls, moment frames with fixed joints, or a central elevator core. Place those stiff walls symmetrically on plan, or wind will twist the entire building like a wrench.</p>
+      <div class="rule-box">
+        <div class="rule-tag">Rule</div>
+        <p>Choose pinned or fixed joints early because they rewrite bending everywhere, and check whether a real wrench or concrete vibrator can reach inside.</p>
+      </div>
+      <div class="note"><b>Analysis</b>R. C. Hibbeler, <em>Structural Analysis</em> (10th ed.); Jacques Heyman, <em>The Stone Skeleton</em> (1995), middle-third theorem for masonry arches.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== PAGE 6 ==================== -->
+<section class="page" data-page="6">
+  <div class="runhead"><span>Why Structures Stand: Forces, Shapes, and Margins</span><span>6</span></div>
+  <div class="cols">
+    <div class="col">
+      <div class="sec-label">Section 11</div>
+      <h2 class="sec-head">Why Does Wind Overpower Gravity Above Twenty Floors?</h2>
+      <p>Up to roughly twenty stories, gravity dictates the size of columns and beams. Climb higher, and sideways wind takes command. A skyscraper behaves like a giant vertical beam planted into bedrock, fighting to stay upright against gusts.</p>
+      <div class="fig">
+        <svg viewBox="0 0 280 128" xmlns="http://www.w3.org/2000/svg" font-family="Arial,Helvetica,sans-serif">
+          <line x1="8" y1="98" x2="272" y2="98" stroke="#1A1E1C" stroke-width="1.2"/>
+          <rect x="46" y="52" width="26" height="46" fill="#E7EEF5" stroke="#1E4D7B" stroke-width="1"/>
+          <g stroke="#D4861E" stroke-width="1">
+            <line x1="20" y1="60" x2="43" y2="60"/><line x1="20" y1="72" x2="43" y2="72"/><line x1="20" y1="84" x2="43" y2="84"/>
+          </g>
+          <text x="59" y="46" font-size="7.4" font-weight="700" text-anchor="middle" fill="#1E4D7B">100 m</text>
+          <text x="59" y="109" font-size="7.2" text-anchor="middle" fill="#1A1E1C">V = 6 MN</text>
+          <text x="59" y="121" font-size="7.2" font-weight="700" text-anchor="middle" fill="#C43A24">M = 300 MN&middot;m</text>
+          <rect x="138" y="16" width="26" height="82" fill="#E7EEF5" stroke="#1E4D7B" stroke-width="1"/>
+          <g stroke="#D4861E" stroke-width="1">
+            <line x1="112" y1="24" x2="135" y2="24"/><line x1="112" y1="40" x2="135" y2="40"/>
+            <line x1="112" y1="56" x2="135" y2="56"/><line x1="112" y1="72" x2="135" y2="72"/><line x1="112" y1="88" x2="135" y2="88"/>
+          </g>
+          <text x="108" y="39" font-size="7" text-anchor="end" fill="#D4861E">60 kN/m</text>
+          <text x="151" y="11" font-size="7.4" font-weight="700" text-anchor="middle" fill="#1E4D7B">200 m (2&times; height)</text>
+          <text x="151" y="109" font-size="7.2" text-anchor="middle" fill="#1A1E1C">V = 12 MN</text>
+          <text x="151" y="121" font-size="7.2" font-weight="700" text-anchor="middle" fill="#C43A24">M = 1,200 MN&middot;m (4&times;)</text>
+          <text x="234" y="22" font-size="7.2" font-weight="700" text-anchor="middle" fill="#1A1E1C">Plan vs. vortices</text>
+          <circle cx="234" cy="42" r="12" fill="#F8EBE6" stroke="#C43A24" stroke-width="1"/>
+          <text x="234" y="63" font-size="6.8" text-anchor="middle" fill="#C43A24">Smooth: rhythmic</text>
+          <polygon points="234,71 239,80 249,84 240,88 234,96 228,88 219,84 229,80" fill="#E7EEF5" stroke="#1E4D7B" stroke-width="1"/>
+          <text x="234" y="109" font-size="6.8" text-anchor="middle" fill="#1E4D7B">Stepped: broken</text>
+        </svg>
+      </div>
+      <p>Picture a 40&nbsp;m wide tower facing a steady 1.5&nbsp;kPa wind pressure, which pushes sideways with <em>w</em>&nbsp;=&nbsp;60&nbsp;kN on every vertical metre. At a height of 100&nbsp;m, total wind shear is 6.0&nbsp;MN, and base overturning moment reaches <em>M</em>&nbsp;=&nbsp;<em>wH</em>&sup2;/2&nbsp;=&nbsp;300&nbsp;MN&middot;m.</p>
+      <p>Double the tower height to 200&nbsp;m under that same pressure. Total wind force doubles to 12.0&nbsp;MN, while base overturning moment quadruples to 1,200&nbsp;MN&middot;m. Real wind also blows faster aloft, pushing the penalty even higher.</p>
+      <p>Comfort usually governs before strength. Engineers often limit peak lateral drift to <em>H</em>/500, which equals 1.66&nbsp;m at the tip of the 828&nbsp;m Burj Khalifa. Even a safe sway causes motion sickness if wind sheds regular eddies off a smooth face. Stepping, tapering, or twisting the exterior breaks up those vortices so the tower never rocks in steady rhythm.</p>
+      <div class="rule-box">
+        <div class="rule-tag">Rule</div>
+        <p>Treat any tall tower as a vertical cantilever. Because overturning moment grows as H&sup2;, aerodynamic taper saves far more steel than thicker columns.</p>
+      </div>
+    </div>
+    <div class="col">
+      <div class="sec-label">Section 12</div>
+      <h2 class="sec-head">How Can Footsteps Make a Steel Bridge Sway?</h2>
+      <p>Every structure has a <em>natural frequency</em>, <em>f</em><sub>n</sub>&nbsp;=&nbsp;(1/2&pi;)&radic;(<em>k</em>/<em>m</em>), set by its stiffness <em>k</em> and mass <em>m</em>. Push a child on a swing in time with that natural beat, and tiny pushes build huge motion. That lock-in is <em>resonance</em>.</p>
+      <div class="fig">
+        <svg viewBox="0 0 280 116" xmlns="http://www.w3.org/2000/svg" font-family="Arial,Helvetica,sans-serif">
+          <line x1="36" y1="92" x2="266" y2="92" stroke="#1A1E1C" stroke-width="0.9"/>
+          <line x1="36" y1="92" x2="36" y2="10" stroke="#1A1E1C" stroke-width="0.9"/>
+          <text x="42" y="14" font-size="7.2" font-weight="700" fill="#1A1E1C">Amplification</text>
+          <text x="152" y="112" font-size="7.2" text-anchor="middle" fill="#1A1E1C">Forcing frequency ratio f / f_n</text>
+          <line x1="150" y1="92" x2="150" y2="12" stroke="#C43A24" stroke-dasharray="3,2" stroke-width="0.8"/>
+          <g font-size="6.8" text-anchor="middle" fill="#5C6460">
+            <text x="92" y="102">0.5</text><text x="150" y="102">1.0</text><text x="208" y="102">1.5</text>
+          </g>
+          <g font-size="6.8" text-anchor="end" fill="#5C6460">
+            <text x="32" y="86">1&times;</text><text x="32" y="59">5&times;</text><text x="32" y="29">10&times;</text>
+          </g>
+          <path d="M36,84 Q120,82 146,12" fill="none" stroke="#C43A24" stroke-width="1.8"/>
+          <path d="M154,12 Q180,82 258,88" fill="none" stroke="#C43A24" stroke-width="1.8"/>
+          <text x="162" y="24" font-size="7.4" font-weight="700" fill="#C43A24">&zeta; = 1%: peak 50&times;</text>
+          <path d="M36,84 Q112,80 150,57 Q188,80 258,88" fill="none" stroke="#1E4D7B" stroke-width="1.8"/>
+          <text x="166" y="61" font-size="7.4" font-weight="700" fill="#1E4D7B">Damped &zeta; = 10%: peak 5&times;</text>
+        </svg>
+      </div>
+      <p>People walk at roughly 2&nbsp;Hz vertically and 1&nbsp;Hz side to side. When London&rsquo;s Millennium Footbridge opened on June 10, 2000, crowds excited lateral deck modes near 0.5 to 1.0&nbsp;Hz. Walkers widened their stride to keep balance, unintentionally pushing the deck in exact step until lateral sway hit 70&nbsp;mm.</p>
+      <p>Engineers closed the bridge two days later and installed 37 viscous dampers plus 52 tuned mass dampers. Raising damping &zeta; from 1 percent to 10 percent slashes resonant amplification from 50-fold down to 5-fold.</p>
+      <p>Tall towers use the same physics. Taipei 101 suspends a 660-tonne steel sphere between floors 87 and 92. When typhoons push the tower, that pendulum swings out of phase, absorbing kinetic energy and cutting peak acceleration by roughly 30 to 40 percent.</p>
+      <div class="rule-box">
+        <div class="rule-tag">Rule</div>
+        <p>Keep natural frequencies of floors and footbridges well clear of the 1 to 2&nbsp;Hz human walking band, or add dampers to drain resonant energy.</p>
+      </div>
+      <div class="note"><b>Dynamics</b>P. Dallard et al., &ldquo;The London Millennium Footbridge,&rdquo; <em>The Structural Engineer</em> 79 (2001); A. K. Chopra, <em>Dynamics of Structures</em> (5th ed.).</div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== PAGE 7 ==================== -->
+<section class="page" data-page="7">
+  <div class="runhead"><span>Why Structures Stand: Forces, Shapes, and Margins</span><span>7</span></div>
+  <div class="cols">
+    <div class="col">
+      <div class="sec-label">Section 13</div>
+      <h2 class="sec-head">Why Does One Broken Wall Not Bring Down a Modern Building?</h2>
+      <p>On May 16, 1968, a small kitchen gas explosion on the 18th floor of Ronan Point in East London blew out one exterior precast concrete wall panel. Four floors directly above lost their support and crashed onto the 18th floor. Their impact sheared off every floor below down to the ground, collapsing the entire southeast corner and killing four residents.</p>
+      <div class="fig">
+        <svg viewBox="0 0 280 116" xmlns="http://www.w3.org/2000/svg" font-family="Arial,Helvetica,sans-serif">
+          <text x="44" y="10" font-size="7.4" font-weight="700" text-anchor="middle" fill="#C43A24">Untied panels</text>
+          <rect x="60" y="18" width="24" height="50" fill="#F8EBE6"/>
+          <g stroke="#1A1E1C" stroke-width="0.8">
+            <line x1="12" y1="18" x2="12" y2="68"/><line x1="36" y1="18" x2="36" y2="68"/><line x1="60" y1="18" x2="60" y2="68"/><line x1="84" y1="18" x2="84" y2="68"/>
+            <line x1="12" y1="18" x2="84" y2="18"/><line x1="12" y1="35" x2="84" y2="35"/><line x1="12" y1="52" x2="84" y2="52"/><line x1="12" y1="68" x2="84" y2="68"/>
+          </g>
+          <line x1="84" y1="36" x2="84" y2="51" stroke="#fff" stroke-width="2"/>
+          <text x="84" y="46" font-size="8.5" font-weight="700" text-anchor="middle" fill="#C43A24">&times;</text>
+          <line x1="72" y1="22" x2="72" y2="64" stroke="#C43A24" stroke-width="1.6"/>
+          <text x="48" y="79" font-size="6.8" text-anchor="middle" fill="#C43A24">Corner cascades</text>
+          <text x="136" y="10" font-size="7.4" font-weight="700" text-anchor="middle" fill="#1E4D7B">Tied frame</text>
+          <g stroke="#1A1E1C" stroke-width="0.8">
+            <line x1="100" y1="18" x2="100" y2="68"/><line x1="124" y1="18" x2="124" y2="68"/><line x1="148" y1="18" x2="148" y2="68"/><line x1="172" y1="18" x2="172" y2="68"/>
+            <line x1="100" y1="18" x2="172" y2="18"/><line x1="100" y1="35" x2="172" y2="35"/><line x1="100" y1="52" x2="172" y2="52"/><line x1="100" y1="68" x2="172" y2="68"/>
+          </g>
+          <line x1="172" y1="36" x2="172" y2="51" stroke="#fff" stroke-width="2"/>
+          <text x="172" y="46" font-size="8.5" font-weight="700" text-anchor="middle" fill="#C43A24">&times;</text>
+          <line x1="168" y1="36" x2="151" y2="50" stroke="#1E4D7B" stroke-width="1.8"/>
+          <text x="136" y="79" font-size="6.8" text-anchor="middle" fill="#1E4D7B">Load bridges across</text>
+          <text x="232" y="10" font-size="7.4" font-weight="700" text-anchor="middle" fill="#1A1E1C">LRFD safety gap</text>
+          <line x1="186" y1="68" x2="276" y2="68" stroke="#1A1E1C" stroke-width="0.8"/>
+          <path d="M190,68 Q208,16 226,68 Z" fill="#F7EEDB" stroke="#D4861E" stroke-width="1.2"/>
+          <path d="M230,68 Q250,14 270,68 Z" fill="#E7EEF5" stroke="#1E4D7B" stroke-width="1.2"/>
+          <text x="208" y="29" font-size="6.6" font-weight="700" text-anchor="middle" fill="#D4861E">Load</text>
+          <text x="250" y="29" font-size="6.6" font-weight="700" text-anchor="middle" fill="#1E4D7B">Cap.</text>
+          <text x="232" y="79" font-size="6.8" text-anchor="middle" fill="#1A1E1C">1.2D + 1.6L &le; &phi;R_n</text>
+          <line x1="4" y1="87" x2="276" y2="87" stroke="#C8CDC6" stroke-width="0.6"/>
+          <text x="4" y="99" font-size="7" fill="#1A1E1C">Office bay: D = 4.8, L = 2.4 kN/m&sup2; &rarr; factored 9.60 kN/m&sup2; (1.33&times;)</text>
+          <text x="4" y="111" font-size="7" font-weight="700" fill="#1E4D7B">With steel bending &phi; = 0.90, effective design margin reaches 1.48&times;</text>
+        </svg>
+      </div>
+      <p>Ronan Point lacked <em>redundancy</em>. Precast concrete slabs rested on wall edges with almost no continuous steel ties. Modern codes mandate continuous horizontal and vertical steel ties. If a vehicle strikes one column or a blast removes one wall, the slabs hang in tension and reroute gravity to surviving neighbors.</p>
+      <p>Codes also guard against uncertainty through <em>load and resistance factor design</em>, known as LRFD. Live loads vary more unpredictably than self-weight, so ASCE 7 multiplies dead load by 1.2 and live load by 1.6. For our office bay, unfactored load is 7.2&nbsp;kN/m&sup2;, while factored demand jumps to 9.60&nbsp;kN/m&sup2;.</p>
+      <p>On the capacity side, nominal steel bending strength is reduced by &phi;&nbsp;=&nbsp;0.90 to cover mill variations. Together, load magnification and capacity reduction create an explicit 1.48-fold margin before yield.</p>
+      <div class="rule-box">
+        <div class="rule-tag">Rule</div>
+        <p>Ask what happens if any single column or wall vanishes. Tie frames continuously so local damage never triggers a chain collapse.</p>
+      </div>
+    </div>
+    <div class="col">
+      <div class="sec-label">Section 14</div>
+      <h2 class="sec-head">Why Does Fire Soften Steel That Cannot Burn?</h2>
+      <p>Structural steel melts near 1,500&nbsp;&deg;C, far hotter than an 800&nbsp;&deg;C office fire. Yet an unprotected steel beam under full service load can sag and collapse in fifteen minutes. Steel does not burn. Heat breaks down its crystal resistance to slip.</p>
+      <div class="fig">
+        <svg viewBox="0 0 280 112" xmlns="http://www.w3.org/2000/svg" font-family="Arial,Helvetica,sans-serif">
+          <line x1="36" y1="88" x2="266" y2="88" stroke="#1A1E1C" stroke-width="0.9"/>
+          <line x1="36" y1="88" x2="36" y2="10" stroke="#1A1E1C" stroke-width="0.9"/>
+          <text x="42" y="14" font-size="7.2" font-weight="700" fill="#1A1E1C">Yield strength retained</text>
+          <text x="150" y="109" font-size="7.2" text-anchor="middle" fill="#1A1E1C">Steel temperature (&deg;C)</text>
+          <g stroke="#C8CDC6" stroke-width="0.5">
+            <line x1="36" y1="71" x2="258" y2="71"/><line x1="36" y1="54" x2="258" y2="54"/>
+            <line x1="36" y1="37" x2="258" y2="37"/><line x1="36" y1="20" x2="258" y2="20"/>
+          </g>
+          <g font-size="6.8" text-anchor="end" fill="#5C6460">
+            <text x="32" y="73">25%</text><text x="32" y="56">50%</text><text x="32" y="39">75%</text><text x="32" y="22">100%</text>
+          </g>
+          <g font-size="6.8" text-anchor="middle" fill="#5C6460">
+            <text x="85" y="98">200</text><text x="134" y="98">400</text><text x="183" y="98">600</text><text x="232" y="98">800</text>
+          </g>
+          <polygon points="41,88 41,20 134,20 159,35 183,56 208,72 232,81 257,84 257,88" fill="#F8EBE6"/>
+          <polyline points="41,20 134,20 159,35 183,56 208,72 232,81 257,84" fill="none" stroke="#C43A24" stroke-width="1.8"/>
+          <circle cx="183" cy="56" r="2.8" fill="#C43A24"/>
+          <text x="189" y="50" font-size="7.4" font-weight="700" fill="#C43A24">600 &deg;C: 47% left</text>
+          <text x="189" y="62" font-size="7" fill="#5C6460">800 &deg;C: 11% left</text>
+        </svg>
+      </div>
+      <p>Eurocode 3 documents that carbon steel keeps full yield strength up to 400&nbsp;&deg;C. By 600&nbsp;&deg;C, steel retains only 47 percent of its yield strength and 31 percent of its stiffness. By 800&nbsp;&deg;C, just 11 percent remains. Fire protection aims to buy evacuation time, such as 60 or 120 minutes, by wrapping steel in gypsum board, concrete cover, or intumescent paint that swells into insulating foam.</p>
+      <p>Heavy timber handles fire surprisingly well. Thick beams char at roughly 0.7&nbsp;mm per minute, creating an insulating charcoal crust that keeps inner wood cool.</p>
+      <p>A second hidden danger strikes before a building even opens. Half-built frames lack their finished floors and bracing. On August 29, 1907, the unfinished Quebec Bridge buckled a lower compression chord under its own rising dead load, killing 75 workers. Every stage of construction requires engineered temporary props.</p>
+      <div class="rule-box">
+        <div class="rule-tag">Rule</div>
+        <p>Protect steel from heat to outlast evacuation, and verify the stability of every temporary construction stage before removing a single prop.</p>
+      </div>
+      <div class="note"><b>Fire &amp; History</b>EN 1993-1-2 (Eurocode 3), Table 3.1; Griffiths Report on Ronan Point (1968); Royal Commission Quebec Bridge Inquiry Report (1908).</div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== PAGE 8 ==================== -->
+<section class="page" data-page="8">
+  <div class="runhead"><span>Why Structures Stand: Forces, Shapes, and Margins</span><span>8</span></div>
+  <div class="cols">
+    <div class="col">
+      <div class="sec-label">Section 15</div>
+      <h2 class="sec-head">Five Steps to Read Any Structure</h2>
+      <p>Walk into any train station, parking garage, or warehouse with an exposed frame and run this five-step audit in order.</p>
+      <p><strong>1. Trace gravity to the ground.</strong> Start at the roof or floor slab. Follow each kilonewton into secondary joists, main girders, vertical columns, and foundations.</p>
+      <p><strong>2. Spot the governing limit.</strong> Ask whether the longest span is ruled by bending, shear near the ends, live-load deflection <em>L</em>/360, or slender column buckling.</p>
+      <p><strong>3. Find the lateral system.</strong> Locate what stops the frame from folding sideways in both compass directions. Look for diagonal X-braces, solid shear walls, rigid welded joints, or a central concrete core.</p>
+      <p><strong>4. Inspect every joint.</strong> Check whether connections act pinned or fixed, whether forces have a clean path through bolts and welds, and whether ties provide an alternate path if one part fails.</p>
+      <p><strong>5. Check hidden hazards.</strong> Ask whether footfalls or wind could match a natural frequency, how steel is shielded from fire, and what holds the frame up during renovations.</p>
+      <div class="rule-box" style="border-left-color:#1E4D7B">
+        <div class="rule-tag" style="color:#1E4D7B">Core Equations at a Glance</div>
+        <table class="eq-table">
+          <tr><td>Axial stress</td><td>&sigma; = F / A</td><td>pull or crush</td></tr>
+          <tr><td>Simple beam</td><td>M = wL&sup2; / 8</td><td>midspan peak</td></tr>
+          <tr><td>Bending</td><td>&sigma; = M y / I</td><td>I = bh&sup3;/12</td></tr>
+          <tr><td>Deflection</td><td>&delta; = 5wL&#x2074; / (384EI)</td><td>check L/360</td></tr>
+          <tr><td>Buckling</td><td>P<sub>cr</sub> = &pi;&sup2;EI / (KL)&sup2;</td><td>slender column</td></tr>
+          <tr><td>Arch thrust</td><td>H = wL&sup2; / (8h)</td><td>outward push</td></tr>
+          <tr><td>LRFD check</td><td>1.2D + 1.6L &le; &phi;R<sub>n</sub></td><td>safety margin</td></tr>
+        </table>
+      </div>
+    </div>
+    <div class="col">
+      <div class="sec-label">Section 16</div>
+      <h2 class="sec-head">Four Mistakes That Skew Design</h2>
+      <p>Even skilled designers fall into four recurring traps. Catching them early prevents costly redesigns and dangerous site errors.</p>
+      <p><strong>Judging safety by strength alone.</strong> A long floor beam often carries double its required breaking load yet still feels bouncy and cracks ceilings. Check <em>L</em>/360 stiffness on every span past four metres.</p>
+      <p><strong>Upgrading steel grade to stop buckling.</strong> High-strength steel yields at twice the stress yet shares the exact same modulus <em>E</em>&nbsp;=&nbsp;200&nbsp;GPa. Slender columns buckle at the same load unless you shorten <em>L</em> or widen <em>I</em>.</p>
+      <p><strong>Removing a wall without checking above.</strong> Before opening a kitchen wall, trace which way the joists run and what rests upstairs. Install temporary props first, slide in a transfer beam, and confirm the supports beneath both ends carry the new load.</p>
+      <p><strong>Trusting computer output without a hand check.</strong> Software models whole towers in minutes and hides bad inputs cleanly. Always estimate beam depth by hand near <em>L</em>/20, verify that total foundation reactions equal total building weight, and inspect the exaggerated bent shape.</p>
+      <div class="audit-box">
+        <div class="rule-tag">Try It on One Real Building Today</div>
+        <p style="font-size:8.4pt;color:#5C6460;margin-bottom:6pt;text-align:left">Pick one exposed frame near you: a station roof, parking deck, bridge, or warehouse.</p>
+        <div class="audit-line"><strong>Structure:</strong><span></span></div>
+        <div class="audit-line"><strong>Gravity path:</strong><span></span></div>
+        <div class="audit-line"><strong>Lateral system (both axes):</strong><span></span></div>
+        <div class="audit-line"><strong>Likely governing limit:</strong><span></span></div>
+      </div>
+      <div class="note"><b>Further Reading</b>J. E. Gordon, <em>Structures: Or Why Things Don&rsquo;t Fall Down</em> (1978); Mario Salvadori, <em>Why Buildings Stand Up</em> (1980).</div>
+    </div>
+  </div>
+</section>
+
+<script src="../progress.js"></script>
+</body>
+</html>

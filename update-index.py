@@ -12,7 +12,7 @@ from html import escape, unescape
 from urllib.parse import quote
 
 ROOT = Path(__file__).resolve().parent
-# file stem, title, topic (thinking, strategy, behavior, health, engineering, more), artwork (1–12)
+# file stem, title, topic (thinking, strategy, behavior, health, software, engineering, more), artwork (1–24)
 GUIDES = [
     ("high-agency", "High Agency", "behavior", 1),
     ("first-principles-thinking", "First Principles Thinking", "thinking", 2),
@@ -25,14 +25,21 @@ GUIDES = [
     ("the-hidden-psychology-of-addictive-apps", "The Hidden Psychology of Addictive Apps", "behavior", 9),
     ("reverse-type-2-diabetes", "Type 2 Diabetes and Remission", "health", 10),
     ("economics-explained", "Economics Explained", "thinking", 11),
-    ("sql-from-zero-to-pro", "SQL from Zero to Pro 2027", "engineering", 12),
-    ("forward-deployed-engineer", "How to Become a Forward Deployed Engineer in 2027", "engineering", 12),
-    ("system-design-playbook", "The System Design Playbook 2027", "engineering", 12),
-    ("dsa-roadmap", "The DSA Roadmap: From Zero to OA Ready for 2027", "engineering", 12),
-    ("fde-interview-playbook", "The FDE Interview Playbook 2027", "engineering", 12),
-    ("how-heat-moves", "How Heat Moves: Three Paths from a Mug to a Spacecraft", "engineering", 12),
+    ("sql-from-zero-to-pro", "SQL from Zero to Pro 2027", "software", 12),
+    ("forward-deployed-engineer", "How to Become a Forward Deployed Engineer in 2027", "software", 14),
+    ("system-design-playbook", "The System Design Playbook 2027", "software", 15),
+    ("dsa-roadmap", "The DSA Roadmap: From Zero to OA Ready for 2027", "software", 16),
+    ("fde-interview-playbook", "The FDE Interview Playbook 2027", "software", 17),
+    ("how-heat-moves", "How Heat Moves: Three Paths from a Mug to a Spacecraft", "engineering", 13),
+    ("thermodynamics", "Where Energy Goes: Four Laws from a Kettle to a Power Plant", "engineering", 18),
+    ("fluid-dynamics", "How Fluids Move: Pressure, Friction, and Wakes from a Tap to a Propeller", "engineering", 19),
+    ("aerodynamics", "How Wings Hold Up the Sky: Air, Lift, and the Price of Speed", "engineering", 20),
+    ("materials-engineering", "Why Things Bend, Stretch, and Snap: Materials from Atoms to Failure", "engineering", 21),
+    ("electronics-engineering", "How Circuits Steer Charge: From a Single LED to a Switching Supply", "engineering", 22),
+    ("structural-engineering", "Why Structures Stand: Forces, Shapes, and Margins from Joist to Tower", "engineering", 23),
+    ("space-engineering", "How Spacecraft Fly: Orbits, Rockets, and Survival in Space", "engineering", 24),
 ]
-TOPICS = {"thinking", "strategy", "behavior", "health", "engineering", "more"}
+TOPICS = {"thinking", "strategy", "behavior", "health", "software", "engineering", "more"}
 
 
 def display_name(raw, stem):
@@ -43,7 +50,7 @@ def display_name(raw, stem):
 
 
 def render_card(num, title, topic, art, pages, html_path, pdf_path):
-    if topic not in TOPICS or art not in range(1, 13):
+    if topic not in TOPICS or art not in range(1, 25):
         raise ValueError(f"Check topic or illustration for {title!r}")
     caption = f"<span>{pages} page{'s' if pages != 1 else ''}</span>" if pages else ""
     title = escape(title)

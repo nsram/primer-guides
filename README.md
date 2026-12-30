@@ -1,12 +1,12 @@
 # Primer Guides
 
-A static library of 17 illustrated field guides (200 pages) with self-contained vector HTML pages (for instant in-browser reading) and true-vector PDFs (for download and print).
+A static library of 24 illustrated field guides (256 pages) with self-contained vector HTML pages (for instant in-browser reading) and true-vector PDFs (for download and print).
 
 ## Structure
 
-- `index.html` — Card/list matrix with topic filters (`Thinking`, `Strategy`, `Behavior`, `Health`, `Engineering`) and direct Read + PDF links
-- `HTML/` — 17 inline-SVG HTML guides (no external network resources or raster images)
-- `PDF/` — 17 true-vector PDFs, 116–811 KB each (US Letter, except `how-heat-moves.pdf`, which is 7.2 × 9 in)
+- `index.html` — Card/list matrix with topic filters (`Thinking`, `Strategy`, `Behavior`, `Health`, `Software`, `Engineering`) and direct Read + PDF links
+- `HTML/` — 24 inline-SVG HTML guides (no external network resources or raster images)
+- `PDF/` — 24 true-vector PDFs, 116–811 KB each (US Letter, except the eight Engineering guides, which are 7.2 × 9 in)
 - `progress.js` — Browser-local reading progress, Done marks, and Level and Quality ratings
 - `favicon.svg` — Reading Room tab icon
 - `update-index.py` — Standard-library Python script to regenerate `index.html` when adding new guides

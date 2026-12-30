@@ -1,0 +1,801 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How Wings Hold Up the Sky: Air, Lift, and the Price of Speed</title>
+<style>
+@page{size:7.2in 9.0in;margin:0}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:#ececeb;color:#1A1E1C;font-family:"EB Garamond",Georgia,"Liberation Serif","Times New Roman",serif;font-size:10pt;line-height:1.40;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+.guide-nav{position:sticky;top:0;z-index:100;background:rgba(249,248,242,.95);backdrop-filter:blur(6px);border-bottom:1px solid #c9cdc2;padding:10px 16px;margin-bottom:20px;font-family:Arial,"Helvetica Neue",sans-serif}
+.guide-nav-inner{max-width:7.2in;margin:0 auto;display:flex;align-items:center;justify-content:space-between}
+.guide-back{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border-radius:99px;background:#152520;color:#f9f8f2;text-decoration:none;font-size:13px;font-weight:600;letter-spacing:.02em}
+.guide-back:hover{background:#1E4D7B}
+.guide-tag{font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#566059}
+.page{position:relative;background:#fff;width:7.2in;min-height:9.0in;margin:0 auto 20px;padding:0.50in 0.50in 0.48in;box-shadow:0 1px 10px rgba(0,0,0,.12);break-after:page;break-inside:avoid}
+.page:last-of-type{break-after:auto}
+.runhead{display:flex;justify-content:space-between;align-items:center;font-family:"Helvetica Neue",Arial,sans-serif;font-size:6.8pt;letter-spacing:.09em;text-transform:uppercase;color:#5C6460;border-bottom:0.5pt solid #C8CDC6;padding-bottom:4pt;margin-bottom:10pt}
+.title-bar{height:2.6pt;background:linear-gradient(90deg,#1E4D7B 0%,#1F6E75 38%,#D9822B 70%,#C93D1F 100%);margin-bottom:7pt}
+h1.primer-title{margin:0;font-weight:400;font-size:24pt;line-height:1.15;color:#1A1E1C}
+h1.primer-title em{font-style:italic}
+.title-rule{height:0.6pt;background:#C8CDC6;margin:7pt 0 10pt}
+.cols{display:grid;grid-template-columns:1fr 1fr;column-gap:0.34in;position:relative}
+.cols::after{content:"";position:absolute;top:0;bottom:0;left:50%;width:0.5pt;background:#C8CDC6;transform:translateX(-0.25pt)}
+.col{min-width:0}
+.dropcap::first-letter{float:left;font-size:34pt;line-height:0.82;padding-right:5pt;padding-top:3pt;font-weight:400;color:#1A1E1C}
+p{margin:0 0 5.5pt;text-align:justify;hyphens:auto}
+.sec-label{font-family:"Helvetica Neue",Arial,sans-serif;font-size:6.8pt;letter-spacing:.12em;text-transform:uppercase;color:#5C6460;margin:7pt 0 1.5pt}
+.col > .sec-label:first-child{margin-top:0}
+h2.sec-head{margin:0 0 4.5pt;font-size:11.3pt;line-height:1.18;font-weight:700;color:#1A1E1C;text-align:left}
+.eq{text-align:center;font-style:italic;font-size:10.5pt;margin:4.5pt 0 5.5pt}
+.eq sub,.eq sup{font-style:normal;font-size:74%}
+.fig{margin:5.5pt 0 6pt;text-align:center}
+.fig svg{width:100%;height:auto;display:block}
+.rule-box{background:#F7F6F1;border:0.6pt solid #C8CDC6;border-left:2.2pt solid #1E4D7B;padding:5.5pt 7.5pt;margin:5.5pt 0 6.5pt}
+.rule-tag{font-family:"Helvetica Neue",Arial,sans-serif;font-size:6.4pt;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#1E4D7B;margin-bottom:2pt}
+.rule-box p{margin:0;font-style:italic;font-size:9.0pt;line-height:1.33;text-align:left}
+.note{border-top:0.5pt solid #C8CDC6;padding-top:4pt;margin-top:7pt;font-size:7.7pt;line-height:1.30;color:#5C6460;text-align:left}
+.note b{font-family:"Helvetica Neue",Arial,sans-serif;font-size:6.2pt;letter-spacing:.1em;text-transform:uppercase;margin-right:4pt;color:#5C6460}
+.eq-box{background:#F7F6F1;border:0.6pt solid #C8CDC6;padding:6pt 7pt;margin:4pt 0 8pt}
+.eq-head{font-family:"Helvetica Neue",Arial,sans-serif;font-size:7.0pt;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#1E4D7B;margin-bottom:4pt}
+.eq-table{width:100%;border-collapse:collapse;font-family:"Helvetica Neue",Arial,sans-serif;font-size:6.6pt}
+.eq-table td{padding:2.3pt 4pt 2.3pt 0;vertical-align:top}
+.eq-table td:first-child{font-weight:700;white-space:nowrap;color:#1A1E1C}
+.eq-table td:nth-child(2){font-family:"EB Garamond",Georgia,serif;font-style:italic;font-size:8.3pt;white-space:nowrap;color:#1A1E1C}
+.eq-table td:last-child{color:#444}
+.audit-box{background:#fff;border:0.6pt solid #C8CDC6;padding:6.5pt 8pt;margin:4pt 0 7pt}
+.audit-head{font-family:"Helvetica Neue",Arial,sans-serif;font-size:7.0pt;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#1F6E75;margin-bottom:4pt}
+.audit-item{margin:6pt 0;font-size:8.6pt;text-align:left}
+.audit-item strong{display:block;margin-bottom:9pt;color:#1A1E1C}
+.audit-item div{border-bottom:0.5pt solid #C8CDC6}
+@media (max-width:720px){
+  .page{width:100%;min-height:auto;padding:22px 18px;margin-bottom:14px}
+  .cols{grid-template-columns:1fr;row-gap:16px}
+  .cols::after{display:none}
+}
+@media print{
+  body{background:#fff}
+  .guide-nav{display:none!important}
+  .page{margin:0;box-shadow:none;width:7.2in;height:9.0in;overflow:hidden}
+}
+@media screen{
+  .guide-nav .guide-nav-inner{max-width:1100px;flex-wrap:wrap;justify-content:flex-start;gap:8px 16px}
+  .guide-nav .guide-back,.guide-nav .guide-tag{flex:0 0 auto;white-space:nowrap}
+  .guide-nav .pg-guide{min-width:0;max-width:100%;gap:6px 8px}
+  body .pg-page-controls{width:7.2in;max-width:100%}
+}
+@media screen and (max-width:1000px){
+  .guide-nav .guide-tag{display:none}
+}
+@media screen and (max-width:720px){
+  .guide-nav{padding:8px 12px}
+  .guide-nav .guide-nav-inner{gap:6px 10px}
+  .guide-nav .pg-guide{flex:1 1 100%;margin-left:0;justify-content:flex-start;font-size:12px}
+}
+</style>
+</head>
+<body>
+<nav class="guide-nav" aria-label="Guide navigation">
+  <div class="guide-nav-inner">
+    <a class="guide-back" href="../">&larr; All Field Guides</a>
+    <span class="guide-tag">Engineering &middot; 8 Pages</span>
+  </div>
+</nav>
+
+<!-- ==================== PAGE 1 ==================== -->
+<section class="page" data-page="1">
+  <div class="title-bar"></div>
+  <h1 class="primer-title">How Wings Hold Up the Sky<br><em>Air, Lift,</em> and the <em>Price of Speed</em></h1>
+  <div class="title-rule"></div>
+  <div class="cols">
+    <div class="col">
+      <p class="dropcap">A loaded single-aisle jetliner weighs 70 metric tons, or 686.5 kilonewtons. At sea level, each cubic meter of air weighs only 1.225 kilograms. Water is more than 800 times denser than that air. Yet the jet rolls down a runway, pitches its nose upward, and climbs cleanly into the sky.</p>
+      <p>Holding up 70 tons requires no exotic vacuum above the wing. Divide 686,500 newtons by a typical wing area of 124 square meters. The average pressure difference between the lower and upper surfaces equals just 5,536 pascals. Sea-level atmospheric pressure is 101,325 pascals. A wing supports a full airliner with an average pressure shift of 5.5 percent.</p>
+
+      <div class="sec-label">Section 01</div>
+      <h2 class="sec-head">What Does a Wing Actually Do to Air?</h2>
+      <p>Many textbooks tell a tidy story about lift. Air splits at the leading edge, travels farther over the curved top, and races to rejoin its partner at the trailing edge. Wind-tunnel smoke tests disprove that story immediately. Upper-surface air travels much faster than equal-transit geometry requires and reaches the tail well ahead of the lower stream.</p>
+      <p>Real wings work by turning a thick sheet of moving air downward. Curving the streamlines over a tilted or cambered airfoil creates a lower-pressure suction zone on top and a higher-pressure cushion below. By Newton&rsquo;s third law, pushing air downward pushes the wing upward. By Bernoulli&rsquo;s relation along each streamline, faster upper flow coincides with lower static pressure. Symmetric wings and inverted aerobatic planes fly easily because angle of attack alone turns air downward.</p>
+
+      <div class="fig">
+        <svg viewBox="0 0 280 116" xmlns="http://www.w3.org/2000/svg" font-family="Arial,Helvetica,sans-serif">
+          <defs>
+            <marker id="ab" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#1E4D7B"/></marker>
+            <marker id="at" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#1F6E75"/></marker>
+            <marker id="aa" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#D9822B"/></marker>
+            <marker id="av" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#C93D1F"/></marker>
+          </defs>
+          <rect x="8" y="6" width="264" height="46" fill="#E6EFF6"/>
+          <rect x="8" y="62" width="264" height="36" fill="#FBF2E2"/>
+          <path d="M12,44 C56,40 90,18 158,27 C206,33 236,46 266,56" fill="none" stroke="#1E4D7B" stroke-width="1.3" marker-end="url(#ab)"/>
+          <path d="M12,28 C60,24 94,10 162,18 C208,24 238,34 266,44" fill="none" stroke="#1F6E75" stroke-width="1.3" marker-end="url(#at)"/>
+          <path d="M12,68 C58,72 104,77 166,80 C208,82 238,87 266,92" fill="none" stroke="#D9822B" stroke-width="1.3" marker-end="url(#aa)"/>
+          <path d="M56,56 C62,40 110,36 206,62 C138,64 74,66 56,56 Z" fill="#2B302E"/>
+          <circle cx="185" cy="31" r="3" fill="#1E4D7B"/>
+          <circle cx="155" cy="79" r="3" fill="#D9822B"/>
+          <text x="190" y="25" font-size="7.5" fill="#1E4D7B">arrives first</text>
+          <text x="160" y="90" font-size="7.5" fill="#B5651D">lags behind</text>
+          <text x="14" y="16" font-size="7.8" font-weight="700" fill="#1E4D7B">Suction: &approx; 96 kPa</text>
+          <text x="14" y="92" font-size="7.8" font-weight="700" fill="#B5651D">Cushion: &approx; 102 kPa</text>
+          <line x1="118" y1="45" x2="118" y2="17" stroke="#1E4D7B" stroke-width="2" marker-end="url(#ab)"/>
+          <text x="124" y="16" font-size="7.8" font-weight="700" fill="#1E4D7B">L = 686.5 kN</text>
+          <line x1="230" y1="56" x2="258" y2="75" stroke="#C93D1F" stroke-width="1.6" marker-end="url(#av)"/>
+          <text x="266" y="83" text-anchor="end" font-size="7.5" fill="#C93D1F">downwash</text>
+          <text x="140" y="111" text-anchor="middle" font-size="7.5" fill="#5C6460">Average &Delta;P = 5.5 kPa across S = 124 m&sup2; (5.5% of P&#8320;)</text>
+        </svg>
+      </div>
+    </div>
+    <div class="col">
+      <div class="rule-box">
+        <div class="rule-tag">Rule</div>
+        <p>Lift comes from downward air deflection and the coupled pressure field around the wing. Check both wing area and air turning before invoking airfoil curvature.</p>
+      </div>
+
+      <div class="sec-label">Section 02</div>
+      <h2 class="sec-head">Why Does a Jet Need a Two-Kilometer Runway?</h2>
+      <p>Stand on a breezy hill in a 30-kilometer-per-hour wind and hold a flat board horizontally. The air barely nudges your arms. Hold that exact same board outside a car moving at 100 kilometers per hour, and the force can wrench the board from your grip.</p>
+      <p>Aerodynamic force scales with dynamic pressure <em>q</em>&nbsp;=&nbsp;&frac12;&rho;<em>v</em>&sup2;, where &rho; is air density and <em>v</em> is true airspeed. Multiplying dynamic pressure by wing area <em>S</em> and the dimensionless lift coefficient <em>C</em><sub>L</sub> yields the lift equation:</p>
+      <div class="eq">L = &frac12; &rho; v<sup>2</sup> S C<sub>L</sub></div>
+      <p>Doubling speed multiplies lift by four. Tripling speed multiplies lift by nine. Take a one-square-meter wing panel at sea level with <em>C</em><sub>L</sub>&nbsp;=&nbsp;0.5. At 100 kilometers per hour, that panel supports 24.1 kilograms. At 200 kilometers per hour, lift reaches 96.4 kilograms. At 300 kilometers per hour, lift climbs to 216.9 kilograms.</p>
+
+      <div class="fig">
+        <svg viewBox="0 0 280 96" xmlns="http://www.w3.org/2000/svg" font-family="Arial,Helvetica,sans-serif">
+          <text x="2" y="11" font-size="8" font-weight="700" fill="#1A1E1C">Lift per m&sup2; at sea level (C&#8343; = 0.5)</text>
+          <text x="58" y="27" text-anchor="end" font-size="7.6" fill="#5C6460">100 km/h</text>
+          <rect x="64" y="18" width="21" height="12" fill="#E4F1F1" stroke="#1F6E75" stroke-width="0.8"/>
+          <text x="90" y="27" font-size="7.8" font-weight="700" fill="#1F6E75">24.1 kg</text>
+          <text x="58" y="45" text-anchor="end" font-size="7.6" fill="#5C6460">200 km/h</text>
+          <rect x="64" y="36" width="84" height="12" fill="#E6EFF6" stroke="#1E4D7B" stroke-width="0.8"/>
+          <text x="153" y="45" font-size="7.8" font-weight="700" fill="#1E4D7B">96.4 kg (4&times;)</text>
+          <text x="58" y="63" text-anchor="end" font-size="7.6" fill="#5C6460">300 km/h</text>
+          <rect x="64" y="54" width="184" height="12" fill="#F9ECE6" stroke="#C93D1F" stroke-width="0.8"/>
+          <text x="252" y="63" font-size="7.8" font-weight="700" fill="#C93D1F">217 kg</text>
+          <line x1="0" y1="73" x2="278" y2="73" stroke="#C8CDC6" stroke-width="0.7"/>
+          <text x="2" y="83" font-size="7.6" font-weight="700" fill="#1A1E1C">70-ton jet takeoff (S = 124 m&sup2;, C&#8343; = 1.65)</text>
+          <text x="2" y="93" font-size="7.3" fill="#1E4D7B">Sea level (&rho; = 1.225): <tspan font-weight="700">266 km/h</tspan></text>
+          <text x="148" y="93" font-size="7.3" fill="#C93D1F">Denver 35 &deg;C (&rho; = 0.938): <tspan font-weight="700">305 km/h</tspan></text>
+        </svg>
+      </div>
+
+      <p>Air density matters just as directly. Our 70-ton jet with takeoff flaps set to <em>C</em><sub>L</sub>&nbsp;=&nbsp;1.65 lifts off at 266 kilometers per hour at sea level, where &rho;&nbsp;=&nbsp;1.225 kilograms per cubic meter. Move that exact jet to Denver at 1,655 meters elevation on a 35-degree summer afternoon. Air density drops to 0.938 kilograms per cubic meter, or 76.6 percent of sea level. Takeoff speed rises to 305 kilometers per hour, demanding 30.6 percent more kinetic energy along the runway.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== PAGE 2 ==================== -->
+<section class="page" data-page="2">
+  <div class="runhead"><span>How Wings Hold Up the Sky: Air, Lift, and the Price of Speed</span><span>2</span></div>
+  <div class="cols">
+    <div class="col">
+      <div class="rule-box">
+        <div class="rule-tag">Rule</div>
+        <p>Speed enters lift as a square, while density enters linearly. On hot, high runways, calculate &rho; first because thinner air forces faster liftoff and longer takeoff rolls.</p>
+      </div>
+      <div class="note"><b>Aeronautics</b>Babinsky, H. (2003), <em>How do wings work?</em>, Physics Education 38(6), 497&ndash;503. NASA Glenn Research Center, <em>Incorrect Lift Theory</em>.</div>
+
+      <div class="sec-label">Section 03</div>
+      <h2 class="sec-head">Why Does Tilting Two Degrees Too Far Dump a Third of Your Lift?</h2>
+      <p>Pilot a light plane smoothly nose-up from 4 degrees to 12 degrees angle of attack, denoted &alpha;. Lift climbs steadily with each degree of tilt. Now pull the stick back just two degrees past 15 degrees to 17 degrees. The wing shudders, lift drops by roughly one third, and drag jumps sharply.</p>
+      <p>At small angles, thin-airfoil theory predicts a clean linear slope: <em>C</em><sub>L</sub>&nbsp;&approx;&nbsp;2&pi;&alpha; with &alpha; in radians, or about 0.11 per degree. A classic NACA 2412 airfoil starts near <em>C</em><sub>L</sub>&nbsp;=&nbsp;0.25 at zero degrees because of its camber and climbs linearly to a peak of <em>C</em><sub>L,max</sub>&nbsp;=&nbsp;1.60 around 15 degrees. Beyond that critical angle, air flowing over the upper curve faces too steep a pressure rise toward the tail. The slow layer near the skin runs out of forward momentum, reverses direction, and breaks away into a churning wake. That sudden flow separation is an aerodynamic stall.</p>
+
+      <div class="fig">
+        <svg viewBox="0 0 280 124" xmlns="http://www.w3.org/2000/svg" font-family="Arial,Helvetica,sans-serif">
+          <rect x="196" y="14" width="58" height="92" fill="#F9ECE6"/>
+          <line x1="28" y1="106" x2="262" y2="106" stroke="#5C6460" stroke-width="0.9"/>
+          <line x1="28" y1="106" x2="28" y2="12" stroke="#5C6460" stroke-width="0.9"/>
+          <text x="266" y="109" font-size="8" fill="#1A1E1C">&alpha; (&deg;)</text>
+          <text x="24" y="10" font-size="8" fill="#1A1E1C">C&#8343;</text>
+          <g stroke="#C8CDC6" stroke-width="0.5">
+            <line x1="48" y1="14" x2="48" y2="106"/><line x1="97" y1="14" x2="97" y2="106"/>
+            <line x1="147" y1="14" x2="147" y2="106"/><line x1="196" y1="14" x2="196" y2="106"/>
+            <line x1="236" y1="14" x2="236" y2="106"/>
+            <line x1="28" y1="78" x2="254" y2="78"/><line x1="28" y1="50" x2="254" y2="50"/><line x1="28" y1="22" x2="254" y2="22"/>
+          </g>
+          <g font-size="7.3" fill="#5C6460" text-anchor="middle">
+            <text x="48" y="117">0</text><text x="97" y="117">5</text><text x="147" y="117">10</text><text x="196" y="117">15</text><text x="236" y="117">19</text>
+          </g>
+          <g font-size="7.3" fill="#5C6460" text-anchor="end">
+            <text x="24" y="80">0.5</text><text x="24" y="52">1.0</text><text x="24" y="24">1.5</text>
+          </g>
+          <path d="M38,98 L48,92 L97,64 L147,36 L184,19 Q191,16 196,16" fill="none" stroke="#1E4D7B" stroke-width="2.2"/>
+          <path d="M196,16 Q203,18 210,41 L216,47 L236,53" fill="none" stroke="#C93D1F" stroke-width="2.2"/>
+          <circle cx="196" cy="16" r="3.2" fill="#1E4D7B"/>
+          <circle cx="216" cy="47" r="3.2" fill="#C93D1F"/>
+          <text x="192" y="13" text-anchor="end" font-size="7.8" font-weight="700" fill="#1E4D7B">Peak: 15&deg;, C&#8343; = 1.60</text>
+          <text x="220" y="44" font-size="7.6" font-weight="700" fill="#C93D1F">17&deg;: 1.05</text>
+          <text x="220" y="65" font-size="7.2" fill="#C93D1F">(&minus;34% lift)</text>
+          <text x="72" y="68" font-size="7.4" fill="#1F6E75" transform="rotate(-29 72 68)">linear slope &approx; 0.11/&deg;</text>
+          <text x="225" y="99" text-anchor="middle" font-size="7.3" fill="#C93D1F">separated</text>
+        </svg>
+      </div>
+
+      <p>A stall happens at a critical angle, never solely at a low speed. An aircraft can stall at 400 kilometers per hour if a pilot pulls sharply into a steep 4-g turn that drives &alpha; past 15 degrees. Conversely, a wing pointing straight down at low speed does not stall because its angle to the oncoming air stays near zero. Recovery always begins by pitching the nose down to cut &alpha; and reattach the upper flow.</p>
+    </div>
+    <div class="col">
+      <div class="rule-box">
+        <div class="rule-tag">Rule</div>
+        <p>Wings stall on angle of attack, never because the engine quit. Lower the nose first to reduce &alpha; below the critical angle before adding power.</p>
+      </div>
+
+      <div class="sec-label">Section 04</div>
+      <h2 class="sec-head">How Do Slotted Flaps Let Airliners Land Slowly?</h2>
+      <p>A 60-metric-ton jetliner approaching a runway has a clean cruise wing with <em>S</em>&nbsp;=&nbsp;124 square meters and <em>C</em><sub>L,max</sub>&nbsp;=&nbsp;1.5. Solve the lift equation for its minimum flight speed at sea level. That clean wing stalls at 71.9 meters per second, or 259 kilometers per hour. Touching down at 259 kilometers per hour would overheat brakes, shred tires, and overrun short municipal runways.</p>
+      <p>Designers resolve the conflict between fast cruise and slow landing by reshaping the wing on approach. Extending rear Fowler flaps slides the trailing edge aft and tilts it downward, increasing both wing area and camber. Leading-edge slats open narrow slots at the nose. High-pressure air from beneath the wing jets through each slot onto the upper skin, feeding fresh momentum into the tiring boundary layer and delaying separation.</p>
+
+      <div class="fig">
+        <svg viewBox="0 0 280 112" xmlns="http://www.w3.org/2000/svg" font-family="Arial,Helvetica,sans-serif">
+          <text x="4" y="11" font-size="7.8" font-weight="700" fill="#1E4D7B">Clean wing (C&#8343;,max = 1.5)</text>
+          <path d="M8,28 C16,18 54,18 108,29 C62,31 20,32 8,28 Z" fill="#1E4D7B"/>
+          <text x="136" y="11" font-size="7.8" font-weight="700" fill="#1F6E75">Slats + Fowler flaps (C&#8343;,max = 3.0)</text>
+          <path d="M136,31 C140,22 148,20 153,23 L147,30 Z" fill="#1F6E75"/>
+          <path d="M156,24 C172,17 201,18 232,27 C201,29 172,30 156,24 Z" fill="#2A7F86"/>
+          <path d="M234,30 C249,33 261,41 271,50 C257,46 245,39 234,30 Z" fill="#D9822B"/>
+          <line x1="147" y1="36" x2="157" y2="21" stroke="#C93D1F" stroke-width="1.3"/>
+          <line x1="226" y1="35" x2="238" y2="27" stroke="#C93D1F" stroke-width="1.3"/>
+          <text x="134" y="48" font-size="7.2" fill="#C93D1F">slot jets energize upper layer</text>
+          <line x1="0" y1="57" x2="278" y2="57" stroke="#C8CDC6" stroke-width="0.7"/>
+          <text x="2" y="68" font-size="7.8" font-weight="700" fill="#1A1E1C">60-ton landing stall speed &amp; braking energy</text>
+          <text x="62" y="85" text-anchor="end" font-size="7.5" fill="#5C6460">Clean wing</text>
+          <rect x="68" y="75" width="164" height="13" fill="#F9ECE6" stroke="#C93D1F" stroke-width="0.8"/>
+          <text x="150" y="84" text-anchor="middle" font-size="7.2" fill="#1A1E1C">100% kinetic energy</text>
+          <text x="236" y="85" font-size="7.6" font-weight="700" fill="#C93D1F">259 km/h</text>
+          <text x="62" y="103" text-anchor="end" font-size="7.5" fill="#5C6460">Full flaps</text>
+          <rect x="68" y="93" width="116" height="13" fill="#E4F1F1" stroke="#1F6E75" stroke-width="0.8"/>
+          <text x="126" y="102" text-anchor="middle" font-size="7.2" fill="#1A1E1C">50% kinetic energy</text>
+          <text x="188" y="103" font-size="7.6" font-weight="700" fill="#1F6E75">183 km/h</text>
+        </svg>
+      </div>
+
+      <p>Modern multi-element flaps double <em>C</em><sub>L,max</sub> from 1.5 to 3.0. Because stall speed scales as 1/&radic;<em>C</em><sub>L,max</sub>, doubling <em>C</em><sub>L,max</sub> cuts stall speed by &radic;2, from 259 down to 183 kilometers per hour. Braking energy scales with speed squared. Cutting landing speed by 29 percent cuts the heat your wheel brakes must absorb exactly in half.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== PAGE 3 ==================== -->
+<section class="page" data-page="3">
+  <div class="runhead"><span>How Wings Hold Up the Sky: Air, Lift, and the Price of Speed</span><span>3</span></div>
+  <div class="cols">
+    <div class="col">
+      <div class="rule-box">
+        <div class="rule-tag">Rule</div>
+        <p>Doubling <em>C</em><sub>L,max</sub> trims stall speed by 29 percent and halves stopping energy. Deploy high-lift devices only near the ground because their high drag ruins cruise range.</p>
+      </div>
+      <div class="note"><b>Aeronautics</b>Abbott, I. H. &amp; von Doenhoff, A. E. (1959), <em>Theory of Wing Sections</em>, Dover Publications (NACA 2412 wind-tunnel polars).</div>
+
+      <div class="sec-label">Section 05</div>
+      <h2 class="sec-head">Why Does the Back of a Shape Matter More Than the Front?</h2>
+      <p>Hold a flat circular disc and a teardrop-shaped fairing side by side in a wind tunnel. Both objects have the exact same frontal diameter and face the exact same wind speed. Common intuition expects the sharp tip of the teardrop to slice the air first. Real aerodynamicists mount the rounded end forward and taper the tail gently behind.</p>
+      <p>Drag follows the same dynamic-pressure template as lift:</p>
+      <div class="eq">D = &frac12; &rho; v<sup>2</sup> A C<sub>D</sub></div>
+      <p>Here <em>A</em> is frontal area and <em>C</em><sub>D</sub> is the drag coefficient. For a flat disc facing the wind, <em>C</em><sub>D</sub> equals 1.17. For a smooth sphere of equal diameter, <em>C</em><sub>D</sub> drops to 0.47. For a streamlined teardrop of equal frontal thickness, <em>C</em><sub>D</sub> falls to 0.04. At identical width and speed, the flat disc suffers 29 times more drag than the teardrop.</p>
+
+      <div class="fig">
+        <svg viewBox="0 0 280 120" xmlns="http://www.w3.org/2000/svg" font-family="Arial,Helvetica,sans-serif">
+          <text x="160" y="10" font-size="7.4" fill="#5C6460">Drag coefficient C&#8337; (same width)</text>
+          <!-- Row 1: Flat disc -->
+          <text x="2" y="29" font-size="7.8" font-weight="700" fill="#1A1E1C">Flat disc</text>
+          <rect x="74" y="14" width="74" height="26" fill="#F9ECE6"/>
+          <rect x="68" y="16" width="5" height="22" fill="#2B302E"/>
+          <path d="M40,21 C56,19 68,12 112,11" fill="none" stroke="#1E4D7B" stroke-width="1"/>
+          <path d="M40,33 C56,35 68,42 112,43" fill="none" stroke="#1E4D7B" stroke-width="1"/>
+          <circle cx="92" cy="22" r="4.5" fill="none" stroke="#C93D1F" stroke-width="1.1" stroke-dasharray="22 5"/>
+          <circle cx="98" cy="33" r="4.5" fill="none" stroke="#C93D1F" stroke-width="1.1" stroke-dasharray="22 5"/>
+          <circle cx="120" cy="23" r="4" fill="none" stroke="#C93D1F" stroke-width="1.1" stroke-dasharray="20 5"/>
+          <rect x="160" y="22" width="96" height="9" fill="#C93D1F"/>
+          <text x="260" y="30" font-size="7.8" font-weight="700" fill="#C93D1F">1.17</text>
+          <!-- Row 2: Sphere -->
+          <text x="2" y="68" font-size="7.8" font-weight="700" fill="#1A1E1C">Sphere</text>
+          <rect x="82" y="56" width="46" height="19" fill="#FBF2E2"/>
+          <circle cx="73" cy="65" r="10.5" fill="#3A403D"/>
+          <path d="M40,60 C56,58 67,52 114,53" fill="none" stroke="#1E4D7B" stroke-width="1"/>
+          <path d="M40,70 C56,72 67,78 114,77" fill="none" stroke="#1E4D7B" stroke-width="1"/>
+          <circle cx="96" cy="62" r="3.6" fill="none" stroke="#D9822B" stroke-width="1.1" stroke-dasharray="18 4"/>
+          <circle cx="101" cy="70" r="3.6" fill="none" stroke="#D9822B" stroke-width="1.1" stroke-dasharray="18 4"/>
+          <rect x="160" y="61" width="38" height="9" fill="#D9822B"/>
+          <text x="202" y="69" font-size="7.8" font-weight="700" fill="#B5651D">0.47</text>
+          <!-- Row 3: Teardrop -->
+          <text x="2" y="106" font-size="7.8" font-weight="700" fill="#1A1E1C">Teardrop</text>
+          <path d="M62,103 C62,92 78,92 135,103 C78,114 62,114 62,103 Z" fill="#1F6E75"/>
+          <path d="M40,98 C62,91 92,90 148,100" fill="none" stroke="#1F6E75" stroke-width="1.1"/>
+          <path d="M40,108 C62,115 92,116 148,106" fill="none" stroke="#1F6E75" stroke-width="1.1"/>
+          <rect x="160" y="99" width="4" height="9" fill="#1F6E75"/>
+          <text x="168" y="107" font-size="7.8" font-weight="700" fill="#1F6E75">0.04 (29&times; less)</text>
+        </svg>
+      </div>
+
+      <p>Blunt bodies pay their penalty behind the widest cross-section. Air cannot turn a sharp 90-degree corner at the rim of a disc, so the stream separates into a wide low-pressure wake that sucks the body backward. A gently tapered tail lets airflow close smoothly behind the body and recover nearly all its upstream pressure. That pressure drag dominates bluff shapes. Skin friction dominates slender wings.</p>
+    </div>
+    <div class="col">
+      <div class="rule-box">
+        <div class="rule-tag">Rule</div>
+        <p>Below the speed of sound, fix the tail before sharpening the nose. Closing the wake eliminates far more drag than rounding a bumper.</p>
+      </div>
+
+      <div class="sec-label">Section 06</div>
+      <h2 class="sec-head">Why Does Doubling Highway Speed Multiply Fuel Drag by Eight?</h2>
+      <p>Drive a modern sedan with frontal area <em>A</em>&nbsp;=&nbsp;2.30 square meters and <em>C</em><sub>D</sub>&nbsp;=&nbsp;0.28 along a flat highway. At 60 kilometers per hour, aerodynamic drag equals 109.6 newtons and consumes 1.83 kilowatts of engine power. Double your speed to 120 kilometers per hour. Drag force quadruples to 438.3 newtons, and the power needed to push air aside jumps eightfold to 14.61 kilowatts.</p>
+      <p>Mechanical power equals force multiplied by velocity:</p>
+      <div class="eq">P = D &middot; v = &frac12; &rho; v<sup>3</sup> A C<sub>D</sub></div>
+      <p>Force rises with speed squared, while distance covered per second rises linearly. Together they force aerodynamic power to climb as the cube of speed. Nudging cruise speed up by 10 percent from 120 to 132 kilometers per hour raises drag force by 21 percent to 530.3 newtons. Aerodynamic power jumps by 33.1 percent to 19.44 kilowatts.</p>
+
+      <div class="fig">
+        <svg viewBox="0 0 280 124" xmlns="http://www.w3.org/2000/svg" font-family="Arial,Helvetica,sans-serif">
+          <line x1="32" y1="106" x2="256" y2="106" stroke="#5C6460" stroke-width="0.9"/>
+          <line x1="32" y1="106" x2="32" y2="14" stroke="#5C6460" stroke-width="0.9"/>
+          <text x="260" y="109" font-size="7.6" fill="#1A1E1C">km/h</text>
+          <text x="10" y="10" font-size="7.6" fill="#1A1E1C">Power (kW)</text>
+          <g stroke="#C8CDC6" stroke-width="0.5">
+            <line x1="125" y1="16" x2="125" y2="106"/><line x1="187" y1="16" x2="187" y2="106"/>
+            <line x1="218" y1="16" x2="218" y2="106"/><line x1="237" y1="16" x2="237" y2="106"/>
+            <line x1="32" y1="84" x2="250" y2="84"/><line x1="32" y1="62" x2="250" y2="62"/>
+            <line x1="32" y1="40" x2="250" y2="40"/><line x1="32" y1="18" x2="250" y2="18"/>
+          </g>
+          <g font-size="7.2" fill="#5C6460" text-anchor="middle">
+            <text x="125" y="117">60</text><text x="187" y="117">100</text><text x="218" y="117">120</text><text x="237" y="117">132</text>
+          </g>
+          <g font-size="7.2" fill="#5C6460" text-anchor="end">
+            <text x="28" y="86">5</text><text x="28" y="64">10</text><text x="28" y="42">15</text><text x="28" y="20">20</text>
+          </g>
+          <path d="M32,106 C85,105 110,101 125,98 C151,90 172,81 187,69 C202,57 210,49 218,42 C228,31 233,26 237,20" fill="none" stroke="#C93D1F" stroke-width="2.2"/>
+          <circle cx="125" cy="98" r="3" fill="#1F6E75"/>
+          <circle cx="187" cy="69" r="3" fill="#1E4D7B"/>
+          <circle cx="218" cy="42" r="3" fill="#D9822B"/>
+          <circle cx="237" cy="20" r="3" fill="#C93D1F"/>
+          <text x="125" y="92" text-anchor="middle" font-size="7.4" fill="#1F6E75">1.8 kW</text>
+          <text x="182" y="66" text-anchor="end" font-size="7.4" fill="#1E4D7B">8.5 kW</text>
+          <text x="212" y="40" text-anchor="end" font-size="7.4" fill="#B5651D">14.6 kW</text>
+          <text x="230" y="17" text-anchor="end" font-size="7.6" font-weight="700" fill="#C93D1F">19.4 kW (+33%)</text>
+          <text x="42" y="36" font-size="7.4" fill="#5C6460">Sedan: A = 2.3 m&sup2;</text>
+          <text x="42" y="48" font-size="7.4" fill="#5C6460">C&#8337; = 0.28</text>
+        </svg>
+      </div>
+
+      <p>Because rolling resistance in tires scales only linearly with speed, aerodynamic drag overtakes tire friction around 70 kilometers per hour. Above highway speeds, modest reductions in speed or frontal area save far more energy than shaving vehicle weight. Racing cyclists exploit the same law when drafting in a tight line, hiding inside the leader&rsquo;s moving wake to trim aerodynamic power by roughly 30 percent.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== PAGE 4 ==================== -->
+<section class="page" data-page="4">
+  <div class="runhead"><span>How Wings Hold Up the Sky: Air, Lift, and the Price of Speed</span><span>4</span></div>
+  <div class="cols">
+    <div class="col">
+      <div class="rule-box">
+        <div class="rule-tag">Rule</div>
+        <p>Aerodynamic power grows with the cube of speed. Check the <em>v</em>&sup3; penalty before asking an engine or battery for an extra 10 percent of cruise speed.</p>
+      </div>
+      <div class="note"><b>Engineering</b>Hoerner, S. F. (1965), <em>Fluid-Dynamic Drag</em>; Hucho, W.-H. (1998), <em>Aerodynamics of Road Vehicles</em>, SAE International.</div>
+
+      <div class="sec-label">Section 07</div>
+      <h2 class="sec-head">Why Do Dimples Make a Golf Ball Fly Twice as Far?</h2>
+      <p>Polishing a metal sphere makes the surface gleam. Yet drive a smooth 42.7-millimeter golf ball at 70 meters per second and it falls short of half the distance achieved by a dimpled ball struck with identical force. A rougher surface cuts drag by roughly half.</p>
+      <p>Air sticks directly to any solid skin at zero relative velocity. Across a millimeter-thin region called the <em>boundary layer</em>, speed rises from zero at the surface to the full freestream value. Whether that thin layer flows in smooth sheets or tumbles in tiny eddies depends on the dimensionless Reynolds number:</p>
+      <div class="eq">Re = &rho; v L / &mu;</div>
+      <p>Here <em>L</em> is characteristic length and &mu; is dynamic viscosity, equal to 1.79&nbsp;&times;&nbsp;10<sup>&minus;5</sup> pascal-seconds at sea level. Our driven golf ball operates at <em>Re</em>&nbsp;=&nbsp;2.05&nbsp;&times;&nbsp;10<sup>5</sup>.</p>
+
+      <div class="fig">
+        <svg viewBox="0 0 280 120" xmlns="http://www.w3.org/2000/svg" font-family="Arial,Helvetica,sans-serif">
+          <text x="4" y="10" font-size="7.6" font-weight="700" fill="#C93D1F">Smooth ball (C&#8337; = 0.47)</text>
+          <rect x="56" y="21" width="72" height="44" fill="#F9ECE6"/>
+          <circle cx="48" cy="43" r="19" fill="#DCE0DE" stroke="#333" stroke-width="1"/>
+          <path d="M8,36 C28,34 40,21 53,18 L124,16" fill="none" stroke="#1E4D7B" stroke-width="1.1"/>
+          <path d="M8,50 C28,52 40,65 53,68 L124,70" fill="none" stroke="#1E4D7B" stroke-width="1.1"/>
+          <circle cx="51" cy="24" r="2.4" fill="#C93D1F"/>
+          <text x="55" y="22" font-size="6.9" fill="#C93D1F">sep. 82&deg;</text>
+          <circle cx="82" cy="35" r="5" fill="none" stroke="#C93D1F" stroke-width="1.1" stroke-dasharray="24 6"/>
+          <circle cx="86" cy="51" r="5" fill="none" stroke="#C93D1F" stroke-width="1.1" stroke-dasharray="24 6"/>
+          <text x="93" y="45" font-size="6.8" fill="#C93D1F">wide wake</text>
+
+          <text x="146" y="10" font-size="7.6" font-weight="700" fill="#1F6E75">Dimpled ball (C&#8337; = 0.24)</text>
+          <rect x="202" y="30" width="64" height="26" fill="#E4F1F1"/>
+          <circle cx="186" cy="43" r="19" fill="#DCE0DE" stroke="#1F6E75" stroke-width="1.2" stroke-dasharray="3 2"/>
+          <path d="M144,36 C165,34 185,18 206,27 L266,29" fill="none" stroke="#1F6E75" stroke-width="1.1"/>
+          <path d="M144,50 C165,52 185,68 206,59 L266,57" fill="none" stroke="#1F6E75" stroke-width="1.1"/>
+          <circle cx="196" cy="27" r="2.4" fill="#1F6E75"/>
+          <text x="200" y="23" font-size="6.9" fill="#1F6E75">sep. 120&deg;</text>
+          <circle cx="222" cy="39" r="3.2" fill="none" stroke="#D9822B" stroke-width="1" stroke-dasharray="15 4"/>
+          <circle cx="224" cy="47" r="3.2" fill="none" stroke="#D9822B" stroke-width="1" stroke-dasharray="15 4"/>
+          <text x="232" y="45" font-size="6.8" fill="#1F6E75">small wake</text>
+
+          <line x1="0" y1="77" x2="278" y2="77" stroke="#C8CDC6" stroke-width="0.7"/>
+          <text x="2" y="88" font-size="7.4" font-weight="700" fill="#1A1E1C">Typical Reynolds numbers (log scale)</text>
+          <line x1="12" y1="106" x2="268" y2="106" stroke="#5C6460" stroke-width="0.8"/>
+          <circle cx="24" cy="106" r="2.8" fill="#1E4D7B"/><text x="24" y="100" text-anchor="middle" font-size="7" font-weight="700">Fly</text><text x="24" y="117" text-anchor="middle" font-size="6.8" fill="#5C6460">410</text>
+          <circle cx="106" cy="106" r="2.8" fill="#1E4D7B"/><text x="106" y="100" text-anchor="middle" font-size="7" font-weight="700">Golf ball</text><text x="106" y="117" text-anchor="middle" font-size="6.8" fill="#5C6460">2.0e5</text>
+          <circle cx="186" cy="106" r="2.8" fill="#1E4D7B"/><text x="186" y="100" text-anchor="middle" font-size="7" font-weight="700">Car</text><text x="186" y="117" text-anchor="middle" font-size="6.8" fill="#5C6460">8.6e6</text>
+          <circle cx="254" cy="106" r="2.8" fill="#1E4D7B"/><text x="254" y="100" text-anchor="middle" font-size="7" font-weight="700">Jet wing</text><text x="254" y="117" text-anchor="middle" font-size="6.8" fill="#5C6460">2.4e7</text>
+        </svg>
+      </div>
+
+      <p>On a smooth ball, the gentle laminar layer loses momentum near the crest and separates early at 82 degrees, creating a broad wake with <em>C</em><sub>D</sub>&nbsp;=&nbsp;0.47. Dimples intentionally trip that thin layer into turbulence. Turbulent eddies pull fast outer air down toward the skin, allowing flow to hug the ball past 120 degrees. Skin friction rises slightly, while the wake collapses and total <em>C</em><sub>D</sub> plunges to 0.24. Matching <em>Re</em> matters in wind tunnels too, because a 1:20 model tested at low speed can stay laminar where the full aircraft turns turbulent.</p>
+    </div>
+    <div class="col">
+      <div class="rule-box">
+        <div class="rule-tag">Rule</div>
+        <p>Smooth surfaces minimize skin friction, while controlled turbulence delays separation on bluff bodies. Match Reynolds number before trusting any scaled wind-tunnel drag figure.</p>
+      </div>
+
+      <div class="sec-label">Section 08</div>
+      <h2 class="sec-head">Why Do Wingtips Leave Invisible Tornadoes Behind?</h2>
+      <p>Compare a competition sailplane with a supersonic fighter jet. The sailplane carries narrow 20-meter wings that flex like fishing rods. The fighter wears stubby triangular deltas barely longer than its fuselage. Both shapes reflect the physics of wingtips.</p>
+      <p>Every finite wing holds higher pressure underneath and lower pressure above. Near each wingtip, air curls sideways from the high-pressure belly up over the tip to the low-pressure top. That spill rolls into twin counter-rotating vortices trailing behind the aircraft. Those vortices induce a steady downward breeze, called <em>downwash</em>, across the entire wingspan. Because the wing meets air already sloping downward, its lift vector tilts backward. The backward component of tilted lift is <em>induced drag</em>:</p>
+      <div class="eq">C<sub>Di</sub> = C<sub>L</sub><sup>2</sup> / (&pi; e AR)</div>
+      <p>Aspect ratio <em>AR</em>&nbsp;=&nbsp;<em>b</em>&sup2;/<em>S</em> measures slenderness from span <em>b</em> and area <em>S</em>, while span efficiency <em>e</em> sits near 0.80 for clean tapered wings.</p>
+
+      <div class="fig">
+        <svg viewBox="0 0 280 120" xmlns="http://www.w3.org/2000/svg" font-family="Arial,Helvetica,sans-serif">
+          <text x="6" y="10" font-size="7.6" font-weight="700" fill="#C93D1F">Stubby wing (AR = 7)</text>
+          <rect x="24" y="18" width="68" height="14" fill="#F9ECE6" stroke="#C93D1F" stroke-width="0.9"/>
+          <path d="M24,28 C8,28 8,14 21,14" fill="none" stroke="#C93D1F" stroke-width="1.3"/>
+          <path d="M92,28 C108,28 108,14 95,14" fill="none" stroke="#C93D1F" stroke-width="1.3"/>
+          <text x="58" y="42" text-anchor="middle" font-size="6.8" fill="#C93D1F">strong tip spill</text>
+
+          <text x="134" y="10" font-size="7.6" font-weight="700" fill="#1F6E75">Glider wing (AR = 30)</text>
+          <rect x="138" y="21" width="132" height="6" fill="#E4F1F1" stroke="#1F6E75" stroke-width="0.9"/>
+          <path d="M138,26 C130,26 130,19 136,19" fill="none" stroke="#D9822B" stroke-width="1"/>
+          <path d="M270,26 C278,26 278,19 272,19" fill="none" stroke="#D9822B" stroke-width="1"/>
+          <text x="204" y="42" text-anchor="middle" font-size="6.8" fill="#1F6E75">weak tip spill</text>
+
+          <line x1="0" y1="50" x2="278" y2="50" stroke="#C8CDC6" stroke-width="0.7"/>
+          <text x="2" y="61" font-size="7.5" font-weight="700" fill="#1A1E1C">Induced drag C&#8337;i at C&#8343; = 0.5, e = 0.80</text>
+          <text x="84" y="75" text-anchor="end" font-size="7.3" fill="#5C6460">Fighter (AR = 3)</text>
+          <rect x="90" y="67" width="144" height="9" fill="#C93D1F"/>
+          <text x="238" y="75" font-size="7.4" font-weight="700" fill="#C93D1F">0.0332</text>
+          <text x="84" y="89" text-anchor="end" font-size="7.3" fill="#5C6460">Trainer (AR = 7)</text>
+          <rect x="90" y="81" width="62" height="9" fill="#D9822B"/>
+          <text x="156" y="89" font-size="7.4" font-weight="700" fill="#B5651D">0.0142</text>
+          <text x="84" y="103" text-anchor="end" font-size="7.3" fill="#5C6460">Airliner (AR = 10)</text>
+          <rect x="90" y="95" width="43" height="9" fill="#1E4D7B"/>
+          <text x="137" y="103" font-size="7.4" font-weight="700" fill="#1E4D7B">0.0099</text>
+          <text x="84" y="117" text-anchor="end" font-size="7.3" fill="#5C6460">Sailplane (AR = 30)</text>
+          <rect x="90" y="109" width="14" height="9" fill="#1F6E75"/>
+          <text x="108" y="117" font-size="7.4" font-weight="700" fill="#1F6E75">0.0033</text>
+        </svg>
+      </div>
+
+      <p>At <em>C</em><sub>L</sub>&nbsp;=&nbsp;0.5 and <em>e</em>&nbsp;=&nbsp;0.80, a fighter delta with <em>AR</em>&nbsp;=&nbsp;3 pays <em>C</em><sub>Di</sub>&nbsp;=&nbsp;0.0332, ten times the induced drag of a glider with <em>AR</em>&nbsp;=&nbsp;30 at <em>C</em><sub>Di</sub>&nbsp;=&nbsp;0.0033. Airliners choose <em>AR</em> near 10 to balance fuel efficiency against airport gate widths, adding upturned winglets to diffuse tip vortices and trim cruise drag by 3 to 5 percent.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== PAGE 5 ==================== -->
+<section class="page" data-page="5">
+  <div class="runhead"><span>How Wings Hold Up the Sky: Air, Lift, and the Price of Speed</span><span>5</span></div>
+  <div class="cols">
+    <div class="col">
+      <p>Heavy jets shed vortices fierce enough to flip a trailing light aircraft, so air-traffic controllers enforce two-minute wake separations behind widebodies.</p>
+      <div class="rule-box">
+        <div class="rule-tag">Rule</div>
+        <p>Induced drag is the price of lift, scaling with <em>C</em><sub>L</sub>&sup2;/&nbsp;<em>AR</em>. Stretch span or add winglets when long range and slow heavy flight dominate the mission.</p>
+      </div>
+      <div class="note"><b>Physics</b>Prandtl, L. (1904), boundary-layer theory; Prandtl, L. (1918), lifting-line theory. Bearman, P. W. &amp; Harvey, J. K. (1976), <em>Golf ball aerodynamics</em>, Aeronautical Quarterly 27(2).</div>
+
+      <div class="sec-label">Section 09</div>
+      <h2 class="sec-head">What Speed Gives You the Most Miles per Liter?</h2>
+      <p>Every wing fights two opposing drags at once. Parasitic drag from friction and shape grows with speed squared: <em>D</em><sub>p</sub>&nbsp;&prop;&nbsp;<em>v</em>&sup2;. Induced drag from lift-making vortices shrinks as speed rises because the wing needs a smaller <em>C</em><sub>L</sub> to support the same weight: <em>D</em><sub>i</sub>&nbsp;&prop;&nbsp;1/<em>v</em>&sup2;. Add them together to obtain the full drag polar:</p>
+      <div class="eq">C<sub>D</sub> = C<sub>D,0</sub> + C<sub>L</sub><sup>2</sup> / (&pi; e AR)</div>
+      <p>Take our 70-metric-ton airliner cruising at 11 kilometers altitude with <em>S</em>&nbsp;=&nbsp;124 square meters, <em>AR</em>&nbsp;=&nbsp;9.5, <em>e</em>&nbsp;=&nbsp;0.82, and zero-lift drag <em>C</em><sub>D,0</sub>&nbsp;=&nbsp;0.020. Fly slowly at 612 kilometers per hour and induced drag reaches 29.5 kilonewtons while parasitic drag sits at 13.0 kilonewtons, totaling 42.6 kilonewtons. Accelerate to 1,008 kilometers per hour and induced drag falls to 10.9 kilonewtons, while parasitic drag climbs to 35.4 kilonewtons, totaling 46.3 kilonewtons.</p>
+
+      <div class="fig">
+        <svg viewBox="0 0 280 124" xmlns="http://www.w3.org/2000/svg" font-family="Arial,Helvetica,sans-serif">
+          <line x1="30" y1="106" x2="256" y2="106" stroke="#5C6460" stroke-width="0.9"/>
+          <line x1="30" y1="106" x2="30" y2="14" stroke="#5C6460" stroke-width="0.9"/>
+          <text x="260" y="109" font-size="7.4" fill="#1A1E1C">km/h</text>
+          <text x="8" y="10" font-size="7.4" fill="#1A1E1C">Drag (kN)</text>
+          <g stroke="#C8CDC6" stroke-width="0.5">
+            <line x1="50" y1="16" x2="50" y2="106"/><line x1="111" y1="16" x2="111" y2="106"/>
+            <line x1="163" y1="16" x2="163" y2="106"/><line x1="210" y1="16" x2="210" y2="106"/>
+            <line x1="30" y1="76" x2="252" y2="76"/><line x1="30" y1="46" x2="252" y2="46"/><line x1="30" y1="16" x2="252" y2="16"/>
+          </g>
+          <g font-size="7.2" fill="#5C6460" text-anchor="middle">
+            <text x="50" y="117">600</text><text x="111" y="117">751</text><text x="163" y="117">882</text><text x="210" y="117">1000</text>
+          </g>
+          <g font-size="7.2" fill="#5C6460" text-anchor="end">
+            <text x="26" y="78">20</text><text x="26" y="48">40</text><text x="26" y="18">60</text>
+          </g>
+          <path d="M55,86 C90,81 135,71 163,65 C195,58 225,49 248,41" fill="none" stroke="#C93D1F" stroke-width="1.5" stroke-dasharray="4 3"/>
+          <text x="246" y="55" text-anchor="end" font-size="7.3" fill="#C93D1F">Parasitic D&#8346;</text>
+          <path d="M55,61 C80,69 120,79 163,85 C200,89 228,92 248,93" fill="none" stroke="#D9822B" stroke-width="1.5" stroke-dasharray="4 3"/>
+          <text x="190" y="85" font-size="7.3" fill="#B5651D">Induced D&#7522;</text>
+          <path d="M55,42 C82,47 99,47 111,47 C140,47 182,41 248,26" fill="none" stroke="#1E4D7B" stroke-width="2.2"/>
+          <text x="234" y="25" text-anchor="end" font-size="7.6" font-weight="700" fill="#1E4D7B">Total drag D</text>
+          <line x1="111" y1="47" x2="111" y2="76" stroke="#1F6E75" stroke-width="1.1" stroke-dasharray="2 2"/>
+          <circle cx="111" cy="47" r="3.2" fill="#1F6E75"/>
+          <circle cx="111" cy="76" r="2.8" fill="#1F6E75"/>
+          <text x="111" y="40" text-anchor="middle" font-size="7.3" font-weight="700" fill="#1F6E75">D&#8344;&#7522;&#8345; = 39.2 kN (L/D = 17.5)</text>
+          <text x="111" y="99" text-anchor="middle" font-size="7.1" fill="#1F6E75">D&#8346; = D&#7522; = 19.6 kN</text>
+        </svg>
+      </div>
+    </div>
+    <div class="col">
+      <p>Between those extremes lies one clean valley, called the <em>drag bucket</em>. Minimum total drag occurs at the exact crossing where parasitic drag equals induced drag: <em>D</em><sub>p</sub>&nbsp;=&nbsp;<em>D</em><sub>i</sub>&nbsp;=&nbsp;19.6 kilonewtons. At 751 kilometers per hour, total drag touches 39.2 kilonewtons, just 5.7 percent of aircraft weight. That ratio gives a peak lift-to-drag efficiency <em>L</em>/<em>D</em><sub>max</sub>&nbsp;=&nbsp;17.5. Every 1 newton of thrust holds up 17.5 newtons of airplane.</p>
+
+      <div class="rule-box">
+        <div class="rule-tag">Rule</div>
+        <p>Minimum drag always occurs where parasitic drag equals induced drag. Measure both terms separately before trimming weight or smoothing rivets.</p>
+      </div>
+
+      <div class="sec-label">Section 10</div>
+      <h2 class="sec-head">Why Do Airliners Climb Eleven Kilometers Into Thin Freezing Air?</h2>
+      <p>At 11 kilometers altitude, outside air freezes to minus 56.5 degrees Celsius and density plunges to 0.364 kilograms per cubic meter, just 29.7 percent of sea level. Climbing 70 tons eleven kilometers upward burns substantial fuel. Yet long-haul jets spend nearly their entire flight near that frigid ceiling.</p>
+      <p>The reason hides inside the drag bucket. Minimum drag depends only on aircraft weight and <em>L</em>/<em>D</em><sub>max</sub>, so <em>D</em><sub>min</sub> stays fixed at 39.2 kilonewtons at every altitude. What changes with altitude is the speed at which that minimum occurs. Keeping dynamic pressure &frac12;&rho;<em>v</em>&sup2; constant as density drops forces optimal speed to rise as 1/&radic;&rho;. Moving from &rho;<sub>0</sub>&nbsp;=&nbsp;1.225 at sea level to &rho;<sub>11</sub>&nbsp;=&nbsp;0.364 at 11 kilometers multiplies optimal speed by &radic;(1.225/0.364)&nbsp;=&nbsp;1.835.</p>
+
+      <div class="fig">
+        <svg viewBox="0 0 280 108" xmlns="http://www.w3.org/2000/svg" font-family="Arial,Helvetica,sans-serif">
+          <text x="2" y="10" font-size="7.7" font-weight="700" fill="#1A1E1C">Air density &rho; (ICAO Standard Atmosphere)</text>
+          <text x="68" y="27" text-anchor="end" font-size="7.3" fill="#5C6460">Sea level (0 km)</text>
+          <rect x="74" y="18" width="152" height="12" fill="#E6EFF6" stroke="#1E4D7B" stroke-width="0.8"/>
+          <text x="230" y="27" font-size="7.4" font-weight="700" fill="#1E4D7B">1.225 kg/m&sup3;</text>
+          <text x="68" y="45" text-anchor="end" font-size="7.3" fill="#5C6460">Cruise (11 km)</text>
+          <rect x="74" y="36" width="45" height="12" fill="#E4F1F1" stroke="#1F6E75" stroke-width="0.8"/>
+          <text x="124" y="45" font-size="7.4" font-weight="700" fill="#1F6E75">0.364 kg/m&sup3; (30%)</text>
+          <line x1="0" y1="56" x2="278" y2="56" stroke="#C8CDC6" stroke-width="0.7"/>
+          <text x="2" y="68" font-size="7.7" font-weight="700" fill="#1A1E1C">70-ton jet flying at 882 km/h (245 m/s)</text>
+          <text x="68" y="85" text-anchor="end" font-size="7.3" fill="#5C6460">At sea level</text>
+          <rect x="74" y="76" width="164" height="12" fill="#F9ECE6" stroke="#C93D1F" stroke-width="0.8"/>
+          <text x="156" y="85" text-anchor="middle" font-size="7" fill="#1A1E1C">D&#8346; = 91.2, D&#7522; = 4.2</text>
+          <text x="242" y="85" font-size="7.4" font-weight="700" fill="#C93D1F">95.4 kN</text>
+          <text x="68" y="103" text-anchor="end" font-size="7.3" fill="#5C6460">At 11 km</text>
+          <rect x="74" y="94" width="71" height="12" fill="#E4F1F1" stroke="#1F6E75" stroke-width="0.8"/>
+          <text x="150" y="103" font-size="7.4" font-weight="700" fill="#1F6E75">41.3 kN (2.3&times; less)</text>
+        </svg>
+      </div>
+
+      <p>At sea level, our jet reaches minimum drag at a poky 409 kilometers per hour. Pushing that jet to a normal cruise speed of 882 kilometers per hour down at sea level inflates parasitic drag to 91.2 kilonewtons and total drag to 95.4 kilonewtons. At 11 kilometers, flying the exact same 882 kilometers per hour produces only 41.3 kilonewtons of total drag.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== PAGE 6 ==================== -->
+<section class="page" data-page="6">
+  <div class="runhead"><span>How Wings Hold Up the Sky: Air, Lift, and the Price of Speed</span><span>6</span></div>
+  <div class="cols">
+    <div class="col">
+      <p>Thin high air lets jets fly 83 percent faster for the same fuel per kilometer, while cold air also improves jet-engine thermal efficiency.</p>
+      <div class="rule-box">
+        <div class="rule-tag">Rule</div>
+        <p>Climb into thin air to match fast true airspeed with minimum-drag dynamic pressure. Optimal speed rises with 1/&radic;&rho; while minimum drag stays unchanged.</p>
+      </div>
+      <div class="note"><b>Aeronautics</b>ICAO Manual of the Standard Atmosphere (Doc 7488). Anderson, J. D. (2016), <em>Introduction to Flight</em>, 8th ed., Ch. 6.</div>
+
+      <div class="sec-label">Section 11</div>
+      <h2 class="sec-head">What Happens When Air Cannot Hear You Coming?</h2>
+      <p>A subsonic aircraft never ambushes the air ahead of it. Tiny pressure ripples radiate outward from the nose at the local speed of sound, <em>a</em>&nbsp;=&nbsp;&radic;(&gamma;<em>RT</em>), where &gamma;&nbsp;=&nbsp;1.4 and <em>R</em>&nbsp;=&nbsp;287.1 joules per kilogram-kelvin for dry air. Those pressure waves warn oncoming air molecules to part smoothly before the wing arrives.</p>
+      <p>Speed of sound depends solely on absolute temperature <em>T</em>. At sea level at 15 degrees Celsius, sound travels at 340.3 meters per second, or 1,225 kilometers per hour. At 11 kilometers at minus 56.5 degrees Celsius, sound slows to 295.1 meters per second, or 1,062 kilometers per hour. Divide flight speed by local sound speed to get the Mach number, <em>M</em>&nbsp;=&nbsp;<em>v</em>/<em>a</em>.</p>
+
+      <div class="fig">
+        <svg viewBox="0 0 280 112" xmlns="http://www.w3.org/2000/svg" font-family="Arial,Helvetica,sans-serif">
+          <text x="44" y="11" text-anchor="middle" font-size="7.8" font-weight="700" fill="#1F6E75">M = 0.5</text>
+          <circle cx="52" cy="43" r="9" fill="none" stroke="#1F6E75" stroke-width="0.9"/>
+          <circle cx="47" cy="43" r="18" fill="none" stroke="#1F6E75" stroke-width="0.9"/>
+          <circle cx="42" cy="43" r="27" fill="none" stroke="#1F6E75" stroke-width="0.9"/>
+          <circle cx="57" cy="43" r="2.4" fill="#C93D1F"/>
+          <text x="44" y="79" text-anchor="middle" font-size="6.9" fill="#5C6460">waves run ahead</text>
+
+          <text x="136" y="11" text-anchor="middle" font-size="7.8" font-weight="700" fill="#B5651D">M = 1.0</text>
+          <circle cx="152" cy="43" r="9" fill="none" stroke="#1E4D7B" stroke-width="0.9"/>
+          <circle cx="143" cy="43" r="18" fill="none" stroke="#1E4D7B" stroke-width="0.9"/>
+          <circle cx="134" cy="43" r="27" fill="none" stroke="#1E4D7B" stroke-width="0.9"/>
+          <line x1="161" y1="15" x2="161" y2="71" stroke="#C93D1F" stroke-width="1.9"/>
+          <circle cx="161" cy="43" r="2.4" fill="#C93D1F"/>
+          <text x="136" y="79" text-anchor="middle" font-size="6.9" fill="#5C6460">normal shock wall</text>
+
+          <text x="230" y="11" text-anchor="middle" font-size="7.8" font-weight="700" fill="#C93D1F">M = 2.0</text>
+          <circle cx="249" cy="43" r="7.5" fill="none" stroke="#1E4D7B" stroke-width="0.8"/>
+          <circle cx="234" cy="43" r="15" fill="none" stroke="#1E4D7B" stroke-width="0.8"/>
+          <circle cx="219" cy="43" r="22.5" fill="none" stroke="#1E4D7B" stroke-width="0.8"/>
+          <line x1="264" y1="43" x2="198" y2="7" stroke="#C93D1F" stroke-width="1.8"/>
+          <line x1="264" y1="43" x2="198" y2="79" stroke="#C93D1F" stroke-width="1.8"/>
+          <circle cx="264" cy="43" r="2.4" fill="#C93D1F"/>
+          <text x="232" y="21" font-size="7.2" font-weight="700" fill="#C93D1F">&mu; = 30&deg;</text>
+          <text x="230" y="79" text-anchor="middle" font-size="6.9" fill="#5C6460">sin &mu; = 1/M</text>
+
+          <line x1="0" y1="87" x2="278" y2="87" stroke="#C8CDC6" stroke-width="0.7"/>
+          <text x="2" y="98" font-size="7.4" font-weight="700" fill="#1A1E1C">Mach cone half-angle &mu;:</text>
+          <text x="115" y="98" font-size="7.4" fill="#1F6E75">M1.2 &rarr; 56.4&deg;</text>
+          <text x="198" y="98" font-size="7.4" fill="#1E4D7B">M1.5 &rarr; 41.8&deg;</text>
+          <text x="115" y="109" font-size="7.4" fill="#B5651D">M2.0 &rarr; 30.0&deg;</text>
+          <text x="198" y="109" font-size="7.4" fill="#C93D1F">M3.0 &rarr; 19.5&deg;</text>
+        </svg>
+      </div>
+
+      <p>At Mach 1.0, pressure waves stack into a paper-thin shock wall across which pressure, density, and temperature jump abruptly. Past Mach 1.0, the aircraft outruns its own sound, trailing a sharp Mach cone of half-angle sin&nbsp;&mu;&nbsp;=&nbsp;1/<em>M</em>. Faster flight narrows the cone from 56.4 degrees at Mach 1.2 to 30.0 degrees at Mach 2.0 and 19.5 degrees at Mach 3.0. A sonic boom is that continuous pressure cone sweeping across the ground beneath every supersonic mile, never a one-time pop at the sound barrier.</p>
+    </div>
+    <div class="col">
+      <div class="rule-box">
+        <div class="rule-tag">Rule</div>
+        <p>Compute Mach number using local temperature, because cold altitude air lowers the speed of sound by 13 percent. Above Mach 1, design for shocks inside the cone sin&nbsp;&mu;&nbsp;=&nbsp;1/<em>M</em>.</p>
+      </div>
+
+      <div class="sec-label">Section 12</div>
+      <h2 class="sec-head">Why Do Fast Airliners Sweep Their Wings Backward?</h2>
+      <p>An airliner cruises at Mach 0.85, safely below Mach 1.0. Put straight rectangular wings on that jet, and drag will suddenly explode fourfold near Mach 0.72, shaking the airframe and draining the fuel tanks.</p>
+      <p>Air accelerating over the curved upper surface of a wing travels faster than the airplane itself. When the plane reaches Mach 0.72, local pockets of flow over the wing crest cross Mach 1.0 and terminate in a sharp shock wave. That shock triggers premature boundary-layer separation and adds steep <em>wave drag</em>. The onset speed is called the drag-divergence Mach number.</p>
+
+      <div class="fig">
+        <svg viewBox="0 0 280 116" xmlns="http://www.w3.org/2000/svg" font-family="Arial,Helvetica,sans-serif">
+          <defs>
+            <marker id="ak" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#1A1E1C"/></marker>
+            <marker id="ab2" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#1E4D7B"/></marker>
+            <marker id="ag" markerWidth="5" markerHeight="5" refX="4" refY="2.5" orient="auto"><path d="M0,0 L5,2.5 L0,5 Z" fill="#5C6460"/></marker>
+          </defs>
+          <text x="2" y="10" font-size="7.6" font-weight="700" fill="#1A1E1C">Swept wing (&Lambda; = 35&deg;)</text>
+          <rect x="6" y="18" width="16" height="80" fill="#DCE0DE" stroke="#5C6460" stroke-width="0.9"/>
+          <polygon points="22,30 116,92 116,108 22,58" fill="#E4F1F1" stroke="#1F6E75" stroke-width="1"/>
+          <line x1="69" y1="14" x2="69" y2="57" stroke="#1A1E1C" stroke-width="1.6" marker-end="url(#ak)"/>
+          <text x="74" y="24" font-size="7.4" font-weight="700" fill="#1A1E1C">M = 0.85</text>
+          <line x1="69" y1="62" x2="43" y2="96" stroke="#1E4D7B" stroke-width="1.7" marker-end="url(#ab2)"/>
+          <text x="48" y="104" font-size="7.4" font-weight="700" fill="#1E4D7B">M&#8345; = 0.70</text>
+          <line x1="69" y1="62" x2="94" y2="78" stroke="#5C6460" stroke-width="1.1" stroke-dasharray="3 2" marker-end="url(#ag)"/>
+          <text x="95" y="75" font-size="7" fill="#5C6460">M&#8348; = 0.49</text>
+
+          <line x1="162" y1="98" x2="270" y2="98" stroke="#5C6460" stroke-width="0.9"/>
+          <line x1="162" y1="98" x2="162" y2="14" stroke="#5C6460" stroke-width="0.9"/>
+          <text x="272" y="101" font-size="7.6" fill="#1A1E1C">M</text>
+          <text x="158" y="10" font-size="7.6" fill="#1A1E1C">C&#8337;</text>
+          <g font-size="7.1" fill="#5C6460" text-anchor="middle">
+            <text x="178" y="109">0.6</text><text x="216" y="109">0.8</text><text x="254" y="109">1.0</text>
+          </g>
+          <path d="M166,82 L195,81 C204,78 212,48 224,22" fill="none" stroke="#C93D1F" stroke-width="1.8"/>
+          <text x="208" y="34" text-anchor="end" font-size="7.2" font-weight="700" fill="#C93D1F">Straight</text>
+          <path d="M166,82 L220,80 C231,77 240,50 254,25" fill="none" stroke="#1E4D7B" stroke-width="1.9"/>
+          <text x="236" y="62" font-size="7.2" font-weight="700" fill="#1E4D7B">Swept 35&deg;</text>
+        </svg>
+      </div>
+
+      <p>In 1935, German aerodynamicist Adolf Busemann noticed a geometric trick. Only the velocity component perpendicular to a wing&rsquo;s leading edge, <em>v</em><sub>n</sub>&nbsp;=&nbsp;<em>v</em>&nbsp;cos&nbsp;&Lambda;, alters pressure and triggers shocks. Air sliding spanwise along the wing behaves like harmless sideways drift. Sweep an airliner&rsquo;s wings back by &Lambda;&nbsp;=&nbsp;35 degrees, and a Mach 0.85 cruise feels like <em>M</em><sub>n</sub>&nbsp;=&nbsp;0.85&nbsp;cos&nbsp;35&deg;&nbsp;=&nbsp;0.696 to the airfoil cross-section. Swept wings buy roughly 150 kilometers per hour of extra cruise speed before wave drag bites, trading away low-speed takeoff lift and clean tip-stall behavior.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== PAGE 7 ==================== -->
+<section class="page" data-page="7">
+  <div class="runhead"><span>How Wings Hold Up the Sky: Air, Lift, and the Price of Speed</span><span>7</span></div>
+  <div class="cols">
+    <div class="col">
+      <div class="rule-box">
+        <div class="rule-tag">Rule</div>
+        <p>Sweep reduces effective Mach number by cos&nbsp;&Lambda;. Accept swept-wing complexity only when cruise speed climbs above Mach 0.70.</p>
+      </div>
+      <div class="note"><b>History</b>Busemann, A. (1935), Volta Congress paper on swept-wing aerodynamics. Anderson, J. D. (2017), <em>Fundamentals of Aerodynamics</em>, 6th ed., Ch. 11&ndash;12.</div>
+
+      <div class="sec-label">Section 13</div>
+      <h2 class="sec-head">How Can a Race Car Drive Upside Down on a Tunnel Ceiling?</h2>
+      <p>A Formula 1 car weighs 798 kilograms, or 7.83 kilonewtons. Ordinary street tires lose grip in sharp corners because lateral friction cannot exceed vertical tire load multiplied by rubber friction. To corner at four times gravity without sliding off the asphalt, race engineers flip an airplane wing upside down.</p>
+      <p>Downforce obeys the exact lift equation, pointed toward the ground: <em>F</em><sub>down</sub>&nbsp;=&nbsp;&frac12;&rho;<em>v</em>&sup2;<em>SC</em><sub>L</sub>. Front wings, multi-element rear wings, and sculpted Venturi underbody tunnels accelerate air beneath the floor, pulling a low-pressure suction pocket under the chassis. At 250 kilometers per hour, or 69.4 meters per second, dynamic pressure reaches 2,954 pascals. With an effective downforce area <em>SC</em><sub>L</sub>&nbsp;=&nbsp;5.2 square meters, the car generates 15.36 kilonewtons of aerodynamic push, equal to 1.96 times its own weight.</p>
+
+      <div class="fig">
+        <svg viewBox="0 0 280 108" xmlns="http://www.w3.org/2000/svg" font-family="Arial,Helvetica,sans-serif">
+          <defs>
+            <marker id="ab3" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#1E4D7B"/></marker>
+            <marker id="ak2" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#333"/></marker>
+            <marker id="av2" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#C93D1F"/></marker>
+          </defs>
+          <line x1="10" y1="86" x2="270" y2="86" stroke="#1A1E1C" stroke-width="1.3"/>
+          <rect x="94" y="76" width="90" height="9" fill="#E6EFF6"/>
+          <text x="139" y="83" text-anchor="middle" font-size="6.8" fill="#1E4D7B">low-P Venturi</text>
+          <polygon points="56,76 88,72 126,59 192,59 218,72 222,76" fill="#2F3532"/>
+          <rect x="44" y="74" width="16" height="5" fill="#1E4D7B"/>
+          <rect x="216" y="51" width="18" height="8" fill="#1E4D7B"/>
+          <circle cx="82" cy="77" r="9" fill="#1A1E1C"/>
+          <circle cx="196" cy="77" r="9" fill="#1A1E1C"/>
+          <line x1="140" y1="8" x2="140" y2="54" stroke="#1E4D7B" stroke-width="2.4" marker-end="url(#ab3)"/>
+          <text x="148" y="20" font-size="7.8" font-weight="700" fill="#1E4D7B">Downforce: 15.36 kN</text>
+          <text x="148" y="31" font-size="7.2" fill="#5C6460">(1.96&times; car weight)</text>
+          <line x1="102" y1="30" x2="102" y2="56" stroke="#333" stroke-width="1.5" marker-end="url(#ak2)"/>
+          <text x="97" y="42" text-anchor="end" font-size="7.5" font-weight="700" fill="#1A1E1C">Weight: 7.83 kN</text>
+          <line x1="236" y1="55" x2="269" y2="55" stroke="#C93D1F" stroke-width="1.8" marker-end="url(#av2)"/>
+          <text x="252" y="49" text-anchor="middle" font-size="7.4" font-weight="700" fill="#C93D1F">Drag 3.40 kN</text>
+          <text x="140" y="101" text-anchor="middle" font-size="7.6" font-weight="700" fill="#1F6E75">Total vertical tire load at 250 km/h: 23.19 kN (236 kW aero drag)</text>
+        </svg>
+      </div>
+
+      <p>Because aerodynamic force exceeds gravity by nearly two to one, the car could theoretically cling upside down to a tunnel roof at 250 kilometers per hour. Tires press into the track with 23.19 kilonewtons of total load while adding zero extra cornering inertia. Downforce carries a steep induced-drag bill, however. High-downforce wings push drag to 3.40 kilonewtons at 250 kilometers per hour, burning 236 kilowatts against the air. Near 330 kilometers per hour on long straights, aerodynamic drag consumes over 540 kilowatts.</p>
+    </div>
+    <div class="col">
+      <div class="rule-box">
+        <div class="rule-tag">Rule</div>
+        <p>Downforce buys tire grip without adding mass, so braking and cornering soar with <em>v</em>&sup2;. Trim wing angle on fast tracks where straight-line <em>v</em>&sup3; drag outweighs cornering gains.</p>
+      </div>
+
+      <div class="sec-label">Section 14</div>
+      <h2 class="sec-head">Which Four Aerodynamic Myths Cause Real Design Mistakes?</h2>
+      <p>Bad mental models survive because they sound neat in one sentence. Four persistent myths regularly mislead students, builders, and amateur designers.</p>
+      <p><em>First, equal transit time.</em> Upper-surface air does not hurry to meet lower-surface air at the trailing edge. Smoke pulses in real wind tunnels show the upper parcel arriving far ahead. Designing wings solely by making the top longer misses angle of attack and camber turning.</p>
+      <p><em>Second, stalling means the engine died.</em> An aerodynamic stall occurs whenever &alpha; exceeds the critical separation angle, regardless of throttle setting. Pulling up aggressively during a stall deepens separation and worsens the loss of lift.</p>
+      <p><em>Third, sharp noses guarantee low drag.</em> At subsonic speeds, a needle nose paired with a flat cut-off back leaves a massive low-pressure wake. A rounded nose with a smooth tapered tail beats a sharp wedge every time below Mach 1.</p>
+      <p><em>Fourth, small models directly predict full-scale drag.</em> Testing a 1:20 wing at low speed drops <em>Re</em> twentyfold. A laminar boundary layer on the model can separate early and mispredict full-scale drag and stall angle by 50 percent.</p>
+
+      <div class="fig">
+        <svg viewBox="0 0 280 112" xmlns="http://www.w3.org/2000/svg" font-family="Arial,Helvetica,sans-serif">
+          <rect x="2" y="2" width="134" height="51" fill="#F9ECE6" stroke="#C8CDC6" stroke-width="0.7"/>
+          <text x="8" y="14" font-size="7.5" font-weight="700" fill="#C93D1F">1. Equal transit time</text>
+          <text x="8" y="26" font-size="7" fill="#1A1E1C">Myth: streams meet at tail.</text>
+          <text x="8" y="37" font-size="7" fill="#1A1E1C">Fact: upper parcel arrives first;</text>
+          <text x="8" y="47" font-size="7" fill="#1A1E1C">downwash creates lift.</text>
+
+          <rect x="144" y="2" width="134" height="51" fill="#F9ECE6" stroke="#C8CDC6" stroke-width="0.7"/>
+          <text x="150" y="14" font-size="7.5" font-weight="700" fill="#C93D1F">2. Stall = dead engine</text>
+          <text x="150" y="26" font-size="7" fill="#1A1E1C">Myth: engine lost power.</text>
+          <text x="150" y="37" font-size="7" fill="#1A1E1C">Fact: wing passed &alpha;crit;</text>
+          <text x="150" y="47" font-size="7" fill="#1A1E1C">lower the nose to recover.</text>
+
+          <rect x="2" y="59" width="134" height="51" fill="#E6EFF6" stroke="#C8CDC6" stroke-width="0.7"/>
+          <text x="8" y="71" font-size="7.5" font-weight="700" fill="#1E4D7B">3. Pointy nose = low drag</text>
+          <text x="8" y="83" font-size="7" fill="#1A1E1C">Myth: sharp front cuts air.</text>
+          <text x="8" y="94" font-size="7" fill="#1A1E1C">Fact: below M = 1, clean tapered</text>
+          <text x="8" y="104" font-size="7" fill="#1A1E1C">tails beat sharp noses.</text>
+
+          <rect x="144" y="59" width="134" height="51" fill="#E4F1F1" stroke="#C8CDC6" stroke-width="0.7"/>
+          <text x="150" y="71" font-size="7.5" font-weight="700" fill="#1F6E75">4. Scale models match</text>
+          <text x="150" y="83" font-size="7" fill="#1A1E1C">Myth: geometry alone suffices.</text>
+          <text x="150" y="94" font-size="7" fill="#1A1E1C">Fact: match Re = &rho;vL/&mu; or</text>
+          <text x="150" y="104" font-size="7" fill="#1A1E1C">transition shifts.</text>
+        </svg>
+      </div>
+
+      <div class="rule-box">
+        <div class="rule-tag">Rule</div>
+        <p>Test every aerodynamic claim against four checks: flow turning, angle of attack, wake size, and Reynolds number.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== PAGE 8 ==================== -->
+<section class="page" data-page="8">
+  <div class="runhead"><span>How Wings Hold Up the Sky: Air, Lift, and the Price of Speed</span><span>8</span></div>
+  <div class="cols">
+    <div class="col">
+      <div class="note" style="margin-top:0;border-top:0;padding-top:0"><b>Engineering</b>Katz, J. (1995), <em>Race Car Aerodynamics</em>, Bentley Publishers. NASA Glenn Research Center, <em>Beginner&rsquo;s Guide to Aerodynamics</em>.</div>
+
+      <div class="sec-label">Section 15</div>
+      <h2 class="sec-head">How Do You Size Any Wing or Body in Five Minutes?</h2>
+      <p>Whether you are judging a delivery drone, a rooftop bike rack, or a wind-turbine blade, five quick steps expose the dominant physics before you open simulation software.</p>
+      <p><strong>Step 1: Fix air state and Mach.</strong> Look up local density &rho; and temperature <em>T</em>, compute <em>a</em>&nbsp;=&nbsp;&radic;(&gamma;<em>RT</em>), and check <em>M</em>&nbsp;=&nbsp;<em>v</em>/<em>a</em>. Below Mach 0.3, treat air as incompressible. Above Mach 0.7, watch for transonic wave drag.</p>
+      <p><strong>Step 2: Check Reynolds regime.</strong> Compute <em>Re</em>&nbsp;=&nbsp;&rho;<em>vL</em>/&mu; using chord or body length <em>L</em>. Values below 10<sup>5</sup> signal sensitive laminar separation. Values above 10<sup>6</sup> indicate energized turbulent boundary layers.</p>
+      <p><strong>Step 3: Size dynamic pressure and lift.</strong> Compute <em>q</em>&nbsp;=&nbsp;&frac12;&rho;<em>v</em>&sup2; and solve for required <em>C</em><sub>L</sub>&nbsp;=&nbsp;<em>W</em>/(<em>qS</em>). Keep cruise <em>C</em><sub>L</sub> comfortably below <em>C</em><sub>L,max</sub> so gusts never trigger stall.</p>
+      <p><strong>Step 4: Split parasitic and induced drag.</strong> Estimate <em>C</em><sub>D,0</sub> from shape and <em>C</em><sub>Di</sub>&nbsp;=&nbsp;<em>C</em><sub>L</sub>&sup2;/(&pi;<em>eAR</em>) from span. Whichever term is larger tells you whether to taper the body or lengthen the wing.</p>
+      <p><strong>Step 5: Check power and speed sensitivity.</strong> Compute <em>D</em>&nbsp;=&nbsp;<em>qSC</em><sub>D</sub> and <em>P</em>&nbsp;=&nbsp;<em>D</em>&nbsp;&middot;&nbsp;<em>v</em>. Remember that a 10 percent speed hike adds 33 percent to parasitic power demand.</p>
+      <p><strong>Worked quick audit.</strong> Consider a 15-kilogram delivery drone carrying a 0.60-square-meter wing with 2.4-meter span, chord <em>c</em>&nbsp;=&nbsp;0.25 meters, and <em>AR</em>&nbsp;=&nbsp;9.6, cruising at 20 meters per second at sea level. Weight equals 147.1 newtons and <em>q</em>&nbsp;=&nbsp;245 pascals. Required <em>C</em><sub>L</sub>&nbsp;=&nbsp;147.1/(245&nbsp;&times;&nbsp;0.60)&nbsp;=&nbsp;1.00, leaving a safe margin below a typical stall near 1.4. Reynolds number equals 3.4&nbsp;&times;&nbsp;10<sup>5</sup>. With <em>C</em><sub>D,0</sub>&nbsp;=&nbsp;0.035 and <em>e</em>&nbsp;=&nbsp;0.80, induced drag equals <em>C</em><sub>Di</sub>&nbsp;=&nbsp;0.042. Total drag reaches 11.2 newtons, giving <em>L</em>/<em>D</em>&nbsp;=&nbsp;13.1 and requiring 225 watts of aerodynamic power. Because <em>C</em><sub>Di</sub> exceeds <em>C</em><sub>D,0</sub>, adding a little span or cruising slightly faster cuts battery burn immediately.</p>
+    </div>
+    <div class="col">
+      <div class="eq-head">Core Equations at a Glance</div>
+      <div class="eq-box">
+        <table class="eq-table">
+          <tr><td>Dynamic q</td><td>q = &frac12;&rho;v<sup>2</sup></td><td>scales with v<sup>2</sup></td></tr>
+          <tr><td>Lift</td><td>L = qSC<sub>L</sub></td><td>turns air down</td></tr>
+          <tr><td>Drag &amp; Power</td><td>D = qAC<sub>D</sub>, P = Dv</td><td>power goes as v<sup>3</sup></td></tr>
+          <tr><td>Lift slope</td><td>C<sub>L</sub> &approx; 2&pi;&alpha;</td><td>stalls near 15&deg;</td></tr>
+          <tr><td>Reynolds</td><td>Re = &rho;vL/&mu;</td><td>match in models</td></tr>
+          <tr><td>Induced drag</td><td>C<sub>Di</sub> = C<sub>L</sub><sup>2</sup>/(&pi;eAR)</td><td>long wings win</td></tr>
+          <tr><td>Mach &amp; cone</td><td>M = v/a, sin &mu; = 1/M</td><td>shocks past M = 1</td></tr>
+        </table>
+      </div>
+
+      <div class="audit-head">Field Worksheet: Audit Your Own Design</div>
+      <div class="audit-box">
+        <div class="audit-item"><strong>1. Object, weight <em>W</em>, speed <em>v</em>:</strong><div></div></div>
+        <div class="audit-item"><strong>2. Air density &rho;, sound speed <em>a</em>, Mach <em>M</em>:</strong><div></div></div>
+        <div class="audit-item"><strong>3. Dynamic pressure <em>q</em> and Reynolds <em>Re</em>:</strong><div></div></div>
+        <div class="audit-item"><strong>4. Required <em>C</em><sub>L</sub> vs. stall margin (<em>C</em><sub>L,max</sub>):</strong><div></div></div>
+        <div class="audit-item"><strong>5. Larger drag term (<em>C</em><sub>D,0</sub> or <em>C</em><sub>Di</sub>) &amp; power <em>P</em>:</strong><div></div></div>
+        <div class="audit-item"><strong>6. Single best physical lever to improve:</strong><div></div></div>
+      </div>
+
+      <div class="rule-box">
+        <div class="rule-tag">Rule</div>
+        <p>Every aerodynamic design balances four constraints: density, speed, wake separation, and span. Compute <em>q</em>, <em>C</em><sub>L</sub>, <em>Re</em>, and <em>C</em><sub>Di</sub> on one sheet of paper before guessing.</p>
+      </div>
+
+      <div class="note"><b>Further Reading</b>Anderson, J. D., <em>Fundamentals of Aerodynamics</em>; Abbott &amp; von Doenhoff, <em>Theory of Wing Sections</em>; Hoerner, <em>Fluid-Dynamic Drag</em>; NASA Glenn Beginner&rsquo;s Guide.</div>
+    </div>
+  </div>
+</section>
+
+<script src="../progress.js"></script>
+</body>
+</html>

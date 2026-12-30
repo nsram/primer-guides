@@ -1,0 +1,685 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How Spacecraft Fly: Orbits, Rockets, and Survival in Space</title>
+<style>
+@page{size:7.2in 9.0in;margin:0}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:#ececeb;color:#1A1E1C;font-family:"EB Garamond",Georgia,"Liberation Serif","Times New Roman",serif;font-size:10pt;line-height:1.42;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+.guide-nav{position:sticky;top:0;z-index:100;background:rgba(249,248,242,.95);backdrop-filter:blur(6px);border-bottom:1px solid #c9cdc2;padding:10px 16px;margin-bottom:20px;font-family:Arial,"Helvetica Neue",sans-serif}
+.guide-nav-inner{max-width:7.2in;margin:0 auto;display:flex;align-items:center;justify-content:space-between}
+.guide-back{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border-radius:99px;background:#152520;color:#f9f8f2;text-decoration:none;font-size:13px;font-weight:600;letter-spacing:.02em}
+.guide-back:hover{background:#C43D1E}
+.guide-tag{font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#566059}
+.page{position:relative;background:#fff;width:7.2in;min-height:9.0in;margin:0 auto 20px;padding:0.52in 0.52in 0.50in;box-shadow:0 1px 10px rgba(0,0,0,.12);break-after:page;break-inside:avoid}
+.page:last-of-type{break-after:auto}
+.runhead{display:flex;justify-content:space-between;align-items:center;font-family:"Helvetica Neue",Arial,sans-serif;font-size:6.8pt;letter-spacing:.09em;text-transform:uppercase;color:#5C6460;border-bottom:0.5pt solid #C8CDC6;padding-bottom:5pt;margin-bottom:12pt}
+.title-bar{height:2.6pt;background:linear-gradient(90deg,#1E4D7B 0%,#3A7BBF 50%,#C43D1E 100%);margin-bottom:7pt}
+h1.primer-title{margin:0;font-weight:400;font-size:24pt;line-height:1.15;color:#1A1E1C}
+h1.primer-title em{font-style:italic}
+.primer-sub{margin:3pt 0 0;font-style:italic;font-size:10.8pt;color:#5C6460}
+.title-rule{height:0.6pt;background:#C8CDC6;margin:8pt 0 11pt}
+.cols{display:grid;grid-template-columns:1fr 1fr;column-gap:0.34in;position:relative}
+.cols::after{content:"";position:absolute;top:0;bottom:0;left:50%;width:0.5pt;background:#C8CDC6;transform:translateX(-0.25pt)}
+.col{min-width:0}
+.dropcap::first-letter{float:left;font-size:34pt;line-height:0.82;padding-right:5pt;padding-top:3pt;font-weight:400;color:#1A1E1C}
+p{margin:0 0 6pt;text-align:justify;hyphens:auto}
+.sec-label{font-family:"Helvetica Neue",Arial,sans-serif;font-size:6.8pt;letter-spacing:.12em;text-transform:uppercase;color:#5C6460;margin:8pt 0 2pt}
+.col > .sec-label:first-child{margin-top:0}
+h2.sec-head{margin:0 0 5pt;font-size:11.4pt;line-height:1.18;font-weight:700;color:#1A1E1C;text-align:left}
+.fig{margin:6pt 0 7pt;text-align:center}
+.fig svg{width:100%;height:auto;display:block}
+.rule-box{background:#F7F6F1;border:0.6pt solid #C8CDC6;border-left:2.2pt solid #C43D1E;padding:6pt 8pt;margin:6pt 0 7pt}
+.rule-tag{font-family:"Helvetica Neue",Arial,sans-serif;font-size:6.4pt;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#C43D1E;margin-bottom:2pt}
+.rule-box p{margin:0;font-style:italic;font-size:9.1pt;line-height:1.34;text-align:left}
+.eq-box{background:#F7F6F1;border:0.6pt solid #C8CDC6;border-left:2.2pt solid #1E4D7B;padding:6pt 8pt;margin:7pt 0}
+.eq-box .rule-tag{color:#1E4D7B}
+.note{border-top:0.5pt solid #C8CDC6;padding-top:4pt;margin-top:8pt;font-size:7.8pt;line-height:1.32;color:#5C6460;text-align:left}
+.note b{font-family:"Helvetica Neue",Arial,sans-serif;font-size:6.2pt;letter-spacing:.1em;text-transform:uppercase;margin-right:4pt;color:#5C6460}
+.eq-table{width:100%;border-collapse:collapse;font-family:"Helvetica Neue",Arial,sans-serif;font-size:6.8pt;margin-top:3pt}
+.eq-table td{padding:2.5pt 4pt 2.5pt 0;vertical-align:top}
+.eq-table td:first-child{font-weight:700;white-space:nowrap}
+.eq-table td:nth-child(2){font-family:"EB Garamond",Georgia,serif;font-style:italic;font-size:8.6pt;white-space:nowrap}
+.eq-table td:last-child{color:#5C6460}
+.audit-box{background:#F7F6F1;border:0.6pt solid #C8CDC6;border-left:2.2pt solid #3A7BBF;padding:7pt 8pt;margin:7pt 0}
+.audit-box .rule-tag{color:#1E4D7B}
+.audit-line{display:flex;align-items:flex-end;gap:5pt;margin:7pt 0;font-size:8.8pt}
+.audit-line span{flex:1;border-bottom:0.6pt solid #777;min-height:11pt}
+@media (max-width:720px){
+  .page{width:100%;min-height:auto;padding:22px 18px;margin-bottom:14px}
+  .cols{grid-template-columns:1fr;row-gap:16px}
+  .cols::after{display:none}
+}
+@media print{
+  body{background:#fff}
+  .guide-nav{display:none!important}
+  .page{margin:0;box-shadow:none;width:7.2in;height:9.0in;overflow:hidden}
+}
+@media screen{
+  .guide-nav .guide-nav-inner{max-width:1100px;flex-wrap:wrap;justify-content:flex-start;gap:8px 16px}
+  .guide-nav .guide-back,.guide-nav .guide-tag{flex:0 0 auto;white-space:nowrap}
+  .guide-nav .pg-guide{min-width:0;max-width:100%;gap:6px 8px}
+  body .pg-page-controls{width:7.2in;max-width:100%}
+}
+@media screen and (max-width:1000px){
+  .guide-nav .guide-tag{display:none}
+}
+@media screen and (max-width:720px){
+  .guide-nav{padding:8px 12px}
+  .guide-nav .guide-nav-inner{gap:6px 10px}
+  .guide-nav .pg-guide{flex:1 1 100%;margin-left:0;justify-content:flex-start;font-size:12px}
+}
+</style>
+</head>
+<body>
+<nav class="guide-nav" aria-label="Guide navigation">
+  <div class="guide-nav-inner">
+    <a class="guide-back" href="../">&larr; All Field Guides</a>
+    <span class="guide-tag">Engineering &middot; 8 Pages</span>
+  </div>
+</nav>
+
+<!-- ==================== PAGE 1 ==================== -->
+<section class="page" data-page="1">
+  <div class="title-bar"></div>
+  <h1 class="primer-title">How <em>Spacecraft</em> Fly</h1>
+  <div class="primer-sub">Orbits, rockets, and survival from the launch pad to deep space</div>
+  <div class="title-rule"></div>
+  <div class="cols">
+    <div class="col">
+      <p class="dropcap">An astronaut aboard the International Space Station releases a steel wrench 400 kilometers above Earth. The wrench hovers beside her helmet without dropping an inch. Most observers assume she has escaped Earth&rsquo;s pull. Yet gravity at 400 kilometers still pulls on a 70-kilogram body with 609 newtons of force, equal to 88.5 percent of its sea-level weight of 687 newtons.</p>
+      <p>Spaceflight begins with two unforgiving realities. Reaching orbit demands staggering sideways speed, and once a vehicle leaves the pad, nobody can walk outside with a spare part.</p>
+      <p>Every launch vehicle, communications satellite, Mars rover, and reentry capsule obeys the same compact set of physical laws. Once you learn to budget velocity, mass ratio, watts, and light-time delay, space engineering stops looking like magic.</p>
+
+      <div class="sec-label">Section 01</div>
+      <h2 class="sec-head">Why Do Astronauts Float When Gravity Is Still 89 Percent Strong?</h2>
+      <p>At 400 kilometers altitude, Earth&rsquo;s gravitational acceleration is <em>g</em>&nbsp;=&nbsp;&mu;/(<em>R</em><sub>E</sub>&nbsp;+&nbsp;<em>h</em>)&sup2;&nbsp;=&nbsp;8.69&nbsp;m/s&sup2;, down only slightly from 9.82&nbsp;m/s&sup2; on the ground. A rocket fired straight up to 400 kilometers stops at the top and plunges straight back into the ocean. Height alone never buys an orbit.</p>
+      <p>The station stays aloft by racing sideways at <em>v</em>&nbsp;=&nbsp;&radic;(&mu;/<em>r</em>)&nbsp;=&nbsp;7.67&nbsp;km/s, or 27,620 kilometers per hour. In one second, the station travels 7,670 meters forward while gravity pulls the hull 4.35 meters downward. Over that same 7,670 meters, Earth&rsquo;s curved surface drops away by exactly 4.35 meters. Astronaut, wrench, and hull fall together around the planet, completing one lap every 92.4 minutes.</p>
+    </div>
+    <div class="col">
+      <div class="fig">
+        <svg viewBox="0 0 280 105" xmlns="http://www.w3.org/2000/svg" font-family="Arial,Helvetica,sans-serif">
+          <text x="0" y="11" font-size="8.2" font-weight="700" fill="#1A1E1C">Sideways speed at 400 km altitude (g = 8.69 m/s&sup2;)</text>
+          <path d="M 6,96 Q 140,56 274,96 L 274,104 L 6,104 Z" fill="#E7EEF5"/>
+          <path d="M 6,96 Q 140,56 274,96" fill="none" stroke="#1E4D7B" stroke-width="1.6"/>
+          <text x="140" y="96" font-size="7.6" font-weight="700" fill="#1E4D7B" text-anchor="middle">Earth (R_E = 6,371 km)</text>
+          <circle cx="52" cy="48" r="2.6" fill="#1A1E1C"/>
+          <!-- Suborbital -->
+          <path d="M 52,48 Q 102,48 128,80" fill="none" stroke="#C43D1E" stroke-width="1.2" stroke-dasharray="3,2"/>
+          <text x="92" y="70" font-size="7.2" fill="#C43D1E" text-anchor="end">4.0 km/s: crashes</text>
+          <!-- Circular LEO -->
+          <path d="M 52,48 Q 158,34 268,62" fill="none" stroke="#1E4D7B" stroke-width="1.9"/>
+          <polygon points="268,62 261,58 262,64" fill="#1E4D7B"/>
+          <text x="155" y="39" font-size="7.5" font-weight="700" fill="#1E4D7B">7.67 km/s: circular LEO</text>
+          <text x="135" y="64" font-size="6.8" fill="#5C6460">7,670 m forward, 4.35 m drop / s</text>
+          <!-- Escape -->
+          <path d="M 52,48 Q 150,24 264,20" fill="none" stroke="#D97724" stroke-width="1.4"/>
+          <polygon points="264,20 257,17 257,23" fill="#D97724"/>
+          <text x="115" y="21" font-size="7.2" fill="#D97724">10.85 km/s: escapes Earth</text>
+        </svg>
+      </div>
+      <div class="rule-box">
+        <div class="rule-tag">Rule</div>
+        <p>Space is nearby, yet orbit is a speed. To stay in low Earth orbit, match Earth&rsquo;s curve at 7.67&nbsp;km/s sideways.</p>
+      </div>
+
+      <div class="sec-label">Section 02</div>
+      <h2 class="sec-head">Why Must Nine-Tenths of a Rocket Be Propellant?</h2>
+      <p>Suppose you want to place a 1,000-kilogram satellite into low Earth orbit. Fighting gravity and air drag during ascent adds roughly 1.6&nbsp;km/s on top of orbital speed, so the launch vehicle must supply a total velocity change of &Delta;<em>v</em>&nbsp;=&nbsp;9.3&nbsp;km/s.</p>
+      <p>A rocket carries every gram of reaction mass it throws backward. Extra propellant adds weight, which demands even more propellant to lift that extra fuel off the pad. Konstantin Tsiolkovsky derived the exact penalty in 1903: &Delta;<em>v</em>&nbsp;=&nbsp;<em>v</em><sub>e</sub>&nbsp;ln(<em>m</em><sub>0</sub>/<em>m</em><sub>f</sub>), where <em>v</em><sub>e</sub>&nbsp;=&nbsp;<em>I</em><sub>sp</sub><em>g</em><sub>0</sub> is exhaust speed, <em>m</em><sub>0</sub> is fueled liftoff mass, and <em>m</em><sub>f</sub> is empty final mass.</p>
+      <p>A strong kerosene-oxygen engine delivers specific impulse <em>I</em><sub>sp</sub>&nbsp;=&nbsp;310&nbsp;s, giving <em>v</em><sub>e</sub>&nbsp;=&nbsp;3.04&nbsp;km/s. Plugging &Delta;<em>v</em>&nbsp;=&nbsp;9.3&nbsp;km/s into the exponential yields <em>m</em><sub>0</sub>/<em>m</em><sub>f</sub>&nbsp;=&nbsp;<em>e</em><sup>9.3/3.04</sup>&nbsp;=&nbsp;21.3. Propellant must make up 95.3 percent of the entire rocket, leaving only 4.7 percent for tanks, engines, and payload combined.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== PAGE 2 ==================== -->
+<section class="page" data-page="2">
+  <div class="runhead"><span>How Spacecraft Fly: Orbits, Rockets, and Survival in Space</span><span>2</span></div>
+  <div class="cols">
+    <div class="col">
+      <div class="fig">
+        <svg viewBox="0 0 280 128" xmlns="http://www.w3.org/2000/svg" font-family="Arial,Helvetica,sans-serif">
+          <text x="0" y="10" font-size="8.2" font-weight="700" fill="#1A1E1C">Tsiolkovsky mass ratio m0/mf vs. required &Delta;v</text>
+          <text x="28" y="23" font-size="7.2" fill="#1A1E1C" text-anchor="middle">m0/mf</text>
+          <!-- Grid -->
+          <line x1="28" y1="30" x2="262" y2="30" stroke="#C8CDC6" stroke-width="0.6"/>
+          <line x1="28" y1="43" x2="262" y2="43" stroke="#C8CDC6" stroke-width="0.6"/>
+          <line x1="28" y1="56" x2="262" y2="56" stroke="#C8CDC6" stroke-width="0.6"/>
+          <line x1="28" y1="69" x2="262" y2="69" stroke="#C8CDC6" stroke-width="0.6"/>
+          <line x1="28" y1="82" x2="262" y2="82" stroke="#C8CDC6" stroke-width="0.6"/>
+          <!-- Y labels -->
+          <text x="24" y="33" font-size="6.8" text-anchor="end" fill="#5C6460">25</text>
+          <text x="24" y="46" font-size="6.8" text-anchor="end" fill="#5C6460">20</text>
+          <text x="24" y="59" font-size="6.8" text-anchor="end" fill="#5C6460">15</text>
+          <text x="24" y="72" font-size="6.8" text-anchor="end" fill="#5C6460">10</text>
+          <text x="24" y="85" font-size="6.8" text-anchor="end" fill="#5C6460">5</text>
+          <!-- Axes -->
+          <line x1="28" y1="95" x2="270" y2="95" stroke="#1A1E1C" stroke-width="0.9"/>
+          <line x1="28" y1="95" x2="28" y2="26" stroke="#1A1E1C" stroke-width="0.9"/>
+          <!-- X ticks -->
+          <text x="28" y="104" font-size="6.8" text-anchor="middle" fill="#5C6460">0</text>
+          <text x="74" y="104" font-size="6.8" text-anchor="middle" fill="#5C6460">2</text>
+          <text x="120" y="104" font-size="6.8" text-anchor="middle" fill="#5C6460">4</text>
+          <text x="166" y="104" font-size="6.8" text-anchor="middle" fill="#5C6460">6</text>
+          <text x="212" y="104" font-size="6.8" text-anchor="middle" fill="#5C6460">8</text>
+          <text x="270" y="104" font-size="6.8" text-anchor="end" fill="#1A1E1C">&Delta;v (km/s)</text>
+          <!-- LEO vertical -->
+          <line x1="242" y1="95" x2="242" y2="28" stroke="#5C6460" stroke-width="0.8" stroke-dasharray="3,2"/>
+          <text x="238" y="34" font-size="6.8" fill="#5C6460" text-anchor="end">LEO 9.3 km/s</text>
+          <!-- RP-1 curve -->
+          <path d="M 28,92 Q 130,86 166,76 T 242,40" fill="none" stroke="#C43D1E" stroke-width="1.8"/>
+          <circle cx="242" cy="40" r="2.8" fill="#C43D1E"/>
+          <text x="236" y="42" font-size="7.2" font-weight="700" fill="#C43D1E" text-anchor="end">RP-1 (310 s): 21.3</text>
+          <!-- LH2 curve -->
+          <path d="M 28,92 Q 130,89 166,85 T 242,74 L 258,70" fill="none" stroke="#1E4D7B" stroke-width="1.8"/>
+          <circle cx="242" cy="74" r="2.8" fill="#1E4D7B"/>
+          <text x="238" y="88" font-size="7.2" font-weight="700" fill="#1E4D7B" text-anchor="end">LH2 (450 s): 8.2</text>
+          <!-- 100t bar -->
+          <rect x="28" y="110" width="208" height="10" fill="#D9532F" stroke="#1A1E1C" stroke-width="0.6"/>
+          <rect x="236" y="110" width="14" height="10" fill="#E2E2E2" stroke="#1A1E1C" stroke-width="0.6"/>
+          <rect x="250" y="110" width="9" height="10" fill="#1E4D7B" stroke="#1A1E1C" stroke-width="0.6"/>
+          <text x="132" y="117.5" font-size="6.8" font-weight="700" fill="#fff" text-anchor="middle">Propellant: 90 t (6 t tanks, 4 t payload)</text>
+        </svg>
+      </div>
+      <div class="rule-box">
+        <div class="rule-tag">Rule</div>
+        <p>Every extra kilogram placed on top of a rocket multiplies into ten to twenty kilograms of propellant on the launch pad.</p>
+      </div>
+      <div class="note"><b>Propulsion</b>K. E. Tsiolkovsky, <em>Exploration of Cosmic Space by Means of Reaction Devices</em> (1903); G. P. Sutton &amp; O. Biblarz, <em>Rocket Propulsion Elements</em>, 9th ed. (Wiley, 2017).</div>
+
+      <div class="sec-label">Section 03</div>
+      <h2 class="sec-head">How Does a Widening Nozzle Speed Up Exhaust Gas?</h2>
+      <p>Pinch a garden hose and water shoots out faster. A rocket engine appears to violate that everyday intuition. Past its narrow waist, the metal bell flares wide open, yet exhaust gas accelerates from 1.1&nbsp;km/s at the waist to more than 3.1&nbsp;km/s at the exit rim.</p>
+      <p>Water is nearly incompressible, so squeezing its pipe forces faster flow. Hot combustion gas at 3,400 kelvin is highly compressible. Inside the combustion chamber, gas moves slowly at subsonic speed, so narrowing the wall accelerates the stream until the gas hits the local speed of sound, Mach 1, right at the throat.</p>
+      <p>Once gas passes Mach 1, expansion drops its density faster than the area grows. Widening the bell converts internal thermal pressure into directed kinetic energy, driving exhaust past Mach 3.5. Because chamber gas runs twice as hot as steel&rsquo;s 1,700-kelvin melting point, engineers pump cryogenic fuel through microscopic channels milled inside the nozzle walls before burning that fuel in the chamber.</p>
+    </div>
+    <div class="col">
+      <div class="fig">
+        <svg viewBox="0 0 280 105" xmlns="http://www.w3.org/2000/svg" font-family="Arial,Helvetica,sans-serif">
+          <defs>
+            <linearGradient id="nozTop" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#D9532F"/><stop offset="100%" stop-color="#E5A93B"/></linearGradient>
+            <linearGradient id="nozBot" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#E5A93B"/><stop offset="100%" stop-color="#E7EEF5"/></linearGradient>
+          </defs>
+          <text x="0" y="10" font-size="8.2" font-weight="700" fill="#1A1E1C">de Laval nozzle: thermal pressure turns into exhaust speed</text>
+          <!-- Thrust arrow -->
+          <line x1="22" y1="88" x2="22" y2="28" stroke="#C43D1E" stroke-width="2.2"/>
+          <polygon points="22,22 18,30 26,30" fill="#C43D1E"/>
+          <text x="22" y="19" font-size="7.6" font-weight="700" fill="#C43D1E" text-anchor="middle">Thrust</text>
+          <!-- Nozzle -->
+          <polygon points="64,20 128,20 108,48 84,48" fill="url(#nozTop)" stroke="#1A1E1C" stroke-width="1.3"/>
+          <polygon points="84,48 108,48 142,92 50,92" fill="url(#nozBot)" stroke="#1A1E1C" stroke-width="1.3"/>
+          <!-- Flow arrows -->
+          <line x1="82" y1="68" x2="72" y2="100" stroke="#1E4D7B" stroke-width="1.4"/>
+          <line x1="96" y1="64" x2="96" y2="102" stroke="#1E4D7B" stroke-width="1.4"/>
+          <line x1="110" y1="68" x2="120" y2="100" stroke="#1E4D7B" stroke-width="1.4"/>
+          <!-- Labels -->
+          <text x="150" y="29" font-size="7.6" font-weight="700" fill="#C43D1E">Chamber (M &lt; 1)</text>
+          <text x="150" y="39" font-size="7.0" fill="#5C6460">3,400 K, high pressure, slow</text>
+          <line x1="110" y1="48" x2="146" y2="48" stroke="#1A1E1C" stroke-width="0.7" stroke-dasharray="2,2"/>
+          <text x="150" y="51" font-size="7.6" font-weight="700" fill="#1A1E1C">Throat (M = 1)</text>
+          <text x="150" y="61" font-size="7.0" fill="#5C6460">Sonic speed (&approx; 1.1 km/s)</text>
+          <text x="150" y="79" font-size="7.6" font-weight="700" fill="#1E4D7B">Diverging bell (M &gt; 3.5)</text>
+          <text x="150" y="89" font-size="7.0" fill="#5C6460">Cooler, thin, 3.1+ km/s exit</text>
+        </svg>
+      </div>
+      <div class="rule-box">
+        <div class="rule-tag">Rule</div>
+        <p>Thrust equals mass flow rate times exhaust speed. Squeeze hot gas to Mach 1 at the throat, then flare the bell to push it supersonic.</p>
+      </div>
+
+      <div class="sec-label">Section 04</div>
+      <h2 class="sec-head">Why Does Dropping Empty Tanks Beat Building a Bigger Rocket?</h2>
+      <p>Suppose your best metal tanks and engines weigh 8 percent of each fueled stage, and your engines achieve <em>v</em><sub>e</sub>&nbsp;=&nbsp;3.1&nbsp;km/s. A single-stage rocket trying to reach &Delta;<em>v</em>&nbsp;=&nbsp;9.3&nbsp;km/s needs a final mass fraction <em>m</em><sub>f</sub>/<em>m</em><sub>0</sub>&nbsp;=&nbsp;<em>e</em><sup>&minus;9.3/3.1</sup>&nbsp;=&nbsp;4.98 percent. Because the empty tanks alone weigh 8.0 percent of liftoff mass, the rocket runs dry at 7.83&nbsp;km/s with zero payload aboard. Making the single rocket ten times larger fixes nothing.</p>
+      <p>Splitting that same 100-tonne vehicle into two stages solves the arithmetic. Each stage supplies half the required velocity, &Delta;<em>v</em>&nbsp;=&nbsp;4.65&nbsp;km/s, cutting each stage&rsquo;s mass ratio to <em>e</em><sup>4.65/3.1</sup>&nbsp;=&nbsp;4.48. Dropping the empty first stage mid-flight stops the upper engine from accelerating dead aluminum. With the exact same 8 percent tank technology, a two-stage rocket delivers 2.42 tonnes of payload to orbit.</p>
+      <p>Staging also lets engineers reuse the most expensive hardware. Reserving roughly 8 to 10 percent of first-stage propellant for a flip and propulsive landing trims maximum payload by 25 to 35 percent. Propellant represents less than 1 percent of launch cost, whereas engines and airframe exceed 70 percent. Trading a slice of payload capacity to recover the booster turns a single-use machine into a reusable fleet.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== PAGE 3 ==================== -->
+<section class="page" data-page="3">
+  <div class="runhead"><span>How Spacecraft Fly: Orbits, Rockets, and Survival in Space</span><span>3</span></div>
+  <div class="cols">
+    <div class="col">
+      <div class="fig">
+        <svg viewBox="0 0 280 105" xmlns="http://www.w3.org/2000/svg" font-family="Arial,Helvetica,sans-serif">
+          <text x="0" y="10" font-size="8.2" font-weight="700" fill="#1A1E1C">Velocity gained (ve = 3.1 km/s, 8% structural mass)</text>
+          <line x1="28" y1="88" x2="270" y2="88" stroke="#1A1E1C" stroke-width="0.9"/>
+          <line x1="28" y1="88" x2="28" y2="18" stroke="#1A1E1C" stroke-width="0.9"/>
+          <text x="270" y="99" font-size="7.0" text-anchor="end" fill="#1A1E1C">Burn time</text>
+          <text x="25" y="24" font-size="7.0" text-anchor="end" fill="#1A1E1C">&Delta;v</text>
+          <!-- Orbit target -->
+          <line x1="28" y1="26" x2="262" y2="26" stroke="#1E4D7B" stroke-width="0.9" stroke-dasharray="3,2"/>
+          <text x="34" y="23" font-size="7.0" font-weight="700" fill="#1E4D7B">Orbit target: 9.3 km/s</text>
+          <!-- 1-stage stalls at 7.83 -->
+          <path d="M 28,88 Q 100,60 158,38 L 258,38" fill="none" stroke="#C43D1E" stroke-width="1.4" stroke-dasharray="4,2"/>
+          <text x="168" y="54" font-size="7.0" fill="#C43D1E">1 stage: stalls at 7.83 km/s</text>
+          <!-- 2-stage reaches 9.3 -->
+          <path d="M 28,88 Q 85,72 124,58" fill="none" stroke="#1E4D7B" stroke-width="1.8"/>
+          <circle cx="124" cy="58" r="3.4" fill="#fff" stroke="#C43D1E" stroke-width="1.5"/>
+          <path d="M 127,57 Q 190,42 248,26" fill="none" stroke="#1E4D7B" stroke-width="1.8"/>
+          <circle cx="248" cy="26" r="2.8" fill="#1E4D7B"/>
+          <text x="118" y="70" font-size="7.0" font-weight="700" fill="#C43D1E">Drop empty Stage 1</text>
+          <text x="262" y="21" font-size="7.0" font-weight="700" fill="#1E4D7B" text-anchor="end">2 stages: 2.42 t payload</text>
+        </svg>
+      </div>
+      <div class="rule-box">
+        <div class="rule-tag">Rule</div>
+        <p>Shed empty tanks mid-flight so upper engines accelerate payload alone. Trade a slice of first-stage fuel to fly the booster again.</p>
+      </div>
+      <div class="note"><b>Launch Vehicles</b>J. R. Wertz, D. F. Everett &amp; J. J. Puschell, <em>Space Mission Engineering: The New SMAD</em> (Microcosm Press, 2011).</div>
+
+      <div class="sec-label">Section 05</div>
+      <h2 class="sec-head">Why Does Speeding Up in Orbit Make You Move Slower?</h2>
+      <p>A communications satellite circles Earth at 200 kilometers altitude moving at 7.79&nbsp;km/s. Flight controllers want the satellite up in geostationary orbit at 35,786 kilometers, where one orbit takes 23.93 hours and keeps the dish parked over one spot on the equator.</p>
+      <p>The crew fires the engine forward, adding &Delta;<em>v</em><sub>1</sub>&nbsp;=&nbsp;2.46&nbsp;km/s and boosting speed to 10.25&nbsp;km/s. That burst stretches the circle into an elongated transfer ellipse. As the satellite coasts outward for 5.26 hours, Earth&rsquo;s gravity drains its speed down to 1.60&nbsp;km/s at the top. A second forward burn of &Delta;<em>v</em><sub>2</sub>&nbsp;=&nbsp;1.48&nbsp;km/s circularizes the path.</p>
+      <p>Look at the paradox. The spacecraft burned &Delta;<em>v</em>&nbsp;=&nbsp;3.93&nbsp;km/s strictly forward, yet its final geostationary speed is just 3.07&nbsp;km/s, less than half its starting pace. Climbing out of Earth&rsquo;s gravity well converts kinetic energy into gravitational potential energy. By the vis-viva equation <em>v</em>&nbsp;=&nbsp;&radic;(&mu;(2/<em>r</em>&nbsp;&minus;&nbsp;1/<em>a</em>)), higher circular orbits always travel slower. Walter Hohmann proved in 1925 that this two-burn half-ellipse uses the least fuel between two coplanar circles.</p>
+    </div>
+    <div class="col">
+      <div class="fig">
+        <svg viewBox="0 0 280 120" xmlns="http://www.w3.org/2000/svg" font-family="Arial,Helvetica,sans-serif">
+          <text x="0" y="10" font-size="8.2" font-weight="700" fill="#1A1E1C">Hohmann transfer: 200 km LEO to 35,786 km GEO</text>
+          <circle cx="140" cy="60" r="44" fill="none" stroke="#1E4D7B" stroke-width="1.2"/>
+          <circle cx="140" cy="60" r="16" fill="none" stroke="#3A7BBF" stroke-width="1.2"/>
+          <circle cx="140" cy="60" r="10.5" fill="#E7EEF5" stroke="#1E4D7B" stroke-width="0.9"/>
+          <text x="140" y="62.5" font-size="6.4" font-weight="700" fill="#1E4D7B" text-anchor="middle">Earth</text>
+          <!-- Hohmann half-ellipse from (124,60) to (184,60) -->
+          <path d="M 124,60 A 30,26 0 0,1 184,60" fill="none" stroke="#C43D1E" stroke-width="1.9"/>
+          <circle cx="124" cy="60" r="3" fill="#C43D1E"/>
+          <circle cx="184" cy="60" r="3" fill="#C43D1E"/>
+          <line x1="88" y1="53" x2="121" y2="59" stroke="#C43D1E" stroke-width="0.8"/>
+          <text x="85" y="51" font-size="7.2" font-weight="700" fill="#C43D1E" text-anchor="end">Burn 1: +2.46 km/s</text>
+          <text x="85" y="61" font-size="6.8" fill="#5C6460" text-anchor="end">LEO 7.79 &rarr; 10.25 km/s</text>
+          <line x1="187" y1="59" x2="195" y2="53" stroke="#C43D1E" stroke-width="0.8"/>
+          <text x="197" y="51" font-size="7.2" font-weight="700" fill="#C43D1E">Burn 2: +1.48 km/s</text>
+          <text x="197" y="61" font-size="6.8" fill="#5C6460">1.60 &rarr; GEO 3.07 km/s</text>
+          <text x="140" y="115" font-size="7.2" fill="#1E4D7B" text-anchor="middle">5.26 h coast, total &Delta;v = 3.93 km/s</text>
+        </svg>
+      </div>
+      <div class="rule-box">
+        <div class="rule-tag">Rule</div>
+        <p>In orbit, forward thrust raises your opposite altitude and slows your final speed. To catch a spacecraft ahead of you, brake first to drop into a faster lower lane.</p>
+      </div>
+
+      <div class="sec-label">Section 06</div>
+      <h2 class="sec-head">Why Do You Burn Fastest at the Bottom of a Gravity Well?</h2>
+      <p>A 1,000-kilogram interplanetary probe carries enough hydrazine for a single &Delta;<em>v</em>&nbsp;=&nbsp;1.0&nbsp;km/s engine burn. Mission planners must decide whether to fire while coasting slowly in deep space at 1.0&nbsp;km/s or while whipping past Earth at 10.0&nbsp;km/s.</p>
+      <p>Kinetic energy scales with velocity squared, <em>E</em><sub>k</sub>&nbsp;=&nbsp;&frac12;<em>mv</em>&sup2;. Firing at 1.0&nbsp;km/s raises speed to 2.0&nbsp;km/s, lifting kinetic energy from 0.50 gigajoules to 2.00 gigajoules, a gain of 1.50 gigajoules. Firing the exact same fuel at 10.0&nbsp;km/s raises speed to 11.0&nbsp;km/s, lifting kinetic energy from 50.0 gigajoules to 60.5 gigajoules, a gain of 10.50 gigajoules.</p>
+      <p>The identical propellant tank delivers seven times more mechanical energy at periapsis. Hermann Oberth explained why in 1923. Mechanical work equals force times distance. An engine firing while moving ten times faster pushes through ten times as many meters every second, leaving the exhaust behind with less wasted kinetic energy. That is why lunar and Mars departures fire deeply inside low Earth orbit.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== PAGE 4 ==================== -->
+<section class="page" data-page="4">
+  <div class="runhead"><span>How Spacecraft Fly: Orbits, Rockets, and Survival in Space</span><span>4</span></div>
+  <div class="cols">
+    <div class="col">
+      <div class="fig">
+        <svg viewBox="0 0 280 96" xmlns="http://www.w3.org/2000/svg" font-family="Arial,Helvetica,sans-serif">
+          <text x="0" y="10" font-size="8.2" font-weight="700" fill="#1A1E1C">Oberth gain for identical &Delta;v = 1.0 km/s on 1,000 kg craft</text>
+          <text x="72" y="31" font-size="7.6" text-anchor="end" fill="#1A1E1C">v0 = 1.0 km/s</text>
+          <rect x="78" y="21" width="23" height="13" fill="#3A7BBF"/>
+          <text x="106" y="31" font-size="7.8" font-weight="700" fill="#1E4D7B">1.50 GJ</text>
+          <text x="72" y="53" font-size="7.6" text-anchor="end" fill="#1A1E1C">v0 = 5.0 km/s</text>
+          <rect x="78" y="43" width="84" height="13" fill="#D97724"/>
+          <text x="167" y="53" font-size="7.8" font-weight="700" fill="#D97724">5.50 GJ</text>
+          <text x="72" y="75" font-size="7.6" text-anchor="end" fill="#1A1E1C">v0 = 10.0 km/s</text>
+          <rect x="78" y="65" width="160" height="13" fill="#C43D1E"/>
+          <text x="243" y="75" font-size="7.8" font-weight="700" fill="#C43D1E">10.5 GJ</text>
+          <line x1="78" y1="18" x2="78" y2="83" stroke="#1A1E1C" stroke-width="0.9"/>
+          <text x="78" y="93" font-size="6.8" fill="#5C6460">Same propellant mass; 7&times; more orbital energy gained at high speed</text>
+        </svg>
+      </div>
+      <div class="rule-box">
+        <div class="rule-tag">Rule</div>
+        <p>Fire major escape burns at the lowest, fastest point of your orbit, where every kilogram of propellant buys the largest jump in orbital energy.</p>
+      </div>
+      <div class="note"><b>Orbital Mechanics</b>W. Hohmann, <em>Die Erreichbarkeit der Himmelsk&ouml;rper</em> (1925); H. Oberth, <em>Die Rakete zu den Planetenr&auml;umen</em> (1923); R. R. Bate, D. D. Mueller &amp; J. E. White, <em>Fundamentals of Astrodynamics</em> (Dover, 1971).</div>
+
+      <div class="sec-label">Section 07</div>
+      <h2 class="sec-head">Why Is Keeping Cool in Vacuum Harder Than Keeping Warm?</h2>
+      <p>On Earth, cool air brushes across a laptop and carries waste heat away by convection. In orbit, vacuum eliminates air completely. Every watt generated by flight computers plus every watt of absorbed sunlight must leave strictly as invisible infrared waves obeying the Stefan-Boltzmann law, <em>P</em>&nbsp;=&nbsp;&varepsilon;&sigma;<em>AT</em><sup>4</sup>.</p>
+      <p>Sunlight near Earth strikes every sunlit square meter with 1,361 watts. An insulated dark metal plate facing the Sun climbs to 394 kelvin, or +121&nbsp;&deg;C, before outgoing radiation balances incoming light. Forty-five minutes later, Earth eclipses the Sun and the same hull plunges toward &minus;150&nbsp;&deg;C facing 2.7-kelvin deep space.</p>
+      <p>Engineers manage that 270-degree swing with two tools. Gold or silver multi-layer insulation blankets stack 15 to 25 thin reflective sheets separated by spacers, trapping internal warmth like a nested vacuum flask. Dedicated white radiator panels face away from the Sun with high infrared emissivity near 0.85, requiring 2.56 square meters of panel to reject each kilowatt at 300 kelvin.</p>
+    </div>
+    <div class="col">
+      <div class="fig">
+        <svg viewBox="0 0 280 96" xmlns="http://www.w3.org/2000/svg" font-family="Arial,Helvetica,sans-serif">
+          <defs>
+            <linearGradient id="vacHull" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#D9532F"/><stop offset="100%" stop-color="#E7EEF5"/></linearGradient>
+          </defs>
+          <text x="0" y="10" font-size="8.2" font-weight="700" fill="#1A1E1C">Vacuum thermal balance: radiation is the only exit</text>
+          <circle cx="24" cy="54" r="18" fill="#F5E9C9" stroke="#D97724" stroke-width="1.3"/>
+          <text x="24" y="57" font-size="7.8" font-weight="700" fill="#D97724" text-anchor="middle">Sun</text>
+          <!-- Rays -->
+          <line x1="45" y1="42" x2="96" y2="42" stroke="#D97724" stroke-width="1.4"/>
+          <line x1="45" y1="54" x2="96" y2="54" stroke="#D97724" stroke-width="1.4"/>
+          <line x1="45" y1="66" x2="96" y2="66" stroke="#D97724" stroke-width="1.4"/>
+          <text x="70" y="37" font-size="7.2" font-weight="700" fill="#D97724" text-anchor="middle">1,361 W/m&sup2;</text>
+          <!-- Hull -->
+          <rect x="102" y="32" width="66" height="44" fill="url(#vacHull)" stroke="#1A1E1C" stroke-width="1.2"/>
+          <line x1="135" y1="32" x2="135" y2="76" stroke="#1A1E1C" stroke-width="0.8" stroke-dasharray="3,2"/>
+          <text x="131" y="28" font-size="7.5" font-weight="700" fill="#C43D1E" text-anchor="end">+121 &deg;C</text>
+          <text x="139" y="28" font-size="7.5" font-weight="700" fill="#1E4D7B">&minus;150 &deg;C</text>
+          <text x="135" y="88" font-size="6.8" fill="#5C6460" text-anchor="middle">MLI foil shields core</text>
+          <!-- IR waves -->
+          <path d="M 172,42 Q 184,36 196,42 T 216,42" fill="none" stroke="#1E4D7B" stroke-width="1.3"/>
+          <path d="M 172,54 Q 184,48 196,54 T 216,54" fill="none" stroke="#1E4D7B" stroke-width="1.3"/>
+          <path d="M 172,66 Q 184,60 196,66 T 216,66" fill="none" stroke="#1E4D7B" stroke-width="1.3"/>
+          <text x="222" y="48" font-size="7.4" font-weight="700" fill="#1E4D7B">IR radiator</text>
+          <text x="222" y="59" font-size="6.8" fill="#5C6460">2.56 m&sup2; / kW</text>
+          <text x="222" y="69" font-size="6.8" fill="#5C6460">to 2.7 K space</text>
+        </svg>
+      </div>
+      <div class="rule-box">
+        <div class="rule-tag">Rule</div>
+        <p>In vacuum, every watt generated inside a spacecraft must radiate away as infrared light. Size your radiators before you add electronics.</p>
+      </div>
+
+      <div class="sec-label">Section 08</div>
+      <h2 class="sec-head">Why Do Outer-Planet Probes Trade Solar Panels for Plutonium and Ion Beams?</h2>
+      <p>Sunlight spreads across a growing sphere of area 4&pi;<em>R</em>&sup2;, so solar power drops with the inverse square of distance from the Sun. Near Earth at 1.00 astronomical unit, sunlight delivers 1,361&nbsp;W/m&sup2;. At Mars, 1.52&nbsp;AU out, irradiance falls to 586&nbsp;W/m&sup2;. By Jupiter at 5.20&nbsp;AU, only 50.3&nbsp;W/m&sup2; remains, demanding 27 times more panel area for the same electricity. At Saturn, 9.58&nbsp;AU away, sunlight shrinks to 14.8&nbsp;W/m&sup2;.</p>
+      <p>Deep-space probes such as Voyager and Cassini carry radioisotope thermoelectric generators fueled by plutonium-238. Natural radioactive decay keeps the core hot for decades, converting steady heat directly into watts without sunlight.</p>
+      <p>Electricity can also drive propulsion. An electrostatic ion thruster accelerates xenon atoms to 30&nbsp;km/s, achieving <em>I</em><sub>sp</sub>&nbsp;=&nbsp;3,000&nbsp;s, roughly ten times chemical rockets. Its thrust is tiny, near 0.09 newtons, about the weight of a coin. Left running for 10,000 hours on a 1,000-kilogram probe, that whisper burns only 110 kilograms of xenon yet delivers &Delta;<em>v</em>&nbsp;=&nbsp;3.43&nbsp;km/s.</p>
+      <div class="fig">
+        <svg viewBox="0 0 280 96" xmlns="http://www.w3.org/2000/svg" font-family="Arial,Helvetica,sans-serif">
+          <text x="0" y="10" font-size="8.0" font-weight="700" fill="#1A1E1C">Solar irradiance S(R) = 1,361 / R_AU&sup2; across the solar system</text>
+          <text x="68" y="28" font-size="7.3" text-anchor="end" fill="#1A1E1C">Earth (1.00 AU)</text>
+          <rect x="74" y="19" width="166" height="11" fill="#D97724"/>
+          <text x="245" y="28" font-size="7.3" font-weight="700" fill="#D97724">1,361</text>
+          <text x="68" y="45" font-size="7.3" text-anchor="end" fill="#1A1E1C">Mars (1.52 AU)</text>
+          <rect x="74" y="36" width="71" height="11" fill="#E5A93B"/>
+          <text x="150" y="45" font-size="7.3" font-weight="700" fill="#333">586 W/m&sup2;</text>
+          <text x="68" y="62" font-size="7.3" text-anchor="end" fill="#1A1E1C">Jupiter (5.20 AU)</text>
+          <rect x="74" y="53" width="6.2" height="11" fill="#3A7BBF"/>
+          <text x="85" y="62" font-size="7.3" font-weight="700" fill="#1E4D7B">50.3 W/m&sup2; (3.7%)</text>
+          <text x="68" y="79" font-size="7.3" text-anchor="end" fill="#1A1E1C">Saturn (9.58 AU)</text>
+          <rect x="74" y="70" width="2.2" height="11" fill="#1E4D7B"/>
+          <text x="81" y="79" font-size="7.3" font-weight="700" fill="#1E4D7B">14.8 W/m&sup2; (1.1%)</text>
+          <line x1="74" y1="16" x2="74" y2="84" stroke="#1A1E1C" stroke-width="0.9"/>
+          <text x="4" y="93" font-size="6.7" fill="#5C6460">Ion thruster (Isp = 3,000 s): 0.09 N for 10,000 h = 3.43 km/s on 110 kg Xe</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== PAGE 5 ==================== -->
+<section class="page" data-page="5">
+  <div class="runhead"><span>How Spacecraft Fly: Orbits, Rockets, and Survival in Space</span><span>5</span></div>
+  <div class="cols">
+    <div class="col">
+      <div class="rule-box">
+        <div class="rule-tag">Rule</div>
+        <p>Beyond Mars, sunlight fades fast and mass budgets tighten. Pair patient low-thrust ion engines with steady power to multiply reach.</p>
+      </div>
+      <div class="note"><b>Power &amp; Propulsion</b>G. Kopp &amp; J. L. Lean, <em>Geophys. Res. Lett.</em> 38 (2011) establishing <em>S</em><sub>0</sub>&nbsp;=&nbsp;1,361&nbsp;W/m&sup2;; NASA JPL Dawn NSTAR ion thruster specifications.</div>
+
+      <div class="sec-label">Section 09</div>
+      <h2 class="sec-head">How Does a Spacecraft Turn With Nothing to Push Against?</h2>
+      <p>A space telescope must hold its mirror dead steady on a faint galaxy. A ground antenna must track a city below. Without air for rudders or ground for tires, a satellite seems trapped in whatever orientation it started in.</p>
+      <p>Conservation of angular momentum provides the lever. Imagine a 100-kilogram-meter-squared satellite carrying an internal flywheel whose moment of inertia is 0.05 kilogram-meter-squared. An electric motor spins that internal <strong>reaction wheel</strong> clockwise to 1,000 revolutions per minute. Because total angular momentum stays zero, <em>I</em><sub>craft</sub>&omega;<sub>craft</sub>&nbsp;=&nbsp;&minus;<em>I</em><sub>wheel</sub>&omega;<sub>wheel</sub>, the spacecraft body turns smoothly counterclockwise at 3.00 degrees per second, completing a 90-degree slew in 30.0 seconds with zero propellant spent.</p>
+      <p>Star trackers photograph the sky and match star triangles to an onboard catalog, fixing orientation to arcsecond precision. Hubble holds aim within 0.007 arcseconds, equal to the width of a dime seen from 500 kilometers away. Because solar light pressure gradually spins wheels toward their speed limit, small thrusters or magnetic torque rods fire periodically to dump stored momentum.</p>
+      <div class="fig">
+        <svg viewBox="0 0 280 96" xmlns="http://www.w3.org/2000/svg" font-family="Arial,Helvetica,sans-serif">
+          <text x="0" y="10" font-size="8.2" font-weight="700" fill="#1A1E1C">Reaction wheel: I_craft &omega;_craft = &minus;I_wheel &omega;_wheel</text>
+          <rect x="78" y="24" width="66" height="52" fill="#E7EEF5" stroke="#1E4D7B" stroke-width="1.5"/>
+          <rect x="144" y="45" width="32" height="10" fill="#E2E2E2" stroke="#1A1E1C" stroke-width="1.0"/>
+          <circle cx="111" cy="50" r="18" fill="#F8EBE3" stroke="#C43D1E" stroke-width="1.5"/>
+          <circle cx="111" cy="50" r="2.5" fill="#1A1E1C"/>
+          <!-- CW arrow on wheel -->
+          <path d="M 105,39 A 12,12 0 1,1 120,58" fill="none" stroke="#C43D1E" stroke-width="1.5"/>
+          <polygon points="120,58 117,51 123,53" fill="#C43D1E"/>
+          <!-- CCW arrow on craft -->
+          <path d="M 70,32 Q 60,50 70,68" fill="none" stroke="#1E4D7B" stroke-width="1.7"/>
+          <polygon points="70,68 65,62 72,61" fill="#1E4D7B"/>
+          <text x="58" y="48" font-size="7.3" font-weight="700" fill="#1E4D7B" text-anchor="end">Craft turns CCW</text>
+          <text x="58" y="59" font-size="6.8" fill="#5C6460" text-anchor="end">3.00&deg;/s (90&deg; in 30 s)</text>
+          <text x="182" y="37" font-size="7.3" font-weight="700" fill="#C43D1E">Wheel spins CW</text>
+          <text x="182" y="47" font-size="6.8" fill="#5C6460">1,000 rpm, zero fuel</text>
+          <text x="182" y="63" font-size="6.8" fill="#5C6460">3 axes + 1 spare wheel</text>
+          <text x="182" y="73" font-size="6.8" fill="#5C6460">Star tracker checks aim</text>
+        </svg>
+      </div>
+    </div>
+    <div class="col">
+      <div class="rule-box">
+        <div class="rule-tag">Rule</div>
+        <p>To rotate in empty space without spending fuel, spin an internal flywheel the opposite way. Carry four wheels where three suffice.</p>
+      </div>
+
+      <div class="sec-label">Section 10</div>
+      <h2 class="sec-head">Why Can Nobody Drive a Mars Rover With a Joystick?</h2>
+      <p>Radio waves travel at the speed of light, <em>c</em>&nbsp;=&nbsp;299,792&nbsp;km/s. Across a living room, that speed feels instantaneous. Across planetary orbits, light crawls. A signal takes 0.12 seconds to reach geostationary orbit and 1.28 seconds to reach the Moon.</p>
+      <p>Mars orbits between 55 million and 401 million kilometers from Earth, imposing a one-way radio delay of 3.1 to 22.3 minutes. If a rover drives toward a cliff, a human operator sees the hazard up to 22 minutes late and sends a stop command that arrives 22 minutes later. Entry, descent, and landing on Mars takes roughly seven minutes, so a lander touches down before Earth even hears that entry began.</p>
+      <p>Distance also crushes signal strength by the inverse-square law. Voyager 1, now over 24.5 billion kilometers away at 22.7 light-hours, transmits with just 23 watts. By the time that wave reaches a 70-meter Deep Space Network dish, received power is near 10<sup>&minus;16</sup> watts, supporting roughly 160 bits per second.</p>
+      <div class="fig">
+        <svg viewBox="0 0 280 102" xmlns="http://www.w3.org/2000/svg" font-family="Arial,Helvetica,sans-serif">
+          <text x="0" y="10" font-size="8.0" font-weight="700" fill="#1A1E1C">One-way radio delay at the speed of light (c = 299,792 km/s)</text>
+          <text x="64" y="27" font-size="7.2" text-anchor="end" fill="#1A1E1C">GEO (35,786 km)</text>
+          <circle cx="70" cy="24" r="2.2" fill="#1E4D7B"/>
+          <line x1="70" y1="24" x2="86" y2="24" stroke="#1E4D7B" stroke-width="1.4"/>
+          <text x="92" y="27" font-size="7.3" font-weight="700" fill="#1E4D7B">0.12 seconds</text>
+          <text x="64" y="42" font-size="7.2" text-anchor="end" fill="#1A1E1C">Moon</text>
+          <circle cx="70" cy="39" r="2.2" fill="#1E4D7B"/>
+          <line x1="70" y1="39" x2="104" y2="39" stroke="#1E4D7B" stroke-width="1.4"/>
+          <text x="110" y="42" font-size="7.3" font-weight="700" fill="#1E4D7B">1.28 seconds</text>
+          <text x="64" y="57" font-size="7.2" text-anchor="end" fill="#1A1E1C">Mars</text>
+          <circle cx="70" cy="54" r="2.2" fill="#D97724"/>
+          <line x1="70" y1="54" x2="156" y2="54" stroke="#D97724" stroke-width="1.5"/>
+          <text x="162" y="57" font-size="7.3" font-weight="700" fill="#D97724">3.1 to 22.3 minutes</text>
+          <text x="64" y="72" font-size="7.2" text-anchor="end" fill="#1A1E1C">Jupiter</text>
+          <circle cx="70" cy="69" r="2.2" fill="#D97724"/>
+          <line x1="70" y1="69" x2="192" y2="69" stroke="#D97724" stroke-width="1.5"/>
+          <text x="198" y="72" font-size="7.3" font-weight="700" fill="#D97724">33 to 54 minutes</text>
+          <text x="64" y="87" font-size="7.2" text-anchor="end" fill="#1A1E1C">Voyager 1</text>
+          <circle cx="70" cy="84" r="2.2" fill="#C43D1E"/>
+          <line x1="70" y1="84" x2="226" y2="84" stroke="#C43D1E" stroke-width="1.6"/>
+          <text x="232" y="87" font-size="7.3" font-weight="700" fill="#C43D1E">22.7 hours</text>
+          <text x="4" y="99" font-size="6.6" fill="#5C6460">Not to scale; Mars landing lasts &approx; 7 min, forcing full onboard autonomy</text>
+        </svg>
+      </div>
+      <div class="rule-box">
+        <div class="rule-tag">Rule</div>
+        <p>The farther a craft flies, the slower Earth can reply. Program autonomous safe modes that point panels at the Sun and call home.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== PAGE 6 ==================== -->
+<section class="page" data-page="6">
+  <div class="runhead"><span>How Spacecraft Fly: Orbits, Rockets, and Survival in Space</span><span>6</span></div>
+  <div class="cols">
+    <div class="col">
+      <div class="note" style="margin-top:0"><b>Communications</b>H. T. Friis, <em>Proc. IRE</em> 34 (1946) on free-space path loss; NASA JPL Deep Space Network 70 m antenna and Voyager 1 telemetry specifications.</div>
+
+      <div class="sec-label">Section 11</div>
+      <h2 class="sec-head">Why Do Spacecraft Carry Three Computers to Solve One Sum?</h2>
+      <p>Earth&rsquo;s atmosphere and magnetic field absorb almost all high-energy particles arriving from the Sun and deep space. Outside that shield, galactic cosmic rays and solar protons zip right through aluminum walls and silicon microchips.</p>
+      <p>When a single heavy ion slices through a transistor, the ionized trail deposits enough electrical charge to flip a stored memory bit from 0 to 1. Engineers call that glitch a <strong>single-event upset</strong>. Inside a smartphone, a stray pixel disappears unnoticed. Inside a flight computer firing a docking thruster, one flipped bit can spin a billion-dollar spacecraft into tumbling failure.</p>
+      <p>Spaceflight computers survive radiation through three layered defenses. Radiation-hardened processors use wider silicon features that resist charge spikes, trading raw speed for durability. Error-correcting memory attaches extra parity bits to detect and repair single-bit flips on the fly. Finally, <strong>triple modular redundancy</strong> runs the exact same calculation on three independent computers and passes their answers through a hardware majority voter.</p>
+      <div class="fig">
+        <svg viewBox="0 0 280 96" xmlns="http://www.w3.org/2000/svg" font-family="Arial,Helvetica,sans-serif">
+          <text x="0" y="10" font-size="8.0" font-weight="700" fill="#1A1E1C">Triple modular redundancy: 2-of-3 hardware vote beats a bit flip</text>
+          <rect x="44" y="18" width="56" height="17" fill="#E7EEF5" stroke="#1E4D7B" stroke-width="1.1"/>
+          <text x="72" y="29" font-size="7.4" fill="#1A1E1C" text-anchor="middle">CPU A: <tspan font-weight="700">1</tspan></text>
+          <rect x="44" y="42" width="56" height="17" fill="#F8EBE3" stroke="#C43D1E" stroke-width="1.2"/>
+          <text x="72" y="53" font-size="7.4" fill="#C43D1E" text-anchor="middle">CPU B: <tspan font-weight="700">0</tspan></text>
+          <rect x="44" y="66" width="56" height="17" fill="#E7EEF5" stroke="#1E4D7B" stroke-width="1.1"/>
+          <text x="72" y="77" font-size="7.4" fill="#1A1E1C" text-anchor="middle">CPU C: <tspan font-weight="700">1</tspan></text>
+          <!-- Ion hit -->
+          <line x1="6" y1="36" x2="40" y2="50" stroke="#C43D1E" stroke-width="1.5"/>
+          <polygon points="42,51 35,45 34,51" fill="#C43D1E"/>
+          <text x="2" y="34" font-size="6.8" font-weight="700" fill="#C43D1E">Ion hit</text>
+          <!-- Voter -->
+          <rect x="148" y="36" width="58" height="29" fill="#1E4D7B" stroke="#1A1E1C" stroke-width="1.0"/>
+          <text x="177" y="48" font-size="7.6" font-weight="700" fill="#fff" text-anchor="middle">Majority</text>
+          <text x="177" y="59" font-size="7.6" font-weight="700" fill="#fff" text-anchor="middle">Voter</text>
+          <!-- Lines -->
+          <line x1="100" y1="26" x2="148" y2="46" stroke="#1E4D7B" stroke-width="1.2"/>
+          <line x1="100" y1="50" x2="148" y2="50" stroke="#C43D1E" stroke-width="1.2" stroke-dasharray="3,2"/>
+          <line x1="100" y1="74" x2="148" y2="55" stroke="#1E4D7B" stroke-width="1.2"/>
+          <!-- Output -->
+          <line x1="206" y1="50" x2="236" y2="50" stroke="#1E4D7B" stroke-width="1.6"/>
+          <polygon points="240,50 233,47 233,53" fill="#1E4D7B"/>
+          <text x="244" y="53" font-size="8.4" font-weight="700" fill="#1E4D7B">Out: 1</text>
+          <text x="34" y="93" font-size="6.7" fill="#5C6460">Two healthy copies outvote the flipped bit; reboot CPU B cleanly</text>
+        </svg>
+      </div>
+      <div class="rule-box">
+        <div class="rule-tag">Rule</div>
+        <p>Assume individual chips will take radiation hits in flight. Build voting, parity checks, and clean reboots so the system stays right.</p>
+      </div>
+    </div>
+    <div class="col">
+      <div class="sec-label">Section 12</div>
+      <h2 class="sec-head">Why Did One Unchecked Unit Destroy a $125 Million Orbiter?</h2>
+      <p>In September 1999, NASA&rsquo;s Mars Climate Orbiter reached Mars after a nine-month journey and vanished into the upper atmosphere. No engine exploded. No computer crashed. Every thruster fired exactly as commanded.</p>
+      <p>The failure came from one missing conversion factor between two software teams. Ground software built by the spacecraft contractor output small thruster impulses in English pound-force seconds. Navigation software at the Jet Propulsion Laboratory read those exact numbers as metric newton seconds. One pound-force equals 4.448 newtons, so every modeled momentum dump undercounted the real push by a factor of 4.45.</p>
+      <p>Over 286 days of cruise, those tiny errors shifted the trajectory downward from a safe 226-kilometer orbital altitude to roughly 57 kilometers, deep inside the Martian air. Because spacecraft get one shot, space engineering enforces brutal pre-flight testing: acoustic chambers, shaker tables, thermal-vacuum ovens, and end-to-end interface audits that check every unit and sign before launch.</p>
+      <div class="fig">
+        <svg viewBox="0 0 280 96" xmlns="http://www.w3.org/2000/svg" font-family="Arial,Helvetica,sans-serif">
+          <text x="0" y="10" font-size="8.1" font-weight="700" fill="#1A1E1C">Mars Climate Orbiter (1999): 1 lbf&middot;s = 4.448 N&middot;s</text>
+          <text x="74" y="32" font-size="7.3" text-anchor="end" fill="#1A1E1C">Software assumed</text>
+          <rect x="80" y="21" width="42" height="15" fill="#3A7BBF"/>
+          <text x="128" y="32" font-size="7.5" font-weight="700" fill="#1E4D7B">1.00 N&middot;s</text>
+          <text x="74" y="56" font-size="7.3" text-anchor="end" fill="#1A1E1C">Thruster delivered</text>
+          <rect x="80" y="45" width="186" height="15" fill="#C43D1E"/>
+          <text x="173" y="55.5" font-size="7.5" font-weight="700" fill="#fff" text-anchor="middle">4.45 N&middot;s (4.45&times; actual push)</text>
+          <line x1="80" y1="18" x2="80" y2="65" stroke="#1A1E1C" stroke-width="0.9"/>
+          <text x="12" y="79" font-size="7.1" fill="#5C6460">Planned periapsis: <tspan font-weight="700" fill="#1A1E1C">226 km</tspan> &nbsp;&nbsp; Actual entry: <tspan font-weight="700" fill="#C43D1E">&approx;57 km</tspan></text>
+          <text x="12" y="91" font-size="6.8" fill="#5C6460">End-to-end test-as-you-fly checks catch interface bugs before launch</text>
+        </svg>
+      </div>
+      <div class="rule-box">
+        <div class="rule-tag">Rule</div>
+        <p>Test hardware harder than launch conditions, audit every software unit at team boundaries, and treat quiet anomalies as stop signs.</p>
+      </div>
+      <div class="note"><b>Systems Engineering</b>NASA Mars Climate Orbiter Mishap Investigation Board, Phase I Report (November 1999); Spaceflight environmental test standard MIL-STD-1540.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== PAGE 7 ==================== -->
+<section class="page" data-page="7">
+  <div class="runhead"><span>How Spacecraft Fly: Orbits, Rockets, and Survival in Space</span><span>7</span></div>
+  <div class="cols">
+    <div class="col">
+      <div class="sec-label">Section 13</div>
+      <h2 class="sec-head">Why Do Blunt Capsules Survive Reentry Better Than Sharp Needles?</h2>
+      <p>A 5,000-kilogram crew capsule dropping out of low Earth orbit hits the upper atmosphere at 7.67&nbsp;km/s. That vehicle carries &frac12;<em>mv</em>&sup2;&nbsp;=&nbsp;147.2 gigajoules of kinetic energy, or 29.4 megajoules for every kilogram of structure. Returning from the Moon at 11.0&nbsp;km/s doubles the load to 60.5 megajoules per kilogram. Ten percent of that energy would vaporize solid steel.</p>
+      <p>Intuition points toward a sleek needle nose to slice smoothly through the air. In 1951, NACA aerodynamicist H. Julian Allen proved the exact opposite. A sharp tip pins the incandescent shock wave right onto the metal skin, transferring heat straight into the vehicle.</p>
+      <p>A <strong>blunt heat shield</strong> pushes a thick, detached bow shock out ahead of the capsule. Between 98 and 99 percent of the kinetic energy heats the compressed air cushion and washes away behind the wake. An <strong>ablative heat shield</strong> chars and vaporizes slowly to absorb the remaining 1 to 2 percent. Entry angle matters equally: plunge too steeply and deceleration crushes the crew, skim too shallowly and the capsule skips back into space.</p>
+      <div class="fig">
+        <svg viewBox="0 0 280 105" xmlns="http://www.w3.org/2000/svg" font-family="Arial,Helvetica,sans-serif">
+          <text x="0" y="10" font-size="8.0" font-weight="700" fill="#1A1E1C">Reentry at 7.67 km/s (29.4 MJ/kg): sharp vs. blunt shock wave</text>
+          <!-- Left sharp -->
+          <text x="62" y="24" font-size="7.3" font-weight="700" fill="#C43D1E" text-anchor="middle">Sharp nose: burns</text>
+          <polyline points="26,30 62,74 98,30" fill="none" stroke="#C43D1E" stroke-width="1.6"/>
+          <polygon points="40,34 84,34 62,70" fill="#F8EBE3" stroke="#1A1E1C" stroke-width="1.1"/>
+          <text x="62" y="88" font-size="6.7" fill="#5C6460" text-anchor="middle">Shock pinned to hull</text>
+          <text x="62" y="98" font-size="6.7" fill="#5C6460" text-anchor="middle">extreme skin heat</text>
+          <!-- Divider -->
+          <line x1="126" y1="20" x2="126" y2="98" stroke="#C8CDC6" stroke-width="0.8"/>
+          <!-- Right blunt -->
+          <text x="206" y="24" font-size="7.3" font-weight="700" fill="#1E4D7B" text-anchor="middle">Blunt shield: survives</text>
+          <path d="M 174,34 L 238,34 L 252,55 Q 206,68 160,55 Z" fill="#E7EEF5" stroke="#1A1E1C" stroke-width="1.2"/>
+          <text x="206" y="48" font-size="7.0" font-weight="700" fill="#1E4D7B" text-anchor="middle">Capsule</text>
+          <path d="M 150,62 Q 206,82 262,62" fill="none" stroke="#C43D1E" stroke-width="2.0"/>
+          <path d="M 156,59 Q 206,77 256,59" fill="none" stroke="#E5A93B" stroke-width="1.2"/>
+          <line x1="180" y1="88" x2="180" y2="75" stroke="#1A1E1C" stroke-width="1.0"/>
+          <line x1="206" y1="88" x2="206" y2="75" stroke="#1A1E1C" stroke-width="1.0"/>
+          <line x1="232" y1="88" x2="232" y2="75" stroke="#1A1E1C" stroke-width="1.0"/>
+          <text x="206" y="100" font-size="6.7" fill="#C43D1E" text-anchor="middle">Detached bow shock (98%+ heat to air)</text>
+        </svg>
+      </div>
+      <div class="rule-box">
+        <div class="rule-tag">Rule</div>
+        <p>To survive orbital reentry, choose a blunt shield so a detached shock wave dumps 98 percent of the kinetic energy into the air.</p>
+      </div>
+    </div>
+    <div class="col">
+      <div class="sec-label">Section 14</div>
+      <h2 class="sec-head">Why Does a Ten-Gram Bolt Hit Like a Hand Grenade?</h2>
+      <p>Orbital planes cross at angles, so two objects in low Earth orbit collide at typical relative speeds near 10&nbsp;km/s. At that velocity, kinetic energy scales as &frac12;<em>mv</em>&sup2; to staggering levels. A stray 10-gram aluminum bolt moving at 10&nbsp;km/s delivers 500 kilojoules on impact, matching the explosive energy of 120 grams of TNT inside a hand grenade.</p>
+      <p>Ground radar and telescopes currently track roughly 40,000 objects larger than 10 centimeters, including working satellites, dead rocket bodies, and collision fragments. Statistical models estimate roughly 1 million untracked pieces between 1 and 10 centimeters and over 100 million flecks between 1 millimeter and 1 centimeter. Active satellites can maneuver around the tracked top tier, leaving millions of lethal untrackable fragments untouched.</p>
+      <p>In 1978, NASA scientist Donald Kessler warned that once orbital density crosses a threshold, each breakup spawns fragments that trigger further breakups in a self-sustaining chain reaction called <strong>Kessler syndrome</strong>. Modern licensing rules now require low-orbit satellites to deorbit within five years of mission end and vent leftover fuel and battery charge to prevent explosions.</p>
+      <div class="fig">
+        <svg viewBox="0 0 280 96" xmlns="http://www.w3.org/2000/svg" font-family="Arial,Helvetica,sans-serif">
+          <text x="0" y="10" font-size="8.0" font-weight="700" fill="#1A1E1C">Low Earth orbit debris tiers (10 g bolt at 10 km/s = 500 kJ)</text>
+          <rect x="64" y="18" width="152" height="19" fill="#E7EEF5" stroke="#1E4D7B" stroke-width="1.2"/>
+          <text x="140" y="30" font-size="7.3" font-weight="700" fill="#1E4D7B" text-anchor="middle">&gt; 10 cm: &approx;40,000 tracked (can dodge)</text>
+          <rect x="36" y="42" width="208" height="19" fill="#F5E9C9" stroke="#D97724" stroke-width="1.2"/>
+          <text x="140" y="54" font-size="7.3" font-weight="700" fill="#1A1E1C" text-anchor="middle">1 to 10 cm: &approx;1,000,000 lethal, untracked</text>
+          <rect x="8" y="66" width="264" height="19" fill="#F8EBE3" stroke="#C43D1E" stroke-width="1.2"/>
+          <text x="140" y="78" font-size="7.3" font-weight="700" fill="#C43D1E" text-anchor="middle">1 mm to 1 cm: &gt; 100,000,000 flecks (shielding needed)</text>
+          <text x="140" y="94" font-size="6.7" fill="#5C6460" text-anchor="middle">Modern 5-year deorbit rule prevents self-sustaining Kessler cascades</text>
+        </svg>
+      </div>
+      <div class="rule-box">
+        <div class="rule-tag">Rule</div>
+        <p>Orbit is a shared commons. Passivate dead stages and budget disposal propellant before launch day.</p>
+      </div>
+      <div class="note"><b>Reentry &amp; Debris</b>H. J. Allen &amp; A. J. Eggers, NACA Report 1381 (1958) on blunt-body heating; D. J. Kessler &amp; B. G. Cour-Palais, <em>J. Geophys. Res.</em> 83 (1978); ESA Space Environment Report.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== PAGE 8 ==================== -->
+<section class="page" data-page="8">
+  <div class="runhead"><span>How Spacecraft Fly: Orbits, Rockets, and Survival in Space</span><span>8</span></div>
+  <div class="cols">
+    <div class="col">
+      <div class="sec-label">Section 15</div>
+      <h2 class="sec-head">Five Steps to Size Any Space Mission</h2>
+      <p>Use this short sequence whenever you evaluate a launch vehicle, satellite concept, or interplanetary probe on one sheet of paper.</p>
+      <p><strong>1. Budget velocity first.</strong> Add ascent losses to your target circular orbit speed, then sum every Hohmann or plane-change burn in km/s.</p>
+      <p><strong>2. Check the mass ratio.</strong> Plug total &Delta;<em>v</em> and engine <em>I</em><sub>sp</sub> into Tsiolkovsky. If <em>m</em><sub>0</sub>/<em>m</em><sub>f</sub> exceeds 10 for one stage, split the vehicle into stages or switch to electric propulsion.</p>
+      <p><strong>3. Balance power and heat.</strong> Compute solar flux at your operating distance <em>R</em><sub>AU</sub>. Size solar panels or an RTG for peak load, then size infrared radiators to reject every internal watt.</p>
+      <p><strong>4. Close the link and autonomy loop.</strong> Compute one-way light time and free-space path loss. Any maneuver shorter than twice the light delay must run autonomously onboard.</p>
+      <p><strong>5. Plan survival and disposal.</strong> Add voting computers for radiation, unit checks at software interfaces, blunt shielding for reentry, and end-of-life deorbit fuel.</p>
+
+      <div class="eq-box">
+        <div class="rule-tag">Core Equations at a Glance</div>
+        <table class="eq-table">
+          <tr><td>Orbit</td><td>v = &radic;(&mu; / r)</td><td>circular speed</td></tr>
+          <tr><td>Rocket</td><td>&Delta;v = I<sub>sp</sub> g<sub>0</sub> ln(m<sub>0</sub> / m<sub>f</sub>)</td><td>mass ratio</td></tr>
+          <tr><td>Transfer</td><td>v = &radic;(&mu;(2/r &minus; 1/a))</td><td>vis-viva</td></tr>
+          <tr><td>Sunlight</td><td>S = 1,361 / R<sub>AU</sub>&sup2;</td><td>W/m&sup2;</td></tr>
+          <tr><td>Radiator</td><td>P = &varepsilon;&sigma;AT<sup>4</sup></td><td>kelvin only</td></tr>
+          <tr><td>Reentry</td><td>E<sub>k</sub> / m = &frac12;v&sup2;</td><td>J/kg</td></tr>
+        </table>
+      </div>
+    </div>
+    <div class="col">
+      <div class="sec-label">Section 16</div>
+      <h2 class="sec-head">Four Myths That Skew Space Estimates</h2>
+      <p>Even seasoned engineers stumble over four recurring misconceptions about life and motion above the atmosphere.</p>
+      <p><strong>Astronauts float because gravity disappears.</strong> Gravity at 400 kilometers remains 88.5 percent of sea level. Crews float because spacecraft and astronauts fall together around Earth&rsquo;s curve.</p>
+      <p><strong>Rockets push against the air behind them.</strong> Exhaust momentum leaves the nozzle and kicks the rocket forward by Newton&rsquo;s third law. Rockets actually produce higher thrust in empty vacuum because outside air pressure no longer resists the plume.</p>
+      <p><strong>Firing forward makes you orbit faster.</strong> Adding forward speed lifts your opposite apogee into a higher lane where final orbital speed is slower. Climbing from 200&nbsp;km LEO to GEO costs 3.93&nbsp;km/s of forward thrust yet drops speed from 7.79 to 3.07&nbsp;km/s.</p>
+      <p><strong>Sharp noses stay cooler during reentry.</strong> Sharp tips pin incandescent shocks onto the hull. Blunt shields detach the bow shock and dump 98 percent of the heat into the wake.</p>
+
+      <div class="audit-box">
+        <div class="rule-tag">Size One Space Mission Today</div>
+        <p style="font-size:8.6pt;margin-bottom:6pt;text-align:left">Pick one mission target: a 1U CubeSat in LEO, a lunar orbiter, or a Mars rover.</p>
+        <div class="audit-line"><strong>Target orbit &amp; altitude:</strong><span></span></div>
+        <div class="audit-line"><strong>Total &Delta;<em>v</em> &amp; engine <em>I</em><sub>sp</sub>:</strong><span></span></div>
+        <div class="audit-line"><strong>Solar flux (1,361/<em>R</em><sub>AU</sub>&sup2;) &amp; power:</strong><span></span></div>
+        <div class="audit-line"><strong>One-way light delay &amp; disposal:</strong><span></span></div>
+      </div>
+
+      <div class="note"><b>Life Support &amp; CubeSats</b>Crewed missions need roughly 5&nbsp;kg of oxygen, food, and water per person daily before recycling; ISS life support recovers 98 percent of water (NASA, 2023). The 1U CubeSat standard (10&times;10&times;10&nbsp;cm, &le;2&nbsp;kg) lets universities build and fly real orbital hardware.</div>
+    </div>
+  </div>
+</section>
+
+<script src="../progress.js"></script>
+</body>
+</html>

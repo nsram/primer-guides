@@ -33,9 +33,9 @@ label:hover{background:#e9eae2}
 .views svg{height:17px;width:17px}
 input,.hide,.symbols{position:absolute;clip-path:inset(50%);overflow:hidden;width:1px;height:1px;margin:0;white-space:nowrap}
 #grid:checked~.tools [for=grid],#list:checked~.tools [for=list]{color:var(--ink);background:white;box-shadow:0 1px 4px #14232018}
-#all:checked~.tools [for=all],#thinking:checked~.tools [for=thinking],#strategy:checked~.tools [for=strategy],#behavior:checked~.tools [for=behavior],#health:checked~.tools [for=health],#engineering:checked~.tools [for=engineering],#more:checked~.tools [for=more]{background:var(--ink);color:white}
-#all:focus-visible~.tools [for=all],#thinking:focus-visible~.tools [for=thinking],#strategy:focus-visible~.tools [for=strategy],#behavior:focus-visible~.tools [for=behavior],#health:focus-visible~.tools [for=health],#engineering:focus-visible~.tools [for=engineering],#more:focus-visible~.tools [for=more],#grid:focus-visible~.tools [for=grid],#list:focus-visible~.tools [for=list],a:focus-visible{outline:3px solid #ad3d21;outline-offset:3px}
-#thinking:checked~.shelf article:not(.thinking),#strategy:checked~.shelf article:not(.strategy),#behavior:checked~.shelf article:not(.behavior),#health:checked~.shelf article:not(.health),#engineering:checked~.shelf article:not(.engineering),#more:checked~.shelf article:not(.more){display:none}
+#all:checked~.tools [for=all],#thinking:checked~.tools [for=thinking],#strategy:checked~.tools [for=strategy],#behavior:checked~.tools [for=behavior],#health:checked~.tools [for=health],#software:checked~.tools [for=software],#engineering:checked~.tools [for=engineering],#more:checked~.tools [for=more]{background:var(--ink);color:white}
+#all:focus-visible~.tools [for=all],#thinking:focus-visible~.tools [for=thinking],#strategy:focus-visible~.tools [for=strategy],#behavior:focus-visible~.tools [for=behavior],#health:focus-visible~.tools [for=health],#software:focus-visible~.tools [for=software],#engineering:focus-visible~.tools [for=engineering],#more:focus-visible~.tools [for=more],#grid:focus-visible~.tools [for=grid],#list:focus-visible~.tools [for=list],a:focus-visible{outline:3px solid #ad3d21;outline-offset:3px}
+#thinking:checked~.shelf article:not(.thinking),#strategy:checked~.shelf article:not(.strategy),#behavior:checked~.shelf article:not(.behavior),#health:checked~.shelf article:not(.health),#software:checked~.shelf article:not(.software),#engineering:checked~.shelf article:not(.engineering),#more:checked~.shelf article:not(.more){display:none}
 .shelf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 26px}
 article{position:relative;display:flex;flex-direction:column;isolation:isolate}
 .cover{width:100%;margin:0;aspect-ratio:15/8;position:relative;overflow:hidden;border-radius:5px}
@@ -109,11 +109,195 @@ article:has(.read:focus-visible){outline:2px solid var(--verm);outline-offset:6p
 <symbol id="plate-10" viewBox="0 0 600 320"><path fill="#c54a36" d="M0 0H600V320H0Z"/><circle cx="321" cy="172" r="138" fill="#88322c"/><circle cx="297" cy="158" r="137" fill="#fff4cf"/><ellipse cx="297" cy="158" rx="115" ry="115" stroke="#182923" stroke-width="2" fill="none" transform="rotate(0 297 158)"/><path d="M297 44V272M297 158H411" fill="none" stroke="#182923" stroke-width="2"/><path d="M260 235Q148 162 239 74Q297 127 260 235Z" fill="#216848" stroke="none" stroke-width="1"/><path d="M260 235L230 110M250 199L209 164M244 170L264 123M236 142L217 125" fill="none" stroke="#b5d5a3" stroke-width="3"/><circle cx="337" cy="108" r="27" fill="#ea6134"/><circle cx="369" cy="126" r="18" fill="#faac53"/><ellipse cx="321" cy="183" rx="6" ry="10" stroke="none" stroke-width="0" fill="#182923" transform="rotate(-30 321 183)"/><ellipse cx="344" cy="183" rx="6" ry="10" stroke="none" stroke-width="0" fill="#182923" transform="rotate(-30 344 183)"/><ellipse cx="367" cy="183" rx="6" ry="10" stroke="none" stroke-width="0" fill="#182923" transform="rotate(-30 367 183)"/><ellipse cx="321" cy="207" rx="6" ry="10" stroke="none" stroke-width="0" fill="#182923" transform="rotate(-30 321 207)"/><ellipse cx="344" cy="207" rx="6" ry="10" stroke="none" stroke-width="0" fill="#182923" transform="rotate(-30 344 207)"/><ellipse cx="321" cy="231" rx="6" ry="10" stroke="none" stroke-width="0" fill="#182923" transform="rotate(-30 321 231)"/><path d="M106 262V63M91 63V120Q106 141 121 120V63M487 262V166H469Q469 85 487 63V166" fill="none" stroke="#fff4cf" stroke-width="6"/></symbol>
 <symbol id="plate-11" viewBox="0 0 600 320"><path fill="#e9c46a" d="M0 0H600V320H0Z"/><circle cx="452" cy="92" r="58" fill="#fff4cf"/><path d="M118 70V262H520" fill="none" stroke="#182923" stroke-width="3.2"/><rect x="150" y="216" width="34" height="46" fill="#1f5f5a"/><rect x="184" y="225" width="9" height="37" fill="#182923" opacity="0.85"/><path d="M150 216L159 207H193L184 216Z" fill="#3d8a7e"/><rect x="204" y="192" width="34" height="70" fill="#1f5f5a"/><rect x="238" y="201" width="9" height="61" fill="#182923" opacity="0.85"/><path d="M204 192L213 183H247L238 192Z" fill="#3d8a7e"/><rect x="258" y="170" width="34" height="92" fill="#1f5f5a"/><rect x="292" y="179" width="9" height="83" fill="#182923" opacity="0.85"/><path d="M258 170L267 161H301L292 170Z" fill="#3d8a7e"/><rect x="312" y="146" width="34" height="116" fill="#1f5f5a"/><rect x="346" y="155" width="9" height="107" fill="#182923" opacity="0.85"/><path d="M312 146L321 137H355L346 146Z" fill="#3d8a7e"/><rect x="366" y="120" width="34" height="142" fill="#e2512f"/><rect x="400" y="129" width="9" height="133" fill="#182923" opacity="0.85"/><path d="M366 120L375 111H409L400 120Z" fill="#f28c38"/><rect x="420" y="94" width="34" height="168" fill="#e2512f"/><rect x="454" y="103" width="9" height="159" fill="#182923" opacity="0.85"/><path d="M420 94L429 85H463L454 94Z" fill="#f28c38"/><path d="M62 250V259A30 9 0 0 0 122 259V250Z" fill="#b5382a"/><ellipse cx="92" cy="250" rx="30" ry="9" fill="#fff4cf" stroke="#182923" stroke-width="2"/><path d="M62 237V246A30 9 0 0 0 122 246V237Z" fill="#b5382a"/><ellipse cx="92" cy="237" rx="30" ry="9" fill="#fff4cf" stroke="#182923" stroke-width="2"/><path d="M62 224V233A30 9 0 0 0 122 233V224Z" fill="#b5382a"/><ellipse cx="92" cy="224" rx="30" ry="9" fill="#fff4cf" stroke="#182923" stroke-width="2"/><path d="M62 211V220A30 9 0 0 0 122 220V211Z" fill="#b5382a"/><ellipse cx="92" cy="211" rx="30" ry="9" fill="#fff4cf" stroke="#182923" stroke-width="2"/><path d="M150 92L470 236" fill="none" stroke="#182923" stroke-width="4" stroke-linecap="round"/><path d="M160 236L440 112" fill="none" stroke="#fff4cf" stroke-width="9" stroke-linecap="round"/><path d="M160 236L440 112" fill="none" stroke="#e2512f" stroke-width="4.5" stroke-linecap="round"/><circle cx="316.2" cy="166.8" r="11" fill="#fff4cf" stroke="#182923" stroke-width="3"/><circle cx="316.2" cy="166.8" r="4" fill="#e2512f"/></symbol>
 <symbol id="plate-12" viewBox="0 0 600 320"><path fill="#1f3f66" d="M0 0H600V320H0Z"/><circle cx="300" cy="160" r="134" fill="#295282"/><circle cx="446" cy="88" r="52" fill="#e9c46a" opacity="0.92"/><path d="M96 220V250A78 24 0 0 0 252 250V220Z" fill="#182923"/><path d="M96 212V242A78 24 0 0 0 252 242V212Z" fill="#2b7a78" stroke="#182923" stroke-width="2.5"/><ellipse cx="174" cy="212" rx="78" ry="24" fill="#fff4cf" stroke="#182923" stroke-width="2.5"/><path d="M96 164V194A78 24 0 0 0 252 194V164Z" fill="#2b7a78" stroke="#182923" stroke-width="2.5"/><ellipse cx="174" cy="164" rx="78" ry="24" fill="#fff4cf" stroke="#182923" stroke-width="2.5"/><path d="M96 116V146A78 24 0 0 0 252 146V116Z" fill="#e2512f" stroke="#182923" stroke-width="2.5"/><ellipse cx="174" cy="116" rx="78" ry="24" fill="#fff4cf" stroke="#182923" stroke-width="2.5"/><ellipse cx="174" cy="116" rx="52" ry="14" fill="none" stroke="#e2512f" stroke-width="2.5"/><rect x="314" y="76" width="214" height="172" rx="8" fill="#182923" transform="translate(8,8)"/><rect x="314" y="76" width="214" height="172" rx="8" fill="#fff4cf" stroke="#182923" stroke-width="3"/><rect x="314" y="76" width="214" height="38" rx="8" fill="#e2512f" stroke="#182923" stroke-width="3"/><rect x="314" y="102" width="214" height="12" fill="#e2512f"/><rect x="314" y="114" width="60" height="134" fill="#dce5f3"/><path d="M314 114H528M314 158H528M314 202H528M374 114V248M452 114V248" fill="none" stroke="#182923" stroke-width="2.4"/><rect x="314" y="76" width="214" height="172" rx="8" fill="none" stroke="#182923" stroke-width="3"/><circle cx="336" cy="95" r="5" fill="#fff4cf"/><circle cx="354" cy="95" r="5" fill="#fff4cf"/><circle cx="372" cy="95" r="5" fill="#fff4cf"/><path d="M252 132H286V136H314M252 180H314M252 228H286V224H314" fill="none" stroke="#fff4cf" stroke-width="4.5" stroke-linecap="round"/><circle cx="252" cy="132" r="6" fill="#e2512f" stroke="#182923" stroke-width="2.2"/><circle cx="252" cy="180" r="6" fill="#e9c46a" stroke="#182923" stroke-width="2.2"/><circle cx="252" cy="228" r="6" fill="#2b7a78" stroke="#182923" stroke-width="2.2"/><circle cx="314" cy="136" r="6" fill="#fff4cf" stroke="#182923" stroke-width="2.2"/><circle cx="314" cy="180" r="6" fill="#fff4cf" stroke="#182923" stroke-width="2.2"/><circle cx="314" cy="224" r="6" fill="#fff4cf" stroke="#182923" stroke-width="2.2"/></symbol>
+<symbol id="plate-13" viewBox="0 0 600 320"><path fill="#285b50" d="M0 0H600V320H0Z"/><path d="M0 40H600M0 80H600M0 120H600M0 160H600M0 200H600M0 240H600M0 280H600M40 0V320M80 0V320M120 0V320M160 0V320M200 0V320M240 0V320M280 0V320M320 0V320M360 0V320M400 0V320M440 0V320M480 0V320M520 0V320M560 0V320" fill="none" stroke="#30665a" stroke-width="1.5"/><circle cx="300" cy="160" r="134" fill="#347265"/><circle cx="490" cy="99" r="48" fill="#e9c46a"/><circle cx="490" cy="99" r="61" fill="none" stroke="#fff4cf" stroke-width="2.5" stroke-dasharray="5 9"/><g transform="translate(-25 0)"><path d="M145 214V68A29 29 0 0 1 203 68V214A43 43 0 1 1 145 214Z" fill="#182923" transform="translate(8 8)"/><path d="M145 214V68A29 29 0 0 1 203 68V214A43 43 0 1 1 145 214Z" fill="#fff4cf" stroke="#182923" stroke-width="3" stroke-linejoin="round"/><path d="M166 215V99A8 8 0 0 1 182 99V215Z" fill="#e2512f"/><circle cx="174" cy="238" r="27" fill="#e2512f"/><circle cx="164" cy="229" r="6" fill="#f5b39b"/><path d="M184 70H198" stroke="#182923" stroke-width="2.5"/><path d="M187 92H198" stroke="#182923" stroke-width="2.5"/><path d="M184 114H198" stroke="#182923" stroke-width="2.5"/><path d="M187 136H198" stroke="#182923" stroke-width="2.5"/><path d="M184 158H198" stroke="#182923" stroke-width="2.5"/><path d="M187 180H198" stroke="#182923" stroke-width="2.5"/><path d="M184 202H198" stroke="#182923" stroke-width="2.5"/></g><path d="M273 172C251 149 295 136 273 113C251 90 295 77 273 54" fill="none" stroke="#fff4cf" stroke-width="9" stroke-linecap="round"/><path d="M329 172C307 149 351 136 329 113C307 90 351 77 329 54" fill="none" stroke="#fff4cf" stroke-width="9" stroke-linecap="round"/><path d="M385 172C363 149 407 136 385 113C363 90 407 77 385 54" fill="none" stroke="#fff4cf" stroke-width="9" stroke-linecap="round"/><path d="M254 219H518L545 198V253L518 274H254Z" fill="#182923"/><path d="M246 211L273 190H537L510 211Z" fill="#fff4cf" stroke="#182923" stroke-width="3" stroke-linejoin="round"/><path d="M510 211L537 190V245L510 266Z" fill="#b8caf0" stroke="#182923" stroke-width="3" stroke-linejoin="round"/><rect x="246" y="211" width="52.8" height="55" fill="#e2512f" stroke="#182923" stroke-width="2.5"/><rect x="298.8" y="211" width="52.8" height="55" fill="#f08c50" stroke="#182923" stroke-width="2.5"/><rect x="351.6" y="211" width="52.8" height="55" fill="#e9c46a" stroke="#182923" stroke-width="2.5"/><rect x="404.4" y="211" width="52.8" height="55" fill="#fff4cf" stroke="#182923" stroke-width="2.5"/><rect x="457.2" y="211" width="52.8" height="55" fill="#b8caf0" stroke="#182923" stroke-width="2.5"/><rect x="246" y="211" width="264" height="55" fill="none" stroke="#182923" stroke-width="3"/><path d="M298.8 211L325.8 190" stroke="#182923" stroke-width="2"/><path d="M351.6 211L378.6 190" stroke="#182923" stroke-width="2"/><path d="M404.4 211L431.4 190" stroke="#182923" stroke-width="2"/><path d="M457.2 211L484.2 190" stroke="#182923" stroke-width="2"/><path d="M266.4 229L277.4 238.5L266.4 248" fill="none" stroke="#182923" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M372 229L383 238.5L372 248" fill="none" stroke="#182923" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M424.8 229L435.8 238.5L424.8 248" fill="none" stroke="#182923" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="plate-14" viewBox="0 0 600 320"><path fill="#1f3f66" d="M0 0H600V320H0Z"/><circle cx="300" cy="160" r="134" fill="#295282"/>
+<circle cx="512" cy="62" r="30" fill="#e9c46a" opacity="0.92"/>
+<path d="M92 250V130L172 84L252 130V250Z" fill="#182923" transform="translate(7 7)"/>
+<path d="M92 250V130L172 84L252 130V250Z" fill="#fff4cf" stroke="#182923" stroke-width="3" stroke-linejoin="round"/>
+<path d="M80 134L172 80L264 134" fill="none" stroke="#182923" stroke-width="0"/>
+<path d="M78 136L172 80L266 136" fill="none" stroke="#e2512f" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="116" y="150" width="34" height="34" fill="#b8caf0" stroke="#182923" stroke-width="2.5"/>
+<rect x="194" y="150" width="34" height="34" fill="#b8caf0" stroke="#182923" stroke-width="2.5"/>
+<rect x="150" y="196" width="44" height="54" fill="#2b7a78" stroke="#182923" stroke-width="2.5"/>
+<rect x="330" y="96" width="210" height="156" rx="8" fill="#182923" transform="translate(8 8)"/>
+<rect x="330" y="96" width="210" height="156" rx="8" fill="#182923" stroke="#182923" stroke-width="3"/>
+<rect x="330" y="96" width="210" height="32" rx="8" fill="#2c4f7c" stroke="#fff4cf" stroke-width="0"/>
+<path d="M330 128H540" stroke="#fff4cf" stroke-width="2" opacity="0.5"/>
+<circle cx="348" cy="112" r="5" fill="#e2512f"/><circle cx="366" cy="112" r="5" fill="#e9c46a"/><circle cx="384" cy="112" r="5" fill="#2b7a78"/>
+<path d="M352 156L370 170L352 184" fill="none" stroke="#e9c46a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M382 186H410" stroke="#fff4cf" stroke-width="5" stroke-linecap="round"/>
+<path d="M352 208H470M420 186H506" stroke="#b8caf0" stroke-width="5" stroke-linecap="round"/>
+<path d="M352 228H430" stroke="#2b7a78" stroke-width="5" stroke-linecap="round"/>
+<path d="M252 214C280 214 290 190 318 190" fill="none" stroke="#fff4cf" stroke-width="6" stroke-linecap="round"/>
+<path d="M252 236C290 236 300 214 330 214" fill="none" stroke="#fff4cf" stroke-width="0"/>
+<circle cx="252" cy="214" r="7" fill="#e2512f" stroke="#182923" stroke-width="2.5"/>
+<circle cx="330" cy="190" r="7" fill="#e9c46a" stroke="#182923" stroke-width="2.5"/>
+</symbol>
+<symbol id="plate-15" viewBox="0 0 600 320"><path fill="#1f3f66" d="M0 0H600V320H0Z"/><circle cx="300" cy="160" r="134" fill="#295282"/>
+<circle cx="520" cy="64" r="28" fill="#e9c46a" opacity="0.92"/>
+<rect x="62" y="128" width="96" height="70" rx="8" fill="#182923" transform="translate(7 7)"/>
+<rect x="62" y="128" width="96" height="70" rx="8" fill="#fff4cf" stroke="#182923" stroke-width="3"/>
+<path d="M80 163H138" stroke="#182923" stroke-width="4"/>
+<path d="M126 151L140 163L126 175" fill="none" stroke="#182923" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M80 146H112M80 180H124" stroke="#2b7a78" stroke-width="4" stroke-linecap="round"/>
+<path d="M158 163H214V84H262M214 163H262M214 163V242H262" fill="none" stroke="#fff4cf" stroke-width="5" stroke-linejoin="round"/>
+<rect x="262" y="58" width="104" height="52" rx="7" fill="#182923" transform="translate(6 6)"/><rect x="262" y="58" width="104" height="52" rx="7" fill="#e2512f" stroke="#182923" stroke-width="3"/><path d="M278 76H346M278 92H326" stroke="#fff4cf" stroke-width="4" stroke-linecap="round"/><rect x="262" y="137" width="104" height="52" rx="7" fill="#182923" transform="translate(6 6)"/><rect x="262" y="137" width="104" height="52" rx="7" fill="#e9c46a" stroke="#182923" stroke-width="3"/><path d="M278 155H346M278 171H326" stroke="#fff4cf" stroke-width="4" stroke-linecap="round"/><rect x="262" y="216" width="104" height="52" rx="7" fill="#182923" transform="translate(6 6)"/><rect x="262" y="216" width="104" height="52" rx="7" fill="#2b7a78" stroke="#182923" stroke-width="3"/><path d="M278 234H346M278 250H326" stroke="#fff4cf" stroke-width="4" stroke-linecap="round"/>
+<path d="M366 163H420" stroke="#fff4cf" stroke-width="5"/>
+<rect x="420" y="128" width="120" height="70" rx="8" fill="#182923" transform="translate(7 7)"/>
+<rect x="420" y="128" width="120" height="70" rx="8" fill="#b8caf0" stroke="#182923" stroke-width="3"/>
+<path d="M440 163H470M462 152L474 163L462 174" fill="none" stroke="#182923" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M490 146V180M504 146V180" stroke="#182923" stroke-width="4"/>
+<path d="M432 236V258A50 15 0 0 0 532 258V236Z" fill="#182923" transform="translate(6 6)"/>
+<path d="M432 236V258A50 15 0 0 0 532 258V236Z" fill="#2b7a78" stroke="#182923" stroke-width="3"/>
+<ellipse cx="482" cy="236" rx="50" ry="15" fill="#fff4cf" stroke="#182923" stroke-width="3"/>
+<path d="M480 198V220" stroke="#fff4cf" stroke-width="5"/>
+</symbol>
+<symbol id="plate-16" viewBox="0 0 600 320"><path fill="#1f3f66" d="M0 0H600V320H0Z"/><circle cx="300" cy="160" r="134" fill="#295282"/>
+<path d="M190 78L120 160M190 78L260 160M120 160L84 240M120 160L156 240M260 160L224 240M260 160L296 240" stroke="#fff4cf" stroke-width="5" stroke-linecap="round"/>
+<path d="M190 78L260 160L224 240" stroke="#e2512f" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<circle cx="190" cy="78" r="24" fill="#e9c46a" stroke="#182923" stroke-width="3"/><circle cx="120" cy="160" r="20" fill="#fff4cf" stroke="#182923" stroke-width="3"/><circle cx="260" cy="160" r="20" fill="#e2512f" stroke="#182923" stroke-width="3"/><circle cx="84" cy="240" r="17" fill="#fff4cf" stroke="#182923" stroke-width="3"/><circle cx="156" cy="240" r="17" fill="#fff4cf" stroke="#182923" stroke-width="3"/><circle cx="224" cy="240" r="17" fill="#e2512f" stroke="#182923" stroke-width="3"/><circle cx="296" cy="240" r="17" fill="#fff4cf" stroke="#182923" stroke-width="3"/>
+<rect x="346" y="62" width="206" height="206" rx="8" fill="#182923" transform="translate(7 7)"/>
+<rect x="346" y="62" width="206" height="206" rx="8" fill="#fff4cf" stroke="#182923" stroke-width="3"/>
+<path d="M372 242H530M372 242V86" stroke="#182923" stroke-width="3.5" stroke-linecap="round"/>
+<path d="M376 236L530 214" stroke="#2b7a78" stroke-width="5" stroke-linecap="round"/>
+<path d="M376 238C440 232 486 206 530 150" fill="none" stroke="#e9c46a" stroke-width="5" stroke-linecap="round"/>
+<path d="M376 240C450 236 492 200 512 92" fill="none" stroke="#e2512f" stroke-width="5" stroke-linecap="round"/>
+</symbol>
+<symbol id="plate-17" viewBox="0 0 600 320"><path fill="#1f3f66" d="M0 0H600V320H0Z"/><circle cx="300" cy="160" r="134" fill="#295282"/>
+<circle cx="512" cy="66" r="30" fill="#e9c46a" opacity="0.92"/>
+<path d="M150 236L112 300M450 236L488 300M300 240V300" stroke="#182923" stroke-width="8" stroke-linecap="round"/>
+<path d="M150 236L112 300M450 236L488 300M300 240V300" stroke="#fff4cf" stroke-width="3" stroke-linecap="round"/>
+<rect x="84" y="52" width="432" height="190" rx="6" fill="#182923" transform="translate(8 8)"/>
+<rect x="84" y="52" width="432" height="190" rx="6" fill="#fff4cf" stroke="#182923" stroke-width="3"/>
+<path d="M300 66V228" stroke="#182923" stroke-width="2" stroke-dasharray="5 7" opacity="0.5"/>
+<rect x="108" y="76" width="22" height="22" rx="3" fill="#2b7a78" stroke="#182923" stroke-width="2.5"/>
+<path d="M112 87L117 93L127 81" fill="none" stroke="#fff4cf" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="108" y="116" width="22" height="22" rx="3" fill="#2b7a78" stroke="#182923" stroke-width="2.5"/>
+<path d="M112 127L117 133L127 121" fill="none" stroke="#fff4cf" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="108" y="156" width="22" height="22" rx="3" fill="none" stroke="#182923" stroke-width="2.5"/>
+<rect x="108" y="196" width="22" height="22" rx="3" fill="none" stroke="#182923" stroke-width="2.5"/>
+<path d="M144 87H262M144 127H244M144 167H268M144 207H232" stroke="#182923" stroke-width="5" stroke-linecap="round" opacity="0.75"/>
+<rect x="326" y="84" width="62" height="40" rx="5" fill="#b8caf0" stroke="#182923" stroke-width="2.5"/>
+<rect x="432" y="84" width="62" height="40" rx="5" fill="#e2512f" stroke="#182923" stroke-width="2.5"/>
+<rect x="380" y="170" width="62" height="40" rx="5" fill="#e9c46a" stroke="#182923" stroke-width="2.5"/>
+<path d="M357 124V146H411V170M463 124V146H411" fill="none" stroke="#182923" stroke-width="3.5" stroke-linejoin="round"/>
+<path d="M232 262H368" stroke="#e2512f" stroke-width="7" stroke-linecap="round"/>
+</symbol>
+<symbol id="plate-18" viewBox="0 0 600 320"><path fill="#285b50" d="M0 0H600V320H0Z"/><path d="M0 40H600M0 80H600M0 120H600M0 160H600M0 200H600M0 240H600M0 280H600M40 0V320M80 0V320M120 0V320M160 0V320M200 0V320M240 0V320M280 0V320M320 0V320M360 0V320M400 0V320M440 0V320M480 0V320M520 0V320M560 0V320" fill="none" stroke="#30665a" stroke-width="1.5"/><circle cx="300" cy="160" r="134" fill="#347265"/>
+<circle cx="505" cy="70" r="34" fill="#e9c46a"/><circle cx="505" cy="70" r="46" fill="none" stroke="#fff4cf" stroke-width="2.5" stroke-dasharray="5 9"/>
+<rect x="128" y="52" width="250" height="46" fill="#182923" transform="translate(7 7)"/>
+<rect x="128" y="52" width="250" height="46" fill="#e2512f" stroke="#182923" stroke-width="3"/>
+<path d="M150 75H356" stroke="#fff4cf" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 16"/>
+<rect x="128" y="232" width="250" height="46" fill="#182923" transform="translate(7 7)"/>
+<rect x="128" y="232" width="250" height="46" fill="#b8caf0" stroke="#182923" stroke-width="3"/>
+<path d="M150 255H356" stroke="#182923" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 16" opacity="0.55"/>
+<path d="M190.0 100.0L190.0 112.0" stroke="#fff4cf" stroke-width="7" stroke-linecap="round" fill="none"/><path d="M190.0 128.0L180.4 112.0L199.6 112.0Z" fill="#fff4cf" stroke="#fff4cf" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="253" cy="166" r="46" fill="#182923" transform="translate(7 7)"/>
+<circle cx="253" cy="166" r="46" fill="#fff4cf" stroke="#182923" stroke-width="3"/>
+<circle cx="253" cy="166" r="30" fill="none" stroke="#182923" stroke-width="3"/>
+<path d="M253 136V146M253 186V196M223 166H233M273 166H283" stroke="#182923" stroke-width="3"/>
+<circle cx="253" cy="166" r="8" fill="#f08c50" stroke="#182923" stroke-width="2.5"/>
+<path d="M190.0 204.0L190.0 214.0" stroke="#b8caf0" stroke-width="7" stroke-linecap="round" fill="none"/><path d="M190.0 230.0L180.4 214.0L199.6 214.0Z" fill="#b8caf0" stroke="#b8caf0" stroke-width="2" stroke-linejoin="round"/>
+<path d="M299 166H330" stroke="#e9c46a" stroke-width="7" stroke-linecap="round"/>
+<path d="M326.0 166.0L354.0 166.0" stroke="#e9c46a" stroke-width="7" stroke-linecap="round" fill="none"/><path d="M372.0 166.0L354.0 176.8L354.0 155.2Z" fill="#e9c46a" stroke="#e9c46a" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="440" cy="176" r="62" fill="#182923" transform="translate(7 7)"/>
+<circle cx="440" cy="176" r="62" fill="#fff4cf" stroke="#182923" stroke-width="3"/>
+<circle cx="440" cy="176" r="48" fill="none" stroke="#182923" stroke-width="2.5"/>
+<path d="M440 128V224M392 176H488M406 142L474 210M406 210L474 142" stroke="#182923" stroke-width="4"/>
+<circle cx="440" cy="176" r="13" fill="#e2512f" stroke="#182923" stroke-width="3"/>
+<path d="M372 166H392" stroke="#182923" stroke-width="5"/>
+</symbol>
+<symbol id="plate-19" viewBox="0 0 600 320"><path fill="#285b50" d="M0 0H600V320H0Z"/><path d="M0 40H600M0 80H600M0 120H600M0 160H600M0 200H600M0 240H600M0 280H600M40 0V320M80 0V320M120 0V320M160 0V320M200 0V320M240 0V320M280 0V320M320 0V320M360 0V320M400 0V320M440 0V320M480 0V320M520 0V320M560 0V320" fill="none" stroke="#30665a" stroke-width="1.5"/><circle cx="300" cy="160" r="134" fill="#347265"/>
+<circle cx="512" cy="60" r="28" fill="#e9c46a"/>
+<path d="M52 70H196L262 100H338L404 70H548V176H404L338 146H262L196 176H52Z" fill="#182923" transform="translate(7 7)"/>
+<path d="M52 70H196L262 100H338L404 70H548V176H404L338 146H262L196 176H52Z" fill="#b8caf0" stroke="#182923" stroke-width="3" stroke-linejoin="round"/>
+<path d="M62 70H190L256 100H344L410 70H538V176H410L344 146H256L190 176H62Z" fill="#fff4cf" opacity="0.28"/>
+<path d="M62 92H200L266 114H334L400 92H538" fill="none" stroke="#182923" stroke-width="3" stroke-linecap="round" opacity="0.8"/>
+<path d="M62 123H538" fill="none" stroke="#e2512f" stroke-width="4.5" stroke-linecap="round"/>
+<path d="M62 154H200L266 132H334L400 154H538" fill="none" stroke="#182923" stroke-width="3" stroke-linecap="round" opacity="0.8"/>
+<path d="M76.0 123.0L105.0 123.0" stroke="#e2512f" stroke-width="4.5" stroke-linecap="round" fill="none"/><path d="M118.0 123.0L105.0 130.8L105.0 115.2Z" fill="#e2512f" stroke="#e2512f" stroke-width="2" stroke-linejoin="round"/><path d="M276.0 123.0L311.0 123.0" stroke="#e2512f" stroke-width="4.5" stroke-linecap="round" fill="none"/><path d="M324.0 123.0L311.0 130.8L311.0 115.2Z" fill="#e2512f" stroke="#e2512f" stroke-width="2" stroke-linejoin="round"/>
+<path d="M140 176V206M300 146V206" stroke="#fff4cf" stroke-width="7"/>
+<path d="M140 206V262Q140 290 168 290H272Q300 290 300 262V206" fill="none" stroke="#182923" stroke-width="17" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M140 206V262Q140 290 168 290H272Q300 290 300 262V206" fill="none" stroke="#fff4cf" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M140 226V262Q140 290 168 290H272Q300 290 300 262V250" fill="none" stroke="#e9c46a" stroke-width="10" stroke-linejoin="round"/>
+<path d="M140 214V226" stroke="#b8caf0" stroke-width="10"/>
+<path d="M124 226H156M284 250H316" stroke="#fff4cf" stroke-width="3"/>
+<path d="M112 226V250" stroke="#fff4cf" stroke-width="2.5" stroke-dasharray="3 4"/>
+<path d="M106 226H118M106 250H118" stroke="#fff4cf" stroke-width="2.5"/>
+</symbol>
+<symbol id="plate-20" viewBox="0 0 600 320"><path fill="#285b50" d="M0 0H600V320H0Z"/><path d="M0 40H600M0 80H600M0 120H600M0 160H600M0 200H600M0 240H600M0 280H600M40 0V320M80 0V320M120 0V320M160 0V320M200 0V320M240 0V320M280 0V320M320 0V320M360 0V320M400 0V320M440 0V320M480 0V320M520 0V320M560 0V320" fill="none" stroke="#30665a" stroke-width="1.5"/><circle cx="300" cy="160" r="134" fill="#347265"/>
+<path d="M40 92C170 92 250 50 380 62C470 70 520 86 566 96" fill="none" stroke="#fff4cf" stroke-width="4" stroke-linecap="round"/>
+<path d="M40 128C150 128 220 92 360 100C450 106 510 118 566 126" fill="none" stroke="#fff4cf" stroke-width="4" stroke-linecap="round"/>
+<path d="M40 236C160 236 260 246 380 236C470 228 520 226 566 228" fill="none" stroke="#fff4cf" stroke-width="4" stroke-linecap="round"/>
+<path d="M40 270C160 270 280 276 400 268C480 262 530 260 566 262" fill="none" stroke="#fff4cf" stroke-width="4" stroke-linecap="round" opacity="0.7"/>
+<path d="M118 196C150 128 250 104 350 128C420 144 470 170 512 190C430 206 300 214 200 208C160 206 132 202 118 196Z" fill="#182923" transform="translate(7 7)"/>
+<path d="M118 196C150 128 250 104 350 128C420 144 470 170 512 190C430 206 300 214 200 208C160 206 132 202 118 196Z" fill="#e9c46a" stroke="#182923" stroke-width="3" stroke-linejoin="round"/>
+<path d="M140 192C190 160 270 146 350 156C410 164 460 178 496 190" fill="none" stroke="#182923" stroke-width="2.5" stroke-dasharray="7 6"/>
+<path d="M290.0 150.0L290.0 62.0" stroke="#e2512f" stroke-width="8" stroke-linecap="round" fill="none"/><path d="M290.0 40.0L303.2 62.0L276.8 62.0Z" fill="#e2512f" stroke="#e2512f" stroke-width="2" stroke-linejoin="round"/><path d="M470.0 196.0L546.0 196.0" stroke="#b8caf0" stroke-width="8" stroke-linecap="round" fill="none"/><path d="M566.0 196.0L546.0 208.0L546.0 184.0Z" fill="#b8caf0" stroke="#b8caf0" stroke-width="2" stroke-linejoin="round"/>
+<path d="M40 164H92" stroke="#fff4cf" stroke-width="5" stroke-linecap="round"/>
+<path d="M80 154L96 164L80 174" fill="none" stroke="#fff4cf" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+</symbol>
+<symbol id="plate-21" viewBox="0 0 600 320"><path fill="#285b50" d="M0 0H600V320H0Z"/><path d="M0 40H600M0 80H600M0 120H600M0 160H600M0 200H600M0 240H600M0 280H600M40 0V320M80 0V320M120 0V320M160 0V320M200 0V320M240 0V320M280 0V320M320 0V320M360 0V320M400 0V320M440 0V320M480 0V320M520 0V320M560 0V320" fill="none" stroke="#30665a" stroke-width="1.5"/><circle cx="300" cy="160" r="134" fill="#347265"/><path d="M78 78H120 M120 78H162 M162 78H204 M204 78H246 M246 78H288 M78 78L99 120 M120 78L99 120 M120 78L141 120 M162 78L141 120 M162 78L183 120 M204 78L183 120 M204 78L225 120 M246 78L225 120 M246 78L267 120 M99 120H141 M141 120H183 M183 120H225 M225 120H267 M99 120L78 162 M99 120L120 162 M141 120L120 162 M141 120L162 162 M183 120L162 162 M183 120L204 162 M225 120L204 162 M78 162H120 M120 162H162 M162 162H204 M204 162H246 M78 162L99 204 M120 162L99 204 M120 162L141 204 M162 162L141 204 M162 162L183 204 M204 162L183 204 M204 162L225 204 M99 204H141 M141 204H183 M183 204H225 M225 204H267 M99 204L78 246 M99 204L120 246 M141 204L120 246 M141 204L162 246 M183 204L162 246 M183 204L204 246 M225 204L204 246 M225 204L246 246 M267 204L246 246 M78 246H120 M120 246H162 M162 246H204 M204 246H246 M246 246H288" stroke="#fff4cf" stroke-width="3" fill="none" opacity="0.85"/><circle cx="78" cy="78" r="13" fill="#e9c46a" stroke="#182923" stroke-width="2.5"/><circle cx="120" cy="78" r="13" fill="#e9c46a" stroke="#182923" stroke-width="2.5"/><circle cx="162" cy="78" r="13" fill="#e9c46a" stroke="#182923" stroke-width="2.5"/><circle cx="204" cy="78" r="13" fill="#e9c46a" stroke="#182923" stroke-width="2.5"/><circle cx="246" cy="78" r="13" fill="#e9c46a" stroke="#182923" stroke-width="2.5"/><circle cx="99" cy="120" r="13" fill="#e9c46a" stroke="#182923" stroke-width="2.5"/><circle cx="141" cy="120" r="13" fill="#e9c46a" stroke="#182923" stroke-width="2.5"/><circle cx="183" cy="120" r="13" fill="#e9c46a" stroke="#182923" stroke-width="2.5"/><circle cx="225" cy="120" r="13" fill="#e9c46a" stroke="#182923" stroke-width="2.5"/><circle cx="267" cy="120" r="13" fill="#e9c46a" stroke="#182923" stroke-width="2.5"/><circle cx="78" cy="162" r="13" fill="#e9c46a" stroke="#182923" stroke-width="2.5"/><circle cx="120" cy="162" r="13" fill="#e9c46a" stroke="#182923" stroke-width="2.5"/><circle cx="162" cy="162" r="13" fill="#e2512f" stroke="#182923" stroke-width="2.5"/><circle cx="204" cy="162" r="13" fill="#e2512f" stroke="#182923" stroke-width="2.5"/><circle cx="99" cy="204" r="13" fill="#e9c46a" stroke="#182923" stroke-width="2.5"/><circle cx="141" cy="204" r="13" fill="#e9c46a" stroke="#182923" stroke-width="2.5"/><circle cx="183" cy="204" r="13" fill="#e9c46a" stroke="#182923" stroke-width="2.5"/><circle cx="225" cy="204" r="13" fill="#e9c46a" stroke="#182923" stroke-width="2.5"/><circle cx="267" cy="204" r="13" fill="#e9c46a" stroke="#182923" stroke-width="2.5"/><circle cx="78" cy="246" r="13" fill="#e9c46a" stroke="#182923" stroke-width="2.5"/><circle cx="120" cy="246" r="13" fill="#e9c46a" stroke="#182923" stroke-width="2.5"/><circle cx="162" cy="246" r="13" fill="#e9c46a" stroke="#182923" stroke-width="2.5"/><circle cx="204" cy="246" r="13" fill="#e9c46a" stroke="#182923" stroke-width="2.5"/><circle cx="246" cy="246" r="13" fill="#e9c46a" stroke="#182923" stroke-width="2.5"/>
+<path d="M330 262H566M330 262V60" stroke="#fff4cf" stroke-width="4" stroke-linecap="round"/>
+<path d="M330 262L392 110C420 70 470 78 492 112C506 136 512 160 540 176" fill="none" stroke="#e9c46a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M392 110L404 96" stroke="#e2512f" stroke-width="0"/>
+<circle cx="392" cy="110" r="9" fill="#e2512f" stroke="#182923" stroke-width="2.5"/>
+<circle cx="470" cy="86" r="9" fill="#fff4cf" stroke="#182923" stroke-width="2.5"/>
+<path d="M540 164V188M528 176H552" stroke="#e2512f" stroke-width="6" stroke-linecap="round"/>
+<path d="M392 110V262" stroke="#fff4cf" stroke-width="2" stroke-dasharray="4 6" opacity="0.7"/>
+</symbol>
+<symbol id="plate-22" viewBox="0 0 600 320"><path fill="#285b50" d="M0 0H600V320H0Z"/><path d="M0 40H600M0 80H600M0 120H600M0 160H600M0 200H600M0 240H600M0 280H600M40 0V320M80 0V320M120 0V320M160 0V320M200 0V320M240 0V320M280 0V320M320 0V320M360 0V320M400 0V320M440 0V320M480 0V320M520 0V320M560 0V320" fill="none" stroke="#30665a" stroke-width="1.5"/><circle cx="300" cy="160" r="134" fill="#347265"/>
+<path d="M110 84H236M316 84H490V112M490 214V252H372M292 252H110V196M110 164V84" fill="none" stroke="#fff4cf" stroke-width="5" stroke-linejoin="round"/>
+<path d="M88 164H132M98 196H122" stroke="#fff4cf" stroke-width="6" stroke-linecap="round"/>
+<rect x="236" y="68" width="80" height="32" fill="#182923" transform="translate(5 5)"/>
+<rect x="236" y="68" width="80" height="32" fill="#e9c46a" stroke="#182923" stroke-width="3"/>
+<path d="M490 112V126L470 134L510 148L470 162L510 176L470 190L490 200V214" fill="none" stroke="#e2512f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="292" y="234" width="80" height="36" rx="4" fill="#182923" transform="translate(5 5)"/>
+<rect x="292" y="234" width="80" height="36" rx="4" fill="#b8caf0" stroke="#182923" stroke-width="3"/>
+<path d="M302 258H312V244H326V258H340V244H354V258H362" fill="none" stroke="#182923" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="490" cy="84" r="7" fill="#e9c46a" stroke="#182923" stroke-width="2.5"/>
+<circle cx="110" cy="252" r="7" fill="#e9c46a" stroke="#182923" stroke-width="2.5"/>
+<path d="M262 150V214" stroke="#fff4cf" stroke-width="6" stroke-linecap="round"/>
+<path d="M262 164L300 140V118M262 200L300 224V252" stroke="#fff4cf" stroke-width="5" stroke-linecap="round" fill="none"/>
+<path d="M286 216L300 224L284 228Z" fill="#fff4cf" stroke="#fff4cf" stroke-width="2" stroke-linejoin="round"/>
+<path d="M196 182H262" stroke="#fff4cf" stroke-width="5"/>
+<rect x="172" y="172" width="24" height="20" fill="#e9c46a" stroke="#182923" stroke-width="2.5"/>
+<path d="M172 182H150V252" fill="none" stroke="#fff4cf" stroke-width="5" stroke-linejoin="round"/>
+<circle cx="150" cy="252" r="6" fill="#e9c46a" stroke="#182923" stroke-width="2.5"/>
+</symbol>
+<symbol id="plate-23" viewBox="0 0 600 320"><path fill="#285b50" d="M0 0H600V320H0Z"/><path d="M0 40H600M0 80H600M0 120H600M0 160H600M0 200H600M0 240H600M0 280H600M40 0V320M80 0V320M120 0V320M160 0V320M200 0V320M240 0V320M280 0V320M320 0V320M360 0V320M400 0V320M440 0V320M480 0V320M520 0V320M560 0V320" fill="none" stroke="#30665a" stroke-width="1.5"/><circle cx="300" cy="160" r="134" fill="#347265"/>
+<circle cx="84" cy="66" r="26" fill="#e9c46a"/>
+<path d="M160 206V276M440 206V276" stroke="#182923" stroke-width="28"/>
+<path d="M160 206V276M440 206V276" stroke="#fff4cf" stroke-width="20"/>
+<path d="M84 206H516" stroke="#fff4cf" stroke-width="8" stroke-linecap="round"/>
+<path d="M100 206L170 112H430L500 206" fill="none" stroke="#e9c46a" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M170 112L230 206L300 112L370 206L430 112" fill="none" stroke="#b8caf0" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M100 206H500" stroke="#e2512f" stroke-width="9" stroke-linecap="round"/>
+<circle cx="100" cy="206" r="8" fill="#fff4cf" stroke="#182923" stroke-width="3"/><circle cx="170" cy="206" r="8" fill="#fff4cf" stroke="#182923" stroke-width="3"/><circle cx="230" cy="206" r="8" fill="#fff4cf" stroke="#182923" stroke-width="3"/><circle cx="300" cy="206" r="8" fill="#fff4cf" stroke="#182923" stroke-width="3"/><circle cx="370" cy="206" r="8" fill="#fff4cf" stroke="#182923" stroke-width="3"/><circle cx="430" cy="206" r="8" fill="#fff4cf" stroke="#182923" stroke-width="3"/><circle cx="500" cy="206" r="8" fill="#fff4cf" stroke="#182923" stroke-width="3"/><circle cx="170" cy="112" r="8" fill="#fff4cf" stroke="#182923" stroke-width="3"/><circle cx="300" cy="112" r="8" fill="#fff4cf" stroke="#182923" stroke-width="3"/><circle cx="430" cy="112" r="8" fill="#fff4cf" stroke="#182923" stroke-width="3"/><path d="M300.0 40.0L300.0 80.0" stroke="#e2512f" stroke-width="8" stroke-linecap="round" fill="none"/><path d="M300.0 100.0L288.0 80.0L312.0 80.0Z" fill="#e2512f" stroke="#e2512f" stroke-width="2" stroke-linejoin="round"/>
+<path d="M110 278H490" stroke="#fff4cf" stroke-width="4" stroke-linecap="round" opacity="0.8"/>
+</symbol>
+<symbol id="plate-24" viewBox="0 0 600 320"><path fill="#285b50" d="M0 0H600V320H0Z"/><path d="M0 40H600M0 80H600M0 120H600M0 160H600M0 200H600M0 240H600M0 280H600M40 0V320M80 0V320M120 0V320M160 0V320M200 0V320M240 0V320M280 0V320M320 0V320M360 0V320M400 0V320M440 0V320M480 0V320M520 0V320M560 0V320" fill="none" stroke="#30665a" stroke-width="1.5"/><circle cx="300" cy="160" r="134" fill="#347265"/>
+<circle cx="404" cy="168" r="62" fill="none" stroke="#fff4cf" stroke-width="3" stroke-dasharray="6 8" opacity="0.85"/>
+<ellipse cx="364" cy="168" rx="150" ry="104" fill="none" stroke="#e9c46a" stroke-width="4" transform="rotate(-20 364 168)"/>
+<circle cx="404" cy="168" r="124" fill="none" stroke="#b8caf0" stroke-width="3" stroke-dasharray="6 8" opacity="0.9"/>
+<circle cx="404" cy="168" r="40" fill="#182923" transform="translate(6 6)"/>
+<circle cx="404" cy="168" r="40" fill="#b8caf0" stroke="#182923" stroke-width="3"/>
+<path d="M376 154C394 146 418 150 434 160M372 180C392 190 420 190 438 180" fill="none" stroke="#182923" stroke-width="3" opacity="0.6"/>
+<path d="M104 206V112C104 74 128 44 128 44C128 44 152 74 152 112V206Z" fill="#182923" transform="translate(7 7)"/>
+<path d="M104 206V112C104 74 128 44 128 44C128 44 152 74 152 112V206Z" fill="#fff4cf" stroke="#182923" stroke-width="3" stroke-linejoin="round"/>
+<path d="M128 44C136 56 146 76 150 98H106C110 76 120 56 128 44Z" fill="#e2512f" stroke="#182923" stroke-width="3" stroke-linejoin="round"/>
+<path d="M104 146H152" stroke="#182923" stroke-width="3"/>
+<circle cx="128" cy="124" r="11" fill="#b8caf0" stroke="#182923" stroke-width="3"/>
+<path d="M104 170L80 206H104ZM152 170L176 206H152Z" fill="#e2512f" stroke="#182923" stroke-width="3" stroke-linejoin="round"/>
+<path d="M104 206H152V228H104Z" fill="#e9c46a" stroke="#182923" stroke-width="3"/>
+<path d="M112 228L128 276L144 228Z" fill="#f08c50" stroke="#182923" stroke-width="3" stroke-linejoin="round"/>
+<path d="M120 228L128 254L136 228Z" fill="#fff4cf"/>
+<circle cx="492" cy="112" r="10" fill="#e2512f" stroke="#182923" stroke-width="2.5"/><path d="M506.0 100.0L524.2 87.0" stroke="#fff4cf" stroke-width="4" stroke-linecap="round" fill="none"/><path d="M534.0 80.0L528.4 92.8L520.1 81.1Z" fill="#fff4cf" stroke="#fff4cf" stroke-width="2" stroke-linejoin="round"/></symbol>
 </defs></svg>
 <main id="top">
 <header class="top">
  <div class="mark"><svg aria-hidden="true" viewBox="0 0 48 39"><path d="M1 7L22 15V38L1 30ZM47 7L26 15V38L47 30Z" fill="currentColor"/><path d="M6 0L24 9L42 0V6L24 13L6 6Z" fill="#e44b21"/></svg>The Reading Room</div>
- <div class="totals"><span id="count">17 guides</span><i></i><span id="pages">200 pages</span></div>
+ <div class="totals"><span id="count">24 guides</span><i></i><span id="pages">256 pages</span></div>
 </header>
 <h1>Field <em>Guides</em><span>.</span></h1>
 <input type="radio" name="topic" id="all" checked>
@@ -121,13 +305,14 @@ article:has(.read:focus-visible){outline:2px solid var(--verm);outline-offset:6p
 <input type="radio" name="topic" id="strategy">
 <input type="radio" name="topic" id="behavior">
 <input type="radio" name="topic" id="health">
+<input type="radio" name="topic" id="software">
 <input type="radio" name="topic" id="engineering">
 <input type="radio" name="topic" id="more" disabled>
 <input type="radio" name="mode" id="grid" checked>
 <input type="radio" name="mode" id="list">
 <div class="tools">
  <nav aria-label="Filter by topic" class="tabs">
-  <label for="all">All guides</label><label for="thinking">Thinking</label><label for="strategy">Strategy</label><label for="behavior">Behavior</label><label for="health">Health</label><label for="engineering">Engineering</label><label for="more" style="display:none">More</label>
+  <label for="all">All guides</label><label for="thinking">Thinking</label><label for="strategy">Strategy</label><label for="behavior">Behavior</label><label for="health">Health</label><label for="software">Software</label><label for="engineering">Engineering</label><label for="more" style="display:none">More</label>
  </nav>
  <div class="views" role="group" aria-label="Layout">
   <label for="grid" title="Grid view"><span class="hide">Grid view</span><svg viewBox="0 0 20 20" aria-hidden="true" fill="currentColor"><rect x="1" y="1" width="7.6" height="7.6" rx="1"/><rect x="11.4" y="1" width="7.6" height="7.6" rx="1"/><rect x="1" y="11.4" width="7.6" height="7.6" rx="1"/><rect x="11.4" y="11.4" width="7.6" height="7.6" rx="1"/></svg></label>
@@ -191,35 +376,70 @@ article:has(.read:focus-visible){outline:2px solid var(--verm);outline-offset:6p
  <div class="info"><div class="meta"><span>Thinking</span><span>9 pages</span></div><h2>Economics Explained</h2></div>
  <div class="strip"><a class="action read" href="HTML/economics-explained.html" aria-label="Read Economics Explained"><span>Read<span class="long"> guide</span></span><svg aria-hidden="true"><use href="#arrow"/></svg></a><a class="action pdf" href="PDF/economics-explained.pdf" aria-label="Open Economics Explained as a PDF"><svg aria-hidden="true"><use href="#file"/></svg>PDF</a></div>
 </article>
-<article class="engineering">
+<article class="software">
  <figure class="cover" aria-hidden="true"><svg viewBox="0 0 600 320"><use href="#plate-12"/></svg><span class="serial">12</span></figure>
- <div class="info"><div class="meta"><span>Engineering</span><span>20 pages</span></div><h2>SQL from Zero to Pro 2027</h2></div>
+ <div class="info"><div class="meta"><span>Software</span><span>20 pages</span></div><h2>SQL from Zero to Pro 2027</h2></div>
  <div class="strip"><a class="action read" href="HTML/sql-from-zero-to-pro.html" aria-label="Read SQL from Zero to Pro 2027"><span>Read<span class="long"> guide</span></span><svg aria-hidden="true"><use href="#arrow"/></svg></a><a class="action pdf" href="PDF/sql-from-zero-to-pro.pdf" aria-label="Open SQL from Zero to Pro 2027 as a PDF"><svg aria-hidden="true"><use href="#file"/></svg>PDF</a></div>
 </article>
-<article class="engineering">
- <figure class="cover" aria-hidden="true"><svg viewBox="0 0 600 320"><use href="#plate-12"/></svg><span class="serial">13</span></figure>
- <div class="info"><div class="meta"><span>Engineering</span><span>14 pages</span></div><h2>How to Become a Forward Deployed Engineer in 2027</h2></div>
+<article class="software">
+ <figure class="cover" aria-hidden="true"><svg viewBox="0 0 600 320"><use href="#plate-14"/></svg><span class="serial">13</span></figure>
+ <div class="info"><div class="meta"><span>Software</span><span>14 pages</span></div><h2>How to Become a Forward Deployed Engineer in 2027</h2></div>
  <div class="strip"><a class="action read" href="HTML/forward-deployed-engineer.html" aria-label="Read How to Become a Forward Deployed Engineer in 2027"><span>Read<span class="long"> guide</span></span><svg aria-hidden="true"><use href="#arrow"/></svg></a><a class="action pdf" href="PDF/forward-deployed-engineer.pdf" aria-label="Open How to Become a Forward Deployed Engineer in 2027 as a PDF"><svg aria-hidden="true"><use href="#file"/></svg>PDF</a></div>
 </article>
-<article class="engineering">
- <figure class="cover" aria-hidden="true"><svg viewBox="0 0 600 320"><use href="#plate-12"/></svg><span class="serial">14</span></figure>
- <div class="info"><div class="meta"><span>Engineering</span><span>20 pages</span></div><h2>The System Design Playbook 2027</h2></div>
+<article class="software">
+ <figure class="cover" aria-hidden="true"><svg viewBox="0 0 600 320"><use href="#plate-15"/></svg><span class="serial">14</span></figure>
+ <div class="info"><div class="meta"><span>Software</span><span>20 pages</span></div><h2>The System Design Playbook 2027</h2></div>
  <div class="strip"><a class="action read" href="HTML/system-design-playbook.html" aria-label="Read The System Design Playbook 2027"><span>Read<span class="long"> guide</span></span><svg aria-hidden="true"><use href="#arrow"/></svg></a><a class="action pdf" href="PDF/system-design-playbook.pdf" aria-label="Open The System Design Playbook 2027 as a PDF"><svg aria-hidden="true"><use href="#file"/></svg>PDF</a></div>
 </article>
-<article class="engineering">
- <figure class="cover" aria-hidden="true"><svg viewBox="0 0 600 320"><use href="#plate-12"/></svg><span class="serial">15</span></figure>
- <div class="info"><div class="meta"><span>Engineering</span><span>20 pages</span></div><h2>The DSA Roadmap: From Zero to OA Ready for 2027</h2></div>
+<article class="software">
+ <figure class="cover" aria-hidden="true"><svg viewBox="0 0 600 320"><use href="#plate-16"/></svg><span class="serial">15</span></figure>
+ <div class="info"><div class="meta"><span>Software</span><span>20 pages</span></div><h2>The DSA Roadmap: From Zero to OA Ready for 2027</h2></div>
  <div class="strip"><a class="action read" href="HTML/dsa-roadmap.html" aria-label="Read The DSA Roadmap: From Zero to OA Ready for 2027"><span>Read<span class="long"> guide</span></span><svg aria-hidden="true"><use href="#arrow"/></svg></a><a class="action pdf" href="PDF/dsa-roadmap.pdf" aria-label="Open The DSA Roadmap: From Zero to OA Ready for 2027 as a PDF"><svg aria-hidden="true"><use href="#file"/></svg>PDF</a></div>
 </article>
-<article class="engineering">
- <figure class="cover" aria-hidden="true"><svg viewBox="0 0 600 320"><use href="#plate-12"/></svg><span class="serial">16</span></figure>
- <div class="info"><div class="meta"><span>Engineering</span><span>14 pages</span></div><h2>The FDE Interview Playbook 2027</h2></div>
+<article class="software">
+ <figure class="cover" aria-hidden="true"><svg viewBox="0 0 600 320"><use href="#plate-17"/></svg><span class="serial">16</span></figure>
+ <div class="info"><div class="meta"><span>Software</span><span>14 pages</span></div><h2>The FDE Interview Playbook 2027</h2></div>
  <div class="strip"><a class="action read" href="HTML/fde-interview-playbook.html" aria-label="Read The FDE Interview Playbook 2027"><span>Read<span class="long"> guide</span></span><svg aria-hidden="true"><use href="#arrow"/></svg></a><a class="action pdf" href="PDF/fde-interview-playbook.pdf" aria-label="Open The FDE Interview Playbook 2027 as a PDF"><svg aria-hidden="true"><use href="#file"/></svg>PDF</a></div>
 </article>
 <article class="engineering">
- <figure class="cover" aria-hidden="true"><svg viewBox="0 0 600 320"><use href="#plate-12"/></svg><span class="serial">17</span></figure>
+ <figure class="cover" aria-hidden="true"><svg viewBox="0 0 600 320"><use href="#plate-13"/></svg><span class="serial">17</span></figure>
  <div class="info"><div class="meta"><span>Engineering</span><span>8 pages</span></div><h2>How Heat Moves: Three Paths from a Mug to a Spacecraft</h2></div>
  <div class="strip"><a class="action read" href="HTML/how-heat-moves.html" aria-label="Read How Heat Moves: Three Paths from a Mug to a Spacecraft"><span>Read<span class="long"> guide</span></span><svg aria-hidden="true"><use href="#arrow"/></svg></a><a class="action pdf" href="PDF/how-heat-moves.pdf" aria-label="Open How Heat Moves: Three Paths from a Mug to a Spacecraft as a PDF"><svg aria-hidden="true"><use href="#file"/></svg>PDF</a></div>
+</article>
+<article class="engineering">
+ <figure class="cover" aria-hidden="true"><svg viewBox="0 0 600 320"><use href="#plate-18"/></svg><span class="serial">18</span></figure>
+ <div class="info"><div class="meta"><span>Engineering</span><span>8 pages</span></div><h2>Where Energy Goes: Four Laws from a Kettle to a Power Plant</h2></div>
+ <div class="strip"><a class="action read" href="HTML/thermodynamics.html" aria-label="Read Where Energy Goes: Four Laws from a Kettle to a Power Plant"><span>Read<span class="long"> guide</span></span><svg aria-hidden="true"><use href="#arrow"/></svg></a><a class="action pdf" href="PDF/thermodynamics.pdf" aria-label="Open Where Energy Goes: Four Laws from a Kettle to a Power Plant as a PDF"><svg aria-hidden="true"><use href="#file"/></svg>PDF</a></div>
+</article>
+<article class="engineering">
+ <figure class="cover" aria-hidden="true"><svg viewBox="0 0 600 320"><use href="#plate-19"/></svg><span class="serial">19</span></figure>
+ <div class="info"><div class="meta"><span>Engineering</span><span>8 pages</span></div><h2>How Fluids Move: Pressure, Friction, and Wakes from a Tap to a Propeller</h2></div>
+ <div class="strip"><a class="action read" href="HTML/fluid-dynamics.html" aria-label="Read How Fluids Move: Pressure, Friction, and Wakes from a Tap to a Propeller"><span>Read<span class="long"> guide</span></span><svg aria-hidden="true"><use href="#arrow"/></svg></a><a class="action pdf" href="PDF/fluid-dynamics.pdf" aria-label="Open How Fluids Move: Pressure, Friction, and Wakes from a Tap to a Propeller as a PDF"><svg aria-hidden="true"><use href="#file"/></svg>PDF</a></div>
+</article>
+<article class="engineering">
+ <figure class="cover" aria-hidden="true"><svg viewBox="0 0 600 320"><use href="#plate-20"/></svg><span class="serial">20</span></figure>
+ <div class="info"><div class="meta"><span>Engineering</span><span>8 pages</span></div><h2>How Wings Hold Up the Sky: Air, Lift, and the Price of Speed</h2></div>
+ <div class="strip"><a class="action read" href="HTML/aerodynamics.html" aria-label="Read How Wings Hold Up the Sky: Air, Lift, and the Price of Speed"><span>Read<span class="long"> guide</span></span><svg aria-hidden="true"><use href="#arrow"/></svg></a><a class="action pdf" href="PDF/aerodynamics.pdf" aria-label="Open How Wings Hold Up the Sky: Air, Lift, and the Price of Speed as a PDF"><svg aria-hidden="true"><use href="#file"/></svg>PDF</a></div>
+</article>
+<article class="engineering">
+ <figure class="cover" aria-hidden="true"><svg viewBox="0 0 600 320"><use href="#plate-21"/></svg><span class="serial">21</span></figure>
+ <div class="info"><div class="meta"><span>Engineering</span><span>8 pages</span></div><h2>Why Things Bend, Stretch, and Snap: Materials from Atoms to Failure</h2></div>
+ <div class="strip"><a class="action read" href="HTML/materials-engineering.html" aria-label="Read Why Things Bend, Stretch, and Snap: Materials from Atoms to Failure"><span>Read<span class="long"> guide</span></span><svg aria-hidden="true"><use href="#arrow"/></svg></a><a class="action pdf" href="PDF/materials-engineering.pdf" aria-label="Open Why Things Bend, Stretch, and Snap: Materials from Atoms to Failure as a PDF"><svg aria-hidden="true"><use href="#file"/></svg>PDF</a></div>
+</article>
+<article class="engineering">
+ <figure class="cover" aria-hidden="true"><svg viewBox="0 0 600 320"><use href="#plate-22"/></svg><span class="serial">22</span></figure>
+ <div class="info"><div class="meta"><span>Engineering</span><span>8 pages</span></div><h2>How Circuits Steer Charge: From a Single LED to a Switching Supply</h2></div>
+ <div class="strip"><a class="action read" href="HTML/electronics-engineering.html" aria-label="Read How Circuits Steer Charge: From a Single LED to a Switching Supply"><span>Read<span class="long"> guide</span></span><svg aria-hidden="true"><use href="#arrow"/></svg></a><a class="action pdf" href="PDF/electronics-engineering.pdf" aria-label="Open How Circuits Steer Charge: From a Single LED to a Switching Supply as a PDF"><svg aria-hidden="true"><use href="#file"/></svg>PDF</a></div>
+</article>
+<article class="engineering">
+ <figure class="cover" aria-hidden="true"><svg viewBox="0 0 600 320"><use href="#plate-23"/></svg><span class="serial">23</span></figure>
+ <div class="info"><div class="meta"><span>Engineering</span><span>8 pages</span></div><h2>Why Structures Stand: Forces, Shapes, and Margins from Joist to Tower</h2></div>
+ <div class="strip"><a class="action read" href="HTML/structural-engineering.html" aria-label="Read Why Structures Stand: Forces, Shapes, and Margins from Joist to Tower"><span>Read<span class="long"> guide</span></span><svg aria-hidden="true"><use href="#arrow"/></svg></a><a class="action pdf" href="PDF/structural-engineering.pdf" aria-label="Open Why Structures Stand: Forces, Shapes, and Margins from Joist to Tower as a PDF"><svg aria-hidden="true"><use href="#file"/></svg>PDF</a></div>
+</article>
+<article class="engineering">
+ <figure class="cover" aria-hidden="true"><svg viewBox="0 0 600 320"><use href="#plate-24"/></svg><span class="serial">24</span></figure>
+ <div class="info"><div class="meta"><span>Engineering</span><span>8 pages</span></div><h2>How Spacecraft Fly: Orbits, Rockets, and Survival in Space</h2></div>
+ <div class="strip"><a class="action read" href="HTML/space-engineering.html" aria-label="Read How Spacecraft Fly: Orbits, Rockets, and Survival in Space"><span>Read<span class="long"> guide</span></span><svg aria-hidden="true"><use href="#arrow"/></svg></a><a class="action pdf" href="PDF/space-engineering.pdf" aria-label="Open How Spacecraft Fly: Orbits, Rockets, and Survival in Space as a PDF"><svg aria-hidden="true"><use href="#file"/></svg>PDF</a></div>
 </article>
 <!-- guides end -->
 </section>

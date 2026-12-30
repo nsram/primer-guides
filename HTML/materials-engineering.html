@@ -1,0 +1,790 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Why Things Bend, Stretch, and Snap: Materials from Atoms to Failure</title>
+<style>
+@page{size:7.2in 9.0in;margin:0}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:#ececeb;color:#1A1E1C;font-family:"EB Garamond",Georgia,"Liberation Serif","Times New Roman",serif;font-size:10pt;line-height:1.42;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+.guide-nav{position:sticky;top:0;z-index:100;background:rgba(249,248,242,.95);backdrop-filter:blur(6px);border-bottom:1px solid #c9cdc2;padding:10px 16px;margin-bottom:20px;font-family:Arial,"Helvetica Neue",sans-serif}
+.guide-nav-inner{max-width:7.2in;margin:0 auto;display:flex;align-items:center;justify-content:space-between}
+.guide-back{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border-radius:99px;background:#152520;color:#f9f8f2;text-decoration:none;font-size:13px;font-weight:600;letter-spacing:.02em}
+.guide-back:hover{background:#1F6E4A}
+.guide-tag{font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#566059}
+.page{position:relative;background:#fff;width:7.2in;min-height:9.0in;margin:0 auto 20px;padding:0.52in 0.52in 0.50in;box-shadow:0 1px 10px rgba(0,0,0,.12);break-after:page;break-inside:avoid}
+.page:last-of-type{break-after:auto}
+.runhead{display:flex;justify-content:space-between;align-items:center;font-family:"Helvetica Neue",Arial,sans-serif;font-size:6.8pt;letter-spacing:.09em;text-transform:uppercase;color:#5C6460;border-bottom:0.5pt solid #C8CDC6;padding-bottom:5pt;margin-bottom:12pt}
+.title-bar{height:2.6pt;background:linear-gradient(90deg,#1E4D7B 0%,#1F6E4A 52%,#C93D1F 100%);margin-bottom:7pt}
+h1.primer-title{margin:0;font-weight:400;font-size:23.5pt;line-height:1.15;color:#1A1E1C}
+h1.primer-title em{font-style:italic}
+.title-rule{height:0.6pt;background:#C8CDC6;margin:8pt 0 11pt}
+.cols{display:grid;grid-template-columns:1fr 1fr;column-gap:0.34in;position:relative}
+.cols::after{content:"";position:absolute;top:0;bottom:0;left:50%;width:0.5pt;background:#C8CDC6;transform:translateX(-0.25pt)}
+.col{min-width:0}
+.dropcap::first-letter{float:left;font-size:34pt;line-height:0.82;padding-right:5pt;padding-top:3pt;font-weight:400;color:#1F6E4A}
+p{margin:0 0 6pt;text-align:justify;hyphens:auto}
+.sec-label{font-family:"Helvetica Neue",Arial,sans-serif;font-size:6.8pt;letter-spacing:.12em;text-transform:uppercase;color:#5C6460;margin:8pt 0 2pt}
+.col > .sec-label:first-child{margin-top:0}
+h2.sec-head{margin:0 0 5pt;font-size:11.3pt;line-height:1.18;font-weight:700;color:#1A1E1C;text-align:left}
+.eq{text-align:center;font-style:italic;font-size:10.3pt;margin:5pt 0 6pt}
+.eq sub,.eq sup{font-style:normal;font-size:74%}
+.fig{margin:6pt 0 7pt;text-align:center}
+.fig svg{width:100%;height:auto;display:block}
+.rule-box{background:#F7F6F1;border:0.6pt solid #C8CDC6;border-left:2.2pt solid #1F6E4A;padding:6pt 8pt;margin:6pt 0 7pt}
+.rule-tag{font-family:"Helvetica Neue",Arial,sans-serif;font-size:6.4pt;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#1F6E4A;margin-bottom:2pt}
+.rule-box p{margin:0;font-style:italic;font-size:9.1pt;line-height:1.34;text-align:left}
+.note{border-top:0.5pt solid #C8CDC6;padding-top:4pt;margin-top:8pt;font-size:7.8pt;line-height:1.32;color:#5C6460;text-align:left}
+.note b{font-family:"Helvetica Neue",Arial,sans-serif;font-size:6.3pt;letter-spacing:.09em;text-transform:uppercase;color:#5C6460;margin-right:4pt}
+.eq-table{width:100%;border-collapse:collapse;font-size:8.4pt;line-height:1.38}
+.eq-table td{padding:1.5pt 3pt 1.5pt 0;vertical-align:top}
+.eq-table td:first-child{font-weight:600;white-space:nowrap}
+.eq-table td:nth-child(2){font-style:italic;white-space:nowrap}
+.audit-box{background:#F7F6F1;border:0.6pt solid #C8CDC6;border-left:2.2pt solid #1F6E4A;padding:7pt 8.5pt;margin:7pt 0}
+.audit-line{display:flex;align-items:flex-end;gap:5pt;font-size:8.6pt;margin:5.5pt 0;text-align:left}
+.audit-line strong{white-space:nowrap}
+.audit-line span{flex:1;border-bottom:0.5pt solid #888;height:10pt}
+@media print{body{background:#fff}.guide-nav{display:none}.page{margin:0;box-shadow:none;width:100%;min-height:9.0in}}
+@media (max-width:740px){.page{width:auto;min-height:auto;margin:0 0 14px;padding:18px}.cols{grid-template-columns:1fr}.cols::after{display:none}}
+@media screen{
+  .guide-nav .guide-nav-inner{max-width:1100px;flex-wrap:wrap;justify-content:flex-start;gap:8px 16px}
+  .guide-nav .guide-back,.guide-nav .guide-tag{flex:0 0 auto;white-space:nowrap}
+  .guide-nav .pg-guide{min-width:0;max-width:100%;gap:6px 8px}
+  body .pg-page-controls{width:7.2in;max-width:100%}
+}
+@media screen and (max-width:1000px){
+  .guide-nav .guide-tag{display:none}
+}
+@media screen and (max-width:720px){
+  .guide-nav{padding:8px 12px}
+  .guide-nav .guide-nav-inner{gap:6px 10px}
+  .guide-nav .pg-guide{flex:1 1 100%;margin-left:0;justify-content:flex-start;font-size:12px}
+}
+</style>
+</head>
+<body>
+<nav class="guide-nav" aria-label="Guide navigation">
+  <div class="guide-nav-inner">
+    <a class="guide-back" href="../">&larr; All Field Guides</a>
+    <span class="guide-tag">Engineering &middot; 8 Pages</span>
+  </div>
+</nav>
+
+<!-- ==================== PAGE 1 ==================== -->
+<section class="page" data-page="1">
+  <div class="title-bar"></div>
+  <h1 class="primer-title">Why Things Bend, Stretch, and <em>Snap</em></h1>
+  <div class="title-rule"></div>
+  <div class="cols">
+    <div class="col">
+      <p class="dropcap">Two steel wires of the same 1&nbsp;mm diameter sit side by side on a bench. Both are roughly 99 percent iron. Press the first wire with 1&nbsp;N at a 25&nbsp;mm lever and the paperclip bends permanently. Press the second wire with 6&nbsp;N and the spring wire snaps back flat. One metal yields at 250&nbsp;MPa while its twin holds 1,600&nbsp;MPa.</p>
+
+      <div class="sec-label">Section 01</div>
+      <h2 class="sec-head">Why Does a Paperclip Yield Six Times Sooner Than a Spring?</h2>
+      <p>Chemical composition tells only half the story of any solid. Pure annealed iron yields near 130&nbsp;MPa. Annealed 1018 low-carbon steel yields near 250&nbsp;MPa. Quenched and tempered 1080 spring steel yields near 1,600&nbsp;MPa. All three share almost the same stiffness near 205&nbsp;GPa.</p>
+      <div class="fig">
+        <svg viewBox="0 0 280 112" xmlns="http://www.w3.org/2000/svg" font-family="Helvetica Neue,Arial,sans-serif">
+          <text x="0" y="10" font-size="7.2" font-weight="700" fill="#1A1E1C">SAME ELEMENT, 12&times; STRENGTH JUMP</text>
+          <text x="0" y="23" font-size="6.8" fill="#5C6460">Yield strength &sigma;y (MPa)</text>
+          <text x="0" y="37" font-size="7.1" fill="#1A1E1C">Pure iron</text>
+          <rect x="64" y="29" width="14" height="10" fill="#3A7BBF" opacity="0.8"/>
+          <text x="82" y="37" font-size="7.0" fill="#1E4D7B">130 MPa</text>
+          <text x="0" y="53" font-size="7.1" fill="#1A1E1C">1018 steel</text>
+          <rect x="64" y="45" width="27" height="10" fill="#1F6E4A" opacity="0.85"/>
+          <text x="95" y="53" font-size="7.0" fill="#1F6E4A">250 MPa</text>
+          <text x="0" y="69" font-size="7.1" fill="#1A1E1C">1080 spring</text>
+          <rect x="64" y="61" width="174" height="10" fill="#C93D1F" opacity="0.9"/>
+          <text x="242" y="69" font-size="7.1" font-weight="700" fill="#C93D1F">1,600</text>
+          <line x1="0" y1="80" x2="276" y2="80" stroke="#C8CDC6" stroke-width="0.6"/>
+          <text x="0" y="92" font-size="6.8" fill="#5C6460">Elastic stiffness E (GPa) stays flat</text>
+          <text x="0" y="106" font-size="7.1" fill="#1A1E1C">All three</text>
+          <rect x="64" y="98" width="78" height="10" fill="#1E4D7B" opacity="0.85"/>
+          <text x="68" y="106" font-size="6.6" font-weight="700" fill="#fff">Iron: 211 GPa</text>
+          <rect x="148" y="98" width="76" height="10" fill="#1E4D7B" opacity="0.85"/>
+          <text x="152" y="106" font-size="6.6" font-weight="700" fill="#fff">Steels: 205 GPa</text>
+        </svg>
+      </div>
+      <p>Materials engineering links four stages in a chain. Processing sets internal structure. Internal structure sets mechanical and physical properties. Properties govern field performance. Heating, rolling, and cooling rearrange atoms and microscopic crystals inside the wire. Every failure trace runs the same chain backward from broken surface to manufacturing history.</p>
+      <div class="rule-box">
+        <div class="rule-tag">Rule</div>
+        <p>Ask both what a part is made of and how it was processed. Chemistry sets the ceiling while microstructure sets the strength.</p>
+      </div>
+    </div>
+
+    <div class="col">
+      <div class="sec-label">Section 02</div>
+      <h2 class="sec-head">Why Does Aluminum Stretch Nearly Three Times Farther Than Steel?</h2>
+      <p>Hang a 1,000&nbsp;kg mass from two 10&nbsp;m rods, each with a 1&nbsp;cm&sup2; cross-section. Both rods carry an identical stress of 98.1&nbsp;MPa. The steel rod stretches 4.9&nbsp;mm. The aluminum rod stretches 14.0&nbsp;mm, nearly three times as far.</p>
+      <p>Atoms in a solid sit at an equilibrium spacing where repulsion balances attraction. Pulling the rod stretches billions of interatomic bonds in parallel. Young&rsquo;s modulus <em>E</em> measures how steeply bond force resists that stretch.</p>
+      <div class="eq">E = &sigma; / &varepsilon; = (F / A) / (&Delta;L / L<sub>0</sub>)</div>
+      <p>Strong covalent bonds give diamond a modulus of 1,050&nbsp;GPa. Rigid ionic and covalent bonds give alumina ceramic 380&nbsp;GPa. Shared metallic electrons give steel 200&nbsp;GPa and aluminum 70&nbsp;GPa. Weak inter-chain attractions leave high-density polyethylene at 1.1&nbsp;GPa.</p>
+      <div class="fig">
+        <svg viewBox="0 0 280 108" xmlns="http://www.w3.org/2000/svg" font-family="Helvetica Neue,Arial,sans-serif">
+          <text x="0" y="10" font-size="7.2" font-weight="700" fill="#1A1E1C">YOUNG&rsquo;S MODULUS E (LOG SCALE, GPa)</text>
+          <line x1="64" y1="16" x2="64" y2="94" stroke="#C8CDC6" stroke-width="0.6"/>
+          <line x1="128" y1="16" x2="128" y2="94" stroke="#C8CDC6" stroke-width="0.6" stroke-dasharray="2,2"/>
+          <line x1="192" y1="16" x2="192" y2="94" stroke="#C8CDC6" stroke-width="0.6" stroke-dasharray="2,2"/>
+          <line x1="256" y1="16" x2="256" y2="94" stroke="#C8CDC6" stroke-width="0.6" stroke-dasharray="2,2"/>
+          <text x="64" y="104" font-size="6.6" fill="#5C6460" text-anchor="middle">1</text>
+          <text x="128" y="104" font-size="6.6" fill="#5C6460" text-anchor="middle">10</text>
+          <text x="192" y="104" font-size="6.6" fill="#5C6460" text-anchor="middle">100</text>
+          <text x="256" y="104" font-size="6.6" fill="#5C6460" text-anchor="middle">1,000 GPa</text>
+          <text x="0" y="28" font-size="7.1" fill="#1A1E1C">Diamond</text>
+          <rect x="64" y="20" width="193" height="10" fill="#C93D1F" opacity="0.85"/>
+          <text x="252" y="28" font-size="6.6" font-weight="700" fill="#fff" text-anchor="end">1,050</text>
+          <text x="0" y="44" font-size="7.1" fill="#1A1E1C">Alumina</text>
+          <rect x="64" y="36" width="165" height="10" fill="#C93D1F" opacity="0.6"/>
+          <text x="233" y="44" font-size="6.9" fill="#1A1E1C">380</text>
+          <text x="0" y="60" font-size="7.1" fill="#1A1E1C">Steel</text>
+          <rect x="64" y="52" width="147" height="10" fill="#1E4D7B" opacity="0.88"/>
+          <text x="215" y="60" font-size="6.9" fill="#1E4D7B">200</text>
+          <text x="0" y="76" font-size="7.1" fill="#1A1E1C">Aluminum</text>
+          <rect x="64" y="68" width="118" height="10" fill="#3A7BBF" opacity="0.85"/>
+          <text x="178" y="76" font-size="6.6" font-weight="700" fill="#fff" text-anchor="end">70</text>
+          <text x="0" y="92" font-size="7.1" fill="#1A1E1C">HDPE</text>
+          <rect x="64" y="84" width="6" height="10" fill="#D4881C"/>
+          <text x="74" y="92" font-size="6.9" fill="#D4881C">1.1 (polymer)</text>
+        </svg>
+      </div>
+      <p>Because bond stiffness is fixed by interatomic potential energy, heat treatment barely alters <em>E</em>. Strong bonds also raise melting temperature and lower thermal expansion.</p>
+      <div class="rule-box">
+        <div class="rule-tag">Rule</div>
+        <p>Interatomic bonds lock in stiffness. To reduce elastic deflection in steel, thicken the section or change geometry.</p>
+      </div>
+      <div class="note"><b>Materials</b>Typical elastic constants and alloy data follow Callister &amp; Rethwisch, <em>Materials Science and Engineering</em> (10th ed.), and Ashby, <em>Materials Selection in Mechanical Design</em> (5th ed.).</div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== PAGE 2 ==================== -->
+<section class="page" data-page="2">
+  <div class="runhead"><span>Why Things Bend, Stretch, and Snap: Materials from Atoms to Failure</span><span>2</span></div>
+  <div class="cols">
+    <div class="col">
+      <div class="sec-label">Section 03</div>
+      <h2 class="sec-head">Why Are Real Metals Four Hundred Times Weaker Than Theory?</h2>
+      <p>Estimate the shear stress needed to slide one intact plane of iron atoms over its neighbor. Using iron&rsquo;s shear modulus <em>G</em> of 82&nbsp;GPa, Frenkel&rsquo;s estimate <em>G</em> / (2&pi;) predicts 13.1&nbsp;GPa. Yet a real crystal of pure iron yields near 30&nbsp;MPa, over four hundred times lower.</p>
+      <p>Real metal crystals contain line defects called dislocations. An edge dislocation is an extra half-plane of atoms wedged inside the lattice. Shear stress shifts that half-plane one atomic step at a time, breaking a single line of bonds per step.</p>
+      <div class="fig">
+        <svg viewBox="0 0 280 110" xmlns="http://www.w3.org/2000/svg" font-family="Helvetica Neue,Arial,sans-serif">
+          <text x="0" y="10" font-size="7.2" font-weight="700" fill="#1A1E1C">EDGE DISLOCATION SLIP (ONE ROW AT A TIME)</text>
+          <!-- Left panel atoms -->
+          <g fill="#E7EEF5" stroke="#1E4D7B" stroke-width="0.8">
+            <circle cx="12" cy="28" r="4"/><circle cx="26" cy="28" r="4"/><circle cx="40" cy="28" r="4"/><circle cx="54" cy="28" r="4"/><circle cx="68" cy="28" r="4"/><circle cx="82" cy="28" r="4"/>
+            <circle cx="12" cy="42" r="4"/><circle cx="26" cy="42" r="4"/><circle cx="40" cy="42" r="4"/><circle cx="54" cy="42" r="4"/><circle cx="68" cy="42" r="4"/><circle cx="82" cy="42" r="4"/>
+          </g>
+          <g fill="#1F6E4A" fill-opacity="0.35" stroke="#1F6E4A" stroke-width="1">
+            <circle cx="47" cy="28" r="4"/><circle cx="47" cy="42" r="4"/>
+          </g>
+          <line x1="4" y1="50" x2="90" y2="50" stroke="#C93D1F" stroke-width="0.9" stroke-dasharray="3,2"/>
+          <g fill="#E2E2E2" stroke="#5C6460" stroke-width="0.8">
+            <circle cx="12" cy="58" r="4"/><circle cx="26" cy="58" r="4"/><circle cx="40" cy="58" r="4"/><circle cx="54" cy="58" r="4"/><circle cx="68" cy="58" r="4"/><circle cx="82" cy="58" r="4"/>
+            <circle cx="12" cy="72" r="4"/><circle cx="26" cy="72" r="4"/><circle cx="40" cy="72" r="4"/><circle cx="54" cy="72" r="4"/><circle cx="68" cy="72" r="4"/><circle cx="82" cy="72" r="4"/>
+          </g>
+          <text x="47" y="84" font-size="6.7" fill="#5C6460" text-anchor="middle">Extra half-plane</text>
+          <!-- Arrow -->
+          <line x1="98" y1="50" x2="118" y2="50" stroke="#1A1E1C" stroke-width="1.2"/>
+          <polygon points="118,47 124,50 118,53" fill="#1A1E1C"/>
+          <!-- Right panel atoms -->
+          <g fill="#E7EEF5" stroke="#1E4D7B" stroke-width="0.8">
+            <circle cx="140" cy="28" r="4"/><circle cx="154" cy="28" r="4"/><circle cx="168" cy="28" r="4"/><circle cx="182" cy="28" r="4"/><circle cx="196" cy="28" r="4"/><circle cx="210" cy="28" r="4"/>
+            <circle cx="140" cy="42" r="4"/><circle cx="154" cy="42" r="4"/><circle cx="168" cy="42" r="4"/><circle cx="182" cy="42" r="4"/><circle cx="196" cy="42" r="4"/><circle cx="210" cy="42" r="4"/>
+          </g>
+          <g fill="#1F6E4A" fill-opacity="0.35" stroke="#1F6E4A" stroke-width="1">
+            <circle cx="224" cy="28" r="4"/><circle cx="224" cy="42" r="4"/>
+          </g>
+          <line x1="128" y1="50" x2="232" y2="50" stroke="#C93D1F" stroke-width="0.9" stroke-dasharray="3,2"/>
+          <g fill="#E2E2E2" stroke="#5C6460" stroke-width="0.8">
+            <circle cx="133" cy="58" r="4"/><circle cx="147" cy="58" r="4"/><circle cx="161" cy="58" r="4"/><circle cx="175" cy="58" r="4"/><circle cx="189" cy="58" r="4"/><circle cx="203" cy="58" r="4"/>
+            <circle cx="133" cy="72" r="4"/><circle cx="147" cy="72" r="4"/><circle cx="161" cy="72" r="4"/><circle cx="175" cy="72" r="4"/><circle cx="189" cy="72" r="4"/><circle cx="203" cy="72" r="4"/>
+          </g>
+          <text x="180" y="84" font-size="6.7" fill="#1F6E4A" text-anchor="middle">Step out by b (permanent bend)</text>
+          <line x1="0" y1="90" x2="276" y2="90" stroke="#C8CDC6" stroke-width="0.6"/>
+          <text x="0" y="102" font-size="6.9" fill="#1A1E1C">Theory G/2&pi;: <tspan font-weight="700">13,100 MPa</tspan></text>
+          <text x="148" y="102" font-size="6.9" fill="#C93D1F">Pure Fe yield: <tspan font-weight="700">30 MPa</tspan></text>
+        </svg>
+      </div>
+      <p>Moving a heavy carpet across a floor works the same way. Pushing a small ripple from one edge requires a tiny fraction of the force needed to drag the entire rug at once. Shared metallic electrons let atoms break and reform bonds cleanly during slip, so metals bend without shattering. Directional bonds in ceramics pin dislocations in place, so ceramics snap under load.</p>
+      <div class="rule-box">
+        <div class="rule-tag">Rule</div>
+        <p>Metals bend because dislocations glide. Every metallurgical strengthening trick puts obstacles in front of moving dislocations.</p>
+      </div>
+    </div>
+
+    <div class="col">
+      <div class="sec-label">Section 04</div>
+      <h2 class="sec-head">How Do You Read a Metal&rsquo;s Life Story From One Curve?</h2>
+      <p>Clamp a 10&nbsp;mm diameter bar of hot-rolled 1045 steel into a tensile tester. Cross-sectional area is 78.5&nbsp;mm&sup2;. At 24.3&nbsp;kN, stress reaches 310&nbsp;MPa and the bar stops springing back. At 45.9&nbsp;kN, stress peaks at 585&nbsp;MPa and one waist begins to neck. At 16 percent total stretch, the bar breaks.</p>
+      <p>Dividing force by initial area gives engineering stress &sigma; = <em>F</em> / <em>A</em><sub>0</sub>. Dividing stretch by initial length gives strain &varepsilon; = &Delta;<em>L</em> / <em>L</em><sub>0</sub>. Those two ratios remove part size so a thin wire and a thick beam of 1045 steel trace one curve.</p>
+      <div class="fig">
+        <svg viewBox="0 0 280 128" xmlns="http://www.w3.org/2000/svg" font-family="Helvetica Neue,Arial,sans-serif">
+          <text x="0" y="10" font-size="7.2" font-weight="700" fill="#1A1E1C">ENGINEERING STRESS vs. STRAIN</text>
+          <line x1="30" y1="106" x2="268" y2="106" stroke="#1A1E1C" stroke-width="0.9"/>
+          <line x1="30" y1="106" x2="30" y2="16" stroke="#1A1E1C" stroke-width="0.9"/>
+          <text x="34" y="21" font-size="6.7" fill="#5C6460">&sigma; (MPa)</text>
+          <text x="150" y="125" font-size="6.7" fill="#5C6460" text-anchor="middle">Strain &varepsilon; (%)</text>
+          <!-- Grid -->
+          <line x1="27" y1="78" x2="262" y2="78" stroke="#E2E2E2" stroke-width="0.6"/>
+          <line x1="27" y1="50" x2="262" y2="50" stroke="#E2E2E2" stroke-width="0.6"/>
+          <line x1="27" y1="22" x2="262" y2="22" stroke="#E2E2E2" stroke-width="0.6"/>
+          <text x="24" y="80" font-size="6.5" fill="#5C6460" text-anchor="end">200</text>
+          <text x="24" y="52" font-size="6.5" fill="#5C6460" text-anchor="end">400</text>
+          <text x="24" y="24" font-size="6.5" fill="#5C6460" text-anchor="end">600</text>
+          <text x="30" y="115" font-size="6.5" fill="#5C6460" text-anchor="middle">0</text>
+          <text x="94" y="115" font-size="6.5" fill="#5C6460" text-anchor="middle">5</text>
+          <text x="158" y="115" font-size="6.5" fill="#5C6460" text-anchor="middle">10</text>
+          <text x="222" y="115" font-size="6.5" fill="#5C6460" text-anchor="middle">15</text>
+          <!-- Shaded steel toughness -->
+          <path d="M 30 106 L 36 62 C 66 39, 118 23, 162 24 C 198 24, 220 35, 235 42 L 235 106 Z" fill="#E7EEF5" opacity="0.75"/>
+          <path d="M 30 106 L 36 62 C 66 39, 118 23, 162 24 C 198 24, 220 35, 235 42" fill="none" stroke="#1E4D7B" stroke-width="1.8"/>
+          <circle cx="36" cy="62" r="2.5" fill="#1E4D7B"/>
+          <circle cx="162" cy="24" r="2.5" fill="#1E4D7B"/>
+          <text x="166" y="19" font-size="6.8" font-weight="700" fill="#1E4D7B">1045 Steel (UTS 585)</text>
+          <text x="41" y="54" font-size="6.7" fill="#1E4D7B">&sigma;y 310</text>
+          <text x="239" y="44" font-size="6.7" fill="#1E4D7B">16%</text>
+          <!-- 6061-T6 Al -->
+          <path d="M 30 106 L 44 67 C 70 63, 102 62, 126 62 C 154 63, 170 66, 184 68" fill="none" stroke="#D4881C" stroke-width="1.7"/>
+          <circle cx="44" cy="67" r="2.3" fill="#D4881C"/>
+          <text x="90" y="75" font-size="6.8" font-weight="700" fill="#D4881C">6061-T6 Al (&sigma;y 276, 12%)</text>
+        </svg>
+      </div>
+      <p>Four distinct numbers sit on one graph. Slope of the initial straight line is stiffness <em>E</em>. Corner where permanent stretch begins is yield strength &sigma;<sub>y</sub>. Highest peak is ultimate tensile strength. Total area under the curve measures toughness, the energy absorbed per unit volume before fracture.</p>
+      <p>Compare 6061-T6 aluminum on the same axes. Aluminum yields near 276&nbsp;MPa, almost matching 1045 steel. Yet its initial slope is one-third as steep and its enclosed area is far smaller.</p>
+      <div class="rule-box">
+        <div class="rule-tag">Rule</div>
+        <p>Separate slope, height, and area. Stiffness resists elastic flex, yield strength prevents permanent bend, and area measures energy absorbed before rupture.</p>
+      </div>
+      <div class="note"><b>Physics</b>J. Frenkel estimated ideal crystal shear strength in 1926. G. I. Taylor, E. Orowan, and M. Polanyi independently proposed crystal dislocations in 1934.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== PAGE 3 ==================== -->
+<section class="page" data-page="3">
+  <div class="runhead"><span>Why Things Bend, Stretch, and Snap: Materials from Atoms to Failure</span><span>3</span></div>
+  <div class="cols">
+    <div class="col">
+      <div class="sec-label">Section 05</div>
+      <h2 class="sec-head">Why Does a Tiny Scratch Ruin Glass Yet Barely Touch Steel?</h2>
+      <p>Freshly drawn soda-lime glass fibers withstand over 3,000&nbsp;MPa in tension. Ordinary window glass snaps near 50&nbsp;MPa. One surface scratch just 0.1&nbsp;mm deep drops glass fracture stress to 37.8&nbsp;MPa. A structural steel plate with the exact same 0.1&nbsp;mm scratch tolerates over 2,500&nbsp;MPa before brittle fracture, so it yields safely at 310&nbsp;MPa first.</p>
+      <p>Sharp cracks concentrate tensile stress at their tips like water speeding around a narrow pier. Fracture mechanics captures this competition with fracture toughness <em>K</em><sub>Ic</sub>, linking stress &sigma;, crack depth <em>a</em>, and geometry factor <em>Y</em> near 1.12 for an edge crack.</p>
+      <div class="eq">&sigma;<sub>f</sub> = K<sub>Ic</sub> / (Y&radic;(&pi;a)) &nbsp;&rArr;&nbsp; a<sub>c</sub> = (1 / &pi;)(K<sub>Ic</sub> / (Y&sigma;))<sup>2</sup></div>
+      <p>Soda-lime glass has <em>K</em><sub>Ic</sub> of 0.75&nbsp;MPa&radic;m. Structural steel has <em>K</em><sub>Ic</sub> near 50&nbsp;MPa&radic;m. At a 200&nbsp;MPa design load, the critical crack length <em>a</em><sub>c</sub> in glass is 3.6&nbsp;&mu;m, invisible to the naked eye. In steel, the critical crack length is 15.9&nbsp;mm, easy to spot during inspection.</p>
+      <div class="fig">
+        <svg viewBox="0 0 280 124" xmlns="http://www.w3.org/2000/svg" font-family="Helvetica Neue,Arial,sans-serif">
+          <text x="0" y="10" font-size="7.2" font-weight="700" fill="#1A1E1C">FRACTURE STRESS vs. CRACK LENGTH (LOG a)</text>
+          <line x1="32" y1="102" x2="268" y2="102" stroke="#1A1E1C" stroke-width="0.9"/>
+          <line x1="32" y1="102" x2="32" y2="16" stroke="#1A1E1C" stroke-width="0.9"/>
+          <text x="36" y="21" font-size="6.6" fill="#5C6460">&sigma;f (MPa)</text>
+          <text x="150" y="121" font-size="6.6" fill="#5C6460" text-anchor="middle">Crack depth a (mm)</text>
+          <line x1="29" y1="74" x2="262" y2="74" stroke="#E2E2E2" stroke-width="0.6"/>
+          <line x1="29" y1="46" x2="262" y2="46" stroke="#E2E2E2" stroke-width="0.6"/>
+          <line x1="29" y1="18" x2="262" y2="18" stroke="#E2E2E2" stroke-width="0.6"/>
+          <text x="26" y="76" font-size="6.5" fill="#5C6460" text-anchor="end">200</text>
+          <text x="26" y="48" font-size="6.5" fill="#5C6460" text-anchor="end">400</text>
+          <text x="26" y="20" font-size="6.5" fill="#5C6460" text-anchor="end">600</text>
+          <text x="32" y="111" font-size="6.3" fill="#5C6460" text-anchor="middle">0.001</text>
+          <text x="77" y="111" font-size="6.3" fill="#5C6460" text-anchor="middle">0.01</text>
+          <text x="122" y="111" font-size="6.3" fill="#5C6460" text-anchor="middle">0.1</text>
+          <text x="167" y="111" font-size="6.3" fill="#5C6460" text-anchor="middle">1</text>
+          <text x="212" y="111" font-size="6.3" fill="#5C6460" text-anchor="middle">10</text>
+          <text x="257" y="111" font-size="6.3" fill="#5C6460" text-anchor="middle">100</text>
+          <!-- Design load line -->
+          <line x1="32" y1="74" x2="262" y2="74" stroke="#D4881C" stroke-width="1.1" stroke-dasharray="4,2"/>
+          <text x="165" y="70" font-size="6.5" font-weight="700" fill="#D4881C" text-anchor="middle">Design load 200 MPa</text>
+          <!-- Glass curve -->
+          <path d="M 32 49 C 46 65, 57 74, 77 85 C 100 94, 122 97, 167 100" fill="none" stroke="#C93D1F" stroke-width="1.8"/>
+          <circle cx="57" cy="74" r="2.5" fill="#C93D1F"/>
+          <text x="53" y="54" font-size="6.6" font-weight="700" fill="#C93D1F">Glass (KIc = 0.75)</text>
+          <text x="53" y="63" font-size="6.5" fill="#C93D1F">ac = 3.6 &mu;m</text>
+          <!-- Steel curve -->
+          <path d="M 178 18 C 190 42, 204 60, 221 74 C 235 83, 247 88, 257 91" fill="none" stroke="#1E4D7B" stroke-width="1.8"/>
+          <circle cx="221" cy="74" r="2.5" fill="#1E4D7B"/>
+          <text x="173" y="30" font-size="6.6" font-weight="700" fill="#1E4D7B" text-anchor="end">Steel (KIc = 50)</text>
+          <text x="225" y="83" font-size="6.5" fill="#1E4D7B">ac = 15.9 mm</text>
+        </svg>
+      </div>
+      <p>In ductile steel, local yielding blunts the sharp crack tip and spreads stress over a plastic zone. Cold weather can strip away that safety net. During the Second World War, welded Liberty cargo ships suffered brittle hull fractures in icy North Atlantic water because low temperature drove their steel below its ductile-to-brittle transition.</p>
+      <div class="rule-box">
+        <div class="rule-tag">Rule</div>
+        <p>Strength resists uniform load while fracture toughness resists cracks. Compute critical crack length <em>a</em><sub>c</sub> before trusting any high-strength brittle part.</p>
+      </div>
+    </div>
+
+    <div class="col">
+      <div class="sec-label">Section 06</div>
+      <h2 class="sec-head">Why Does Bending a Paperclip Make It Harder Before It Breaks?</h2>
+      <p>Bend a 1&nbsp;mm steel paperclip ninety degrees. Straighten the wire and bend that same crease again. The second bend requires roughly sixty percent more thumb force and the crease feels warm. Six more cycles snap the wire cleanly.</p>
+      <p>Every bend multiplies dislocations inside the crease until their density jumps from 10<sup>10</sup> to 10<sup>15</sup> meters of line length per cubic meter. Crowded dislocations tangle and block one another. That mechanism is strain hardening, one of four metallurgical levers for raising yield strength.</p>
+      <p>Solid-solution alloying adds slightly larger or smaller solute atoms that strain the crystal lattice, like tin dissolved in copper to form bronze. Precipitation hardening grows nanoscale obstacles inside an alloy through controlled heating, turning soft aluminum into aerospace 6061-T6.</p>
+      <p>Grain-size refinement shrinks the microscopic crystals inside a metal. Every grain boundary acts as a wall that stops slip. The Hall-Petch relation captures how yield strength rises as grain diameter <em>d</em> falls.</p>
+      <div class="eq">&sigma;<sub>y</sub> = &sigma;<sub>0</sub> + k<sub>y</sub> / &radic;d</div>
+      <p>For mild carbon steel with &sigma;<sub>0</sub> = 70&nbsp;MPa and <em>k</em><sub>y</sub> = 0.74&nbsp;MPa&radic;m, shrinking average grains from 100&nbsp;&mu;m to 10&nbsp;&mu;m more than doubles yield strength from 144&nbsp;MPa to 304&nbsp;MPa. Refining down to 2&nbsp;&mu;m pushes yield strength to 593&nbsp;MPa.</p>
+      <div class="fig">
+        <svg viewBox="0 0 280 112" xmlns="http://www.w3.org/2000/svg" font-family="Helvetica Neue,Arial,sans-serif">
+          <text x="0" y="10" font-size="7.2" font-weight="700" fill="#1A1E1C">HALL-PETCH STRENGTHENING IN MILD STEEL</text>
+          <line x1="32" y1="90" x2="268" y2="90" stroke="#1A1E1C" stroke-width="0.9"/>
+          <line x1="32" y1="90" x2="32" y2="18" stroke="#1A1E1C" stroke-width="0.9"/>
+          <text x="36" y="23" font-size="6.5" fill="#5C6460">&sigma;y (MPa)</text>
+          <text x="150" y="109" font-size="6.5" fill="#5C6460" text-anchor="middle">Grain size d (&mu;m)</text>
+          <line x1="29" y1="68" x2="260" y2="68" stroke="#E2E2E2" stroke-width="0.6"/>
+          <line x1="29" y1="46" x2="260" y2="46" stroke="#E2E2E2" stroke-width="0.6"/>
+          <line x1="29" y1="24" x2="260" y2="24" stroke="#E2E2E2" stroke-width="0.6"/>
+          <text x="26" y="70" font-size="6.4" fill="#5C6460" text-anchor="end">200</text>
+          <text x="26" y="48" font-size="6.4" fill="#5C6460" text-anchor="end">400</text>
+          <text x="26" y="26" font-size="6.4" fill="#5C6460" text-anchor="end">600</text>
+          <text x="32" y="99" font-size="6.4" fill="#5C6460" text-anchor="middle">0</text>
+          <text x="77" y="99" font-size="6.4" fill="#5C6460" text-anchor="middle">20</text>
+          <text x="122" y="99" font-size="6.4" fill="#5C6460" text-anchor="middle">40</text>
+          <text x="167" y="99" font-size="6.4" fill="#5C6460" text-anchor="middle">60</text>
+          <text x="212" y="99" font-size="6.4" fill="#5C6460" text-anchor="middle">80</text>
+          <text x="257" y="99" font-size="6.4" fill="#5C6460" text-anchor="middle">100</text>
+          <path d="M 36 25 C 41 42, 47 52, 54 57 C 70 64, 105 70, 144 71 L 257 74 L 257 90 L 36 90 Z" fill="#E4F0EA" opacity="0.8"/>
+          <path d="M 36 25 C 41 42, 47 52, 54 57 C 70 64, 105 70, 144 71 L 257 74" fill="none" stroke="#1F6E4A" stroke-width="1.8"/>
+          <circle cx="36" cy="25" r="2.5" fill="#1F6E4A"/>
+          <text x="42" y="29" font-size="6.6" font-weight="700" fill="#1F6E4A">2 &mu;m: 593 MPa</text>
+          <circle cx="54" cy="57" r="2.5" fill="#1F6E4A"/>
+          <text x="61" y="54" font-size="6.5" fill="#1A1E1C">10 &mu;m: 304 MPa</text>
+          <circle cx="257" cy="74" r="2.3" fill="#1A1E1C"/>
+          <text x="254" y="69" font-size="6.4" fill="#5C6460" text-anchor="end">100 &mu;m: 144 MPa</text>
+        </svg>
+      </div>
+      <p>Most strengthening methods sacrifice ductility as yield strength climbs. Grain refinement is the rare exception that boosts both yield strength and fracture toughness together.</p>
+      <div class="rule-box">
+        <div class="rule-tag">Rule</div>
+        <p>Block dislocations with smaller grains, solute atoms, tangles, or fine precipitates. Prefer grain refinement when toughness matters alongside strength.</p>
+      </div>
+      <div class="note"><b>Fracture</b>A. A. Griffith formulated crack-energy fracture theory in 1921. G. R. Irwin introduced stress intensity <em>K</em> in 1957. E. O. Hall (1951) and N. J. Petch (1953) established the grain-size law.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== PAGE 4 ==================== -->
+<section class="page" data-page="4">
+  <div class="runhead"><span>Why Things Bend, Stretch, and Snap: Materials from Atoms to Failure</span><span>4</span></div>
+  <div class="cols">
+    <div class="col">
+      <div class="sec-label">Section 07</div>
+      <h2 class="sec-head">How Does 0.8% Carbon Turn Soft Iron Into a Razor Blade?</h2>
+      <p>Pure iron melts at 1,538&nbsp;&deg;C and yields near 130&nbsp;MPa, far too soft to hold a cutting edge. Dissolve just 0.8 percent carbon by weight into red-hot iron at 800&nbsp;&deg;C and plunge the blade into water. Hardness triples and yield strength leaps above 1,500&nbsp;MPa. Cool an identical bar slowly inside a furnace and a hand hacksaw cuts right through it.</p>
+      <p>Iron performs a crystal rearrangement at 912&nbsp;&deg;C. Below 912&nbsp;&deg;C, iron atoms pack in a body-centered cubic lattice called ferrite that holds at most 0.022 percent carbon. Above 912&nbsp;&deg;C, iron shifts into a face-centered cubic lattice called austenite with wider gaps that dissolve up to 2.14 percent carbon.</p>
+      <p>Slow cooling lets carbon diffuse out into alternating soft and hard plates called pearlite. Fast water quenching denies carbon atoms time to move, trapping them inside a strained lattice called martensite. Martensite is intensely hard yet brittle like glass. Gentle reheating near 400&nbsp;&deg;C, called tempering, precipitates fine iron carbides and restores toughness for springs and blades.</p>
+      <div class="fig">
+        <svg viewBox="0 0 280 112" xmlns="http://www.w3.org/2000/svg" font-family="Helvetica Neue,Arial,sans-serif">
+          <text x="0" y="10" font-size="7.2" font-weight="700" fill="#1A1E1C">CARBON CONTENT &amp; COOLING RATE IN IRON ALLOYS</text>
+          <line x1="60" y1="94" x2="262" y2="94" stroke="#1A1E1C" stroke-width="0.8"/>
+          <line x1="60" y1="18" x2="60" y2="94" stroke="#E2E2E2" stroke-width="0.6"/>
+          <line x1="108" y1="18" x2="108" y2="94" stroke="#E2E2E2" stroke-width="0.6"/>
+          <line x1="156" y1="18" x2="156" y2="94" stroke="#E2E2E2" stroke-width="0.6"/>
+          <line x1="204" y1="18" x2="204" y2="94" stroke="#E2E2E2" stroke-width="0.6"/>
+          <line x1="252" y1="18" x2="252" y2="94" stroke="#E2E2E2" stroke-width="0.6"/>
+          <text x="60" y="104" font-size="6.5" fill="#5C6460" text-anchor="middle">0%</text>
+          <text x="108" y="104" font-size="6.5" fill="#5C6460" text-anchor="middle">1%</text>
+          <text x="156" y="104" font-size="6.5" fill="#5C6460" text-anchor="middle">2%</text>
+          <text x="204" y="104" font-size="6.5" fill="#5C6460" text-anchor="middle">3%</text>
+          <text x="252" y="104" font-size="6.5" fill="#5C6460" text-anchor="middle">4%</text>
+          <text x="0" y="30" font-size="6.9" fill="#1A1E1C">Car body</text>
+          <rect x="62" y="22" width="10" height="10" fill="#3A7BBF" opacity="0.85"/>
+          <text x="76" y="30" font-size="6.7" fill="#1E4D7B">0.05 to 0.25% C (ductile, 250 MPa)</text>
+          <text x="0" y="49" font-size="6.9" fill="#1A1E1C">Axles, gears</text>
+          <rect x="74" y="41" width="15" height="10" fill="#1F6E4A" opacity="0.85"/>
+          <text x="93" y="49" font-size="6.7" fill="#1F6E4A">0.3 to 0.6% C (balanced, 500 MPa)</text>
+          <text x="0" y="68" font-size="6.9" fill="#1A1E1C">Springs, tools</text>
+          <rect x="89" y="60" width="38" height="10" fill="#C93D1F" opacity="0.88"/>
+          <text x="131" y="68" font-size="6.7" fill="#C93D1F">0.6 to 1.4% C (Q&amp;T, 1,600 MPa)</text>
+          <text x="0" y="87" font-size="6.9" fill="#1A1E1C">Cast iron</text>
+          <rect x="161" y="79" width="91" height="10" fill="#4A4E4C"/>
+          <text x="206" y="86.5" font-size="6.4" font-weight="700" fill="#fff" text-anchor="middle">2.1 to 4.0% C (cast)</text>
+        </svg>
+      </div>
+      <p>Adding at least 10.5 percent chromium creates stainless steel. Chromium reacts with oxygen to form an invisible, self-healing oxide film that blocks rust.</p>
+      <div class="rule-box">
+        <div class="rule-tag">Rule</div>
+        <p>Tiny carbon shifts and cooling rates span soft sheet steel to file-hard blades. Match heat treatment to the toughness the service load demands.</p>
+      </div>
+    </div>
+
+    <div class="col">
+      <div class="sec-label">Section 08</div>
+      <h2 class="sec-head">Why Does Solder Melt Below Both Pure Tin and Pure Lead?</h2>
+      <p>Pure lead melts at 327&nbsp;&deg;C. Pure tin melts at 232&nbsp;&deg;C. Mix 61.9 percent tin with 38.1 percent lead and the alloy melts sharply at 183&nbsp;&deg;C. That alloy melts 49 degrees below pure tin and 144 degrees below pure lead.</p>
+      <p>A phase diagram maps which state exists at every composition and temperature under slow equilibrium. Mixing dissimilar atoms disrupts each metal&rsquo;s regular crystal packing, making the liquid phase stable at lower temperatures. The lowest melting point on the map is the eutectic point.</p>
+      <div class="fig">
+        <svg viewBox="0 0 280 122" xmlns="http://www.w3.org/2000/svg" font-family="Helvetica Neue,Arial,sans-serif">
+          <text x="0" y="10" font-size="7.2" font-weight="700" fill="#1A1E1C">LEAD-TIN EQUILIBRIUM PHASE DIAGRAM</text>
+          <!-- Box x=34..254 (220px), y=18..106 (88px: 100..350 C -> 0.352px/C) -->
+          <!-- Pb 327: y=26, Sn 232: y=60, Eutectic (61.9% -> x=170, 183 C -> y=77), alpha max x=74, beta max x=249 -->
+          <polygon points="34,26 170,77 254,60 254,18 34,18" fill="#E7EEF5"/>
+          <polygon points="34,26 74,77 170,77" fill="#FBF2E1"/>
+          <polygon points="254,60 249,77 170,77" fill="#FBF2E1"/>
+          <rect x="34" y="77" width="220" height="29" fill="#E4F0EA"/>
+          <rect x="34" y="18" width="220" height="88" fill="none" stroke="#1A1E1C" stroke-width="0.9"/>
+          <polyline points="34,26 170,77 254,60" fill="none" stroke="#1E4D7B" stroke-width="1.5"/>
+          <polyline points="34,26 74,77 46,106" fill="none" stroke="#1A1E1C" stroke-width="1.1"/>
+          <polyline points="254,60 249,77 252,106" fill="none" stroke="#1A1E1C" stroke-width="1.1"/>
+          <line x1="74" y1="77" x2="249" y2="77" stroke="#1F6E4A" stroke-width="1.3"/>
+          <line x1="170" y1="77" x2="170" y2="106" stroke="#C93D1F" stroke-width="0.9" stroke-dasharray="3,2"/>
+          <circle cx="170" cy="77" r="2.8" fill="#C93D1F"/>
+          <text x="170" y="69" font-size="6.8" font-weight="700" fill="#C93D1F" text-anchor="middle">Eutectic 183&deg;C</text>
+          <text x="170" y="117" font-size="6.6" fill="#C93D1F" text-anchor="middle">61.9%</text>
+          <text x="144" y="38" font-size="7.2" font-weight="700" fill="#1E4D7B" text-anchor="middle">Liquid</text>
+          <text x="95" y="70" font-size="6.8" fill="#D4881C">&alpha; + L</text>
+          <text x="216" y="73" font-size="6.8" fill="#D4881C">&beta; + L</text>
+          <text x="144" y="95" font-size="7.0" font-weight="700" fill="#1F6E4A" text-anchor="middle">Solid (&alpha; + &beta;)</text>
+          <text x="30" y="29" font-size="6.5" fill="#1A1E1C" text-anchor="end">327&deg;</text>
+          <text x="30" y="79" font-size="6.5" fill="#1A1E1C" text-anchor="end">183&deg;</text>
+          <text x="30" y="108" font-size="6.5" fill="#5C6460" text-anchor="end">100&deg;</text>
+          <text x="258" y="62" font-size="6.5" fill="#1A1E1C">232&deg;</text>
+          <text x="34" y="117" font-size="6.5" fill="#5C6460" text-anchor="middle">100% Pb</text>
+          <text x="254" y="117" font-size="6.5" fill="#5C6460" text-anchor="middle">100% Sn</text>
+        </svg>
+      </div>
+      <p>Electronics relied on 62-38 tin-lead solder for decades because it freezes cleanly at 183&nbsp;&deg;C without a pasty slush interval that cracks joints. Road salt exploits the same eutectic principle, pushing the freezing point of water down to &minus;21.1&nbsp;&deg;C.</p>
+      <p>Equilibrium diagrams show where atoms settle when cooled slowly. Industrial heat treatment deliberately cools fast enough to outrun the map and lock in useful non-equilibrium phases.</p>
+      <div class="rule-box">
+        <div class="rule-tag">Rule</div>
+        <p>Read a phase diagram for equilibrium melting and mixing limits. Remember that fast cooling can bypass the map completely.</p>
+      </div>
+      <div class="note"><b>Metallurgy</b>Iron-carbon solubility limits and Pb-Sn eutectic data follow ASM Handbook Vol.&nbsp;3 (<em>Alloy Phase Diagrams</em>) and Vol.&nbsp;4A (<em>Steel Heat Treating</em>).</div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== PAGE 5 ==================== -->
+<section class="page" data-page="5">
+  <div class="runhead"><span>Why Things Bend, Stretch, and Snap: Materials from Atoms to Failure</span><span>5</span></div>
+  <div class="cols">
+    <div class="col">
+      <div class="sec-label">Section 09</div>
+      <h2 class="sec-head">Why Can Concrete Hold Up a Bridge Yet Snap When Pulled?</h2>
+      <p>Place a standard 150&nbsp;mm diameter concrete cylinder in a hydraulic press. The cylinder crushes at 40&nbsp;MPa, supporting 707&nbsp;kN or roughly 72 metric tons. Pull an identical cylinder in tension and it snaps at just 4&nbsp;MPa, holding only 7.2 metric tons.</p>
+      <p>Ceramics, stone, concrete, and glass contain microscopic pores and surface flaws left over from firing, casting, or handling. Compression presses those cracks shut so force transmits straight across solid material. Tension pries the worst flaw open until it splits the entire section.</p>
+      <div class="fig">
+        <svg viewBox="0 0 280 110" xmlns="http://www.w3.org/2000/svg" font-family="Helvetica Neue,Arial,sans-serif">
+          <text x="0" y="10" font-size="7.2" font-weight="700" fill="#1A1E1C">COMPRESSION vs. TENSION STRENGTH (RATIO)</text>
+          <text x="0" y="29" font-size="7.0" fill="#1A1E1C">Concrete</text>
+          <rect x="66" y="20" width="174" height="9" fill="#1E4D7B" opacity="0.88"/>
+          <text x="236" y="27" font-size="6.4" font-weight="700" fill="#fff" text-anchor="end">Comp: 40 MPa</text>
+          <rect x="66" y="31" width="17.4" height="9" fill="#C93D1F" opacity="0.88"/>
+          <text x="88" y="38" font-size="6.7" fill="#C93D1F">Tens: 4 MPa (1/10)</text>
+
+          <text x="0" y="57" font-size="7.0" fill="#1A1E1C">Alumina</text>
+          <rect x="66" y="48" width="174" height="9" fill="#1E4D7B" opacity="0.88"/>
+          <text x="236" y="55" font-size="6.4" font-weight="700" fill="#fff" text-anchor="end">Comp: 2,600 MPa</text>
+          <rect x="66" y="59" width="17.4" height="9" fill="#C93D1F" opacity="0.88"/>
+          <text x="88" y="66" font-size="6.7" fill="#C93D1F">Tens: 260 MPa (1/10)</text>
+
+          <text x="0" y="85" font-size="7.0" fill="#1A1E1C">Window glass</text>
+          <rect x="66" y="76" width="174" height="9" fill="#1E4D7B" opacity="0.88"/>
+          <text x="236" y="83" font-size="6.4" font-weight="700" fill="#fff" text-anchor="end">Comp: 1,000 MPa</text>
+          <rect x="66" y="87" width="8.7" height="9" fill="#C93D1F" opacity="0.88"/>
+          <text x="79" y="94" font-size="6.7" fill="#C93D1F">Tens: 50 MPa (1/20)</text>
+
+          <text x="0" y="108" font-size="6.5" fill="#5C6460">Tempered glass locks &approx;100 MPa compression into its outer skin.</text>
+        </svg>
+      </div>
+      <p>Engineers work around ceramic tension weakness in two reliable ways. Structural concrete embeds ribbed steel rebar along tensile faces so steel carries every pull while concrete carries every push. Thermal tempering heats glass sheets and blasts their outer faces with cold air jets. As the hot interior shrinks last, it pulls the outer skin into permanent compression near 100&nbsp;MPa. Any scratch must overcome that built-in squeeze before it can open.</p>
+      <div class="rule-box">
+        <div class="rule-tag">Rule</div>
+        <p>Keep ceramics and concrete in compression. When tension is unavoidable, pair them with ductile reinforcement or pre-compress the surface.</p>
+      </div>
+    </div>
+
+    <div class="col">
+      <div class="sec-label">Section 10</div>
+      <h2 class="sec-head">Why Did One Freezing Morning Doom a Rubber O-Ring?</h2>
+      <p>Press a Viton fluoroelastomer O-ring with your thumb at 20&nbsp;&deg;C and the ring rebounds in milliseconds. Chill that same O-ring to &minus;2&nbsp;&deg;C and press again. The rubber stiffens dramatically and takes several seconds to recover its round profile. On January 28, 1986, Space Shuttle <em>Challenger</em> launched at an aft field joint temperature near &minus;2&nbsp;&deg;C. Stiffened O-rings failed to close a 1&nbsp;mm joint gap during ignition, destroying the vehicle and killing seven astronauts.</p>
+      <p>Polymers consist of long covalently bonded carbon chains tangled like cooked spaghetti. Thermoplastics have separate chains that soften and melt on reheating. Thermosets like epoxy link adjacent chains with permanent covalent cross-links, so they char when overheated.</p>
+      <p>Every amorphous polymer crosses a glass transition temperature <em>T</em><sub>g</sub>. Below <em>T</em><sub>g</sub>, thermal motion freezes and polymer chains lock into a stiff, brittle glass with modulus near 2,000&nbsp;MPa. Above <em>T</em><sub>g</sub>, chain segments wriggle past one another and elastic modulus drops by two to three orders of magnitude into a rubbery plateau near 5&nbsp;MPa.</p>
+      <div class="fig">
+        <svg viewBox="0 0 280 118" xmlns="http://www.w3.org/2000/svg" font-family="Helvetica Neue,Arial,sans-serif">
+          <text x="0" y="10" font-size="7.2" font-weight="700" fill="#1A1E1C">POLYMER STIFFNESS ACROSS GLASS TRANSITION Tg</text>
+          <rect x="34" y="20" width="76" height="78" fill="#F8EBE3" opacity="0.6"/>
+          <rect x="148" y="20" width="114" height="78" fill="#E4F0EA" opacity="0.55"/>
+          <line x1="34" y1="98" x2="266" y2="98" stroke="#1A1E1C" stroke-width="0.9"/>
+          <line x1="34" y1="98" x2="34" y2="16" stroke="#1A1E1C" stroke-width="0.9"/>
+          <text x="38" y="22" font-size="6.4" fill="#5C6460">Modulus E (MPa)</text>
+          <text x="150" y="116" font-size="6.5" fill="#5C6460" text-anchor="middle">Temperature (&deg;C)</text>
+          <line x1="31" y1="74" x2="262" y2="74" stroke="#E2E2E2" stroke-width="0.6"/>
+          <line x1="31" y1="50" x2="262" y2="50" stroke="#E2E2E2" stroke-width="0.6"/>
+          <line x1="31" y1="26" x2="262" y2="26" stroke="#E2E2E2" stroke-width="0.6"/>
+          <text x="28" y="100" font-size="6.3" fill="#5C6460" text-anchor="end">1</text>
+          <text x="28" y="76" font-size="6.3" fill="#5C6460" text-anchor="end">10</text>
+          <text x="28" y="52" font-size="6.3" fill="#5C6460" text-anchor="end">100</text>
+          <text x="28" y="28" font-size="6.3" fill="#5C6460" text-anchor="end">1000</text>
+          <text x="72" y="107" font-size="6.3" fill="#5C6460" text-anchor="middle">&minus;40</text>
+          <text x="110" y="107" font-size="6.3" fill="#5C6460" text-anchor="middle">&minus;20</text>
+          <text x="148" y="107" font-size="6.3" fill="#5C6460" text-anchor="middle">0</text>
+          <text x="186" y="107" font-size="6.3" fill="#5C6460" text-anchor="middle">20</text>
+          <text x="224" y="107" font-size="6.3" fill="#5C6460" text-anchor="middle">40</text>
+          <path d="M 38 22 C 72 23, 92 27, 110 46 C 124 64, 136 78, 162 82 L 258 84" fill="none" stroke="#D4881C" stroke-width="2.0"/>
+          <line x1="110" y1="20" x2="110" y2="98" stroke="#C93D1F" stroke-width="1.0" stroke-dasharray="3,2"/>
+          <circle cx="110" cy="46" r="2.5" fill="#C93D1F"/>
+          <text x="105" y="39" font-size="6.5" font-weight="700" fill="#C93D1F" text-anchor="end">Glassy</text>
+          <text x="105" y="48" font-size="6.3" fill="#C93D1F" text-anchor="end">&approx;2,000 MPa</text>
+          <text x="114" y="31" font-size="6.6" font-weight="700" fill="#C93D1F">Tg &approx; &minus;20&deg;C</text>
+          <circle cx="144" cy="76" r="2.4" fill="#1A1E1C"/>
+          <text x="150" y="68" font-size="6.5" fill="#1A1E1C">&minus;2&deg;C: sluggish seal</text>
+          <text x="184" y="79" font-size="6.6" font-weight="700" fill="#1F6E4A">Rubbery (&approx;5 MPa)</text>
+        </svg>
+      </div>
+      <p>Elastomers work only well above <em>T</em><sub>g</sub>. Even 15 to 20 degrees above <em>T</em><sub>g</sub>, chain sluggishness slows viscoelastic rebound. Plastics also creep slowly under steady load and degrade when ultraviolet sunlight snaps their backbone bonds.</p>
+      <div class="rule-box">
+        <div class="rule-tag">Rule</div>
+        <p>Always check both minimum and maximum service temperature against a polymer&rsquo;s glass transition <em>T</em><sub>g</sub> before trusting a seal or bracket.</p>
+      </div>
+      <div class="note"><b>History</b>Rogers Commission Report on <em>Challenger</em> (1986) and Feynman&rsquo;s Appendix F documented Viton seal stiffening near 0&nbsp;&deg;C.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== PAGE 6 ==================== -->
+<section class="page" data-page="6">
+  <div class="runhead"><span>Why Things Bend, Stretch, and Snap: Materials from Atoms to Failure</span><span>6</span></div>
+  <div class="cols">
+    <div class="col">
+      <div class="sec-label">Section 11</div>
+      <h2 class="sec-head">How Can Carbon Fiber Beat Steel at Less Than a Third the Weight?</h2>
+      <p>Design a 1&nbsp;m tension strut to carry 20&nbsp;kN while stretching at most 1&nbsp;mm. That cap limits strain to 0.001. Hot-rolled 1045 steel at <em>E</em> = 205&nbsp;GPa and density 7,850&nbsp;kg/m&sup3; requires a 97.6&nbsp;mm&sup2; cross-section weighing 0.766&nbsp;kg. Unidirectional carbon-fiber reinforced polymer at <em>E</em><sub>&parallel;</sub> = 140&nbsp;GPa and density 1,550&nbsp;kg/m&sup3; requires 142.9&nbsp;mm&sup2; weighing just 0.221&nbsp;kg. Mass drops by 71 percent.</p>
+      <p>Rotate those exact carbon fibers ninety degrees so the load pulls across them. Stiffness plunges from 140&nbsp;GPa to 9&nbsp;GPa, and the required strut mass balloons to 3.44&nbsp;kg.</p>
+      <div class="fig">
+        <svg viewBox="0 0 280 108" xmlns="http://www.w3.org/2000/svg" font-family="Helvetica Neue,Arial,sans-serif">
+          <text x="0" y="10" font-size="7.2" font-weight="700" fill="#1A1E1C">DIRECTION SETS STIFFNESS IN CFRP (60% FIBER)</text>
+          <text x="0" y="29" font-size="6.9" fill="#1A1E1C">1045 Steel</text>
+          <rect x="78" y="20" width="174" height="11" fill="#1E4D7B" opacity="0.88"/>
+          <text x="247" y="28" font-size="6.5" font-weight="700" fill="#fff" text-anchor="end">205 GPa (0.77 kg strut)</text>
+
+          <text x="0" y="48" font-size="6.9" fill="#1A1E1C">CFRP 0&deg; (along)</text>
+          <rect x="78" y="39" width="119" height="11" fill="#1F6E4A" opacity="0.88"/>
+          <text x="201" y="47" font-size="6.6" font-weight="700" fill="#1F6E4A">140 GPa (0.22 kg)</text>
+
+          <text x="0" y="67" font-size="6.9" fill="#1A1E1C">CFRP quasi-iso</text>
+          <rect x="78" y="58" width="44" height="11" fill="#1F6E4A" opacity="0.55"/>
+          <text x="126" y="66" font-size="6.6" fill="#1A1E1C">52 GPa (0/&plusmn;45/90&deg;)</text>
+
+          <text x="0" y="86" font-size="6.9" fill="#1A1E1C">CFRP 90&deg; (across)</text>
+          <rect x="78" y="77" width="8" height="11" fill="#C93D1F" opacity="0.9"/>
+          <text x="90" y="85" font-size="6.6" font-weight="700" fill="#C93D1F">9 GPa (matrix only!)</text>
+
+          <text x="0" y="104" font-size="6.5" fill="#5C6460">Rule of mixtures: E&parallel; = Vf Ef + (1 &minus; Vf) Em = 139.4 GPa.</text>
+        </svg>
+      </div>
+      <p>A composite pairs two complementary phases. Stiff carbon fibers carry tensile load while an epoxy matrix holds fibers aligned, shields surfaces from abrasion, and transfers stress around any snapped fiber. Engineers stack thin plies at 0, +45, &minus;45, and 90 degrees to handle multi-axis loads. Sharp impacts can still cause hidden delamination between plies, and cured thermoset laminates remain hard to recycle.</p>
+      <div class="rule-box">
+        <div class="rule-tag">Rule</div>
+        <p>Align composite fibers with primary load paths. Inspect laminates for hidden ply separation after any sharp knock.</p>
+      </div>
+    </div>
+
+    <div class="col">
+      <div class="sec-label">Section 12</div>
+      <h2 class="sec-head">Why Do Wings Snap Under Loads They Survived Yesterday?</h2>
+      <p>A 6061-T6 aluminum bracket has a static yield strength of 276&nbsp;MPa. Apply 150&nbsp;MPa once and the bracket stays intact. Cycle that exact 150&nbsp;MPa load one million times and a crack grows across the cross-section until the bracket snaps.</p>
+      <p>Repeated stress below static yield causes fatigue, responsible for the majority of mechanical service failures. Microscopic cracks start at surface scratches, bolt holes, or sharp fillets where local stress peaks. Each load cycle advances the crack tip by nanometers until the remaining solid ligature fails suddenly.</p>
+      <p>Plotting stress amplitude <em>S</em> against cycles to failure <em>N</em> produces an S-N curve. Many carbon steels display a flat horizontal floor called the endurance limit near half their ultimate tensile strength. A 1045 steel shaft with 585&nbsp;MPa ultimate strength can run indefinitely below roughly 290&nbsp;MPa. Aluminum alloys lack a true endurance limit. Stress capacity keeps sloping down past 10<sup>8</sup> cycles, reaching roughly 96&nbsp;MPa at 5 &times; 10<sup>8</sup> cycles for 6061-T6.</p>
+      <div class="fig">
+        <svg viewBox="0 0 280 124" xmlns="http://www.w3.org/2000/svg" font-family="Helvetica Neue,Arial,sans-serif">
+          <text x="0" y="10" font-size="7.2" font-weight="700" fill="#1A1E1C">FATIGUE S-N CURVES: STEEL vs. ALUMINUM</text>
+          <rect x="167" y="59" width="90" height="43" fill="#E7EEF5" opacity="0.65"/>
+          <line x1="32" y1="102" x2="266" y2="102" stroke="#1A1E1C" stroke-width="0.9"/>
+          <line x1="32" y1="102" x2="32" y2="18" stroke="#1A1E1C" stroke-width="0.9"/>
+          <text x="36" y="23" font-size="6.5" fill="#5C6460">S (MPa)</text>
+          <text x="150" y="121" font-size="6.5" fill="#5C6460" text-anchor="middle">Cycles N (log scale)</text>
+          <line x1="29" y1="87" x2="260" y2="87" stroke="#E2E2E2" stroke-width="0.6"/>
+          <line x1="29" y1="72" x2="260" y2="72" stroke="#E2E2E2" stroke-width="0.6"/>
+          <line x1="29" y1="57" x2="260" y2="57" stroke="#E2E2E2" stroke-width="0.6"/>
+          <line x1="29" y1="42" x2="260" y2="42" stroke="#E2E2E2" stroke-width="0.6"/>
+          <line x1="29" y1="27" x2="260" y2="27" stroke="#E2E2E2" stroke-width="0.6"/>
+          <text x="26" y="89" font-size="6.3" fill="#5C6460" text-anchor="end">100</text>
+          <text x="26" y="74" font-size="6.3" fill="#5C6460" text-anchor="end">200</text>
+          <text x="26" y="59" font-size="6.3" fill="#5C6460" text-anchor="end">300</text>
+          <text x="26" y="44" font-size="6.3" fill="#5C6460" text-anchor="end">400</text>
+          <text x="26" y="29" font-size="6.3" fill="#5C6460" text-anchor="end">500</text>
+          <text x="32" y="111" font-size="6.3" fill="#5C6460" text-anchor="middle">10&sup3;</text>
+          <text x="77" y="111" font-size="6.3" fill="#5C6460" text-anchor="middle">10&#8308;</text>
+          <text x="122" y="111" font-size="6.3" fill="#5C6460" text-anchor="middle">10&#8309;</text>
+          <text x="167" y="111" font-size="6.3" fill="#5C6460" text-anchor="middle">10&#8310;</text>
+          <text x="212" y="111" font-size="6.3" fill="#5C6460" text-anchor="middle">10&#8311;</text>
+          <text x="257" y="111" font-size="6.3" fill="#5C6460" text-anchor="middle">10&#8312;</text>
+          <!-- 1045 Steel -->
+          <polyline points="32,24 167,59 257,59" fill="none" stroke="#1E4D7B" stroke-width="1.9"/>
+          <circle cx="167" cy="59" r="2.5" fill="#1E4D7B"/>
+          <text x="98" y="37" font-size="6.7" font-weight="700" fill="#1E4D7B">1045 Steel</text>
+          <text x="212" y="54" font-size="6.5" fill="#1E4D7B" text-anchor="middle">Endurance limit &approx;290 MPa</text>
+          <!-- 6061-T6 Al -->
+          <path d="M 32 61 C 88 70, 140 76, 167 79 C 204 83, 232 85, 257 87" fill="none" stroke="#C93D1F" stroke-width="1.8"/>
+          <circle cx="167" cy="79" r="2.4" fill="#C93D1F"/>
+          <text x="64" y="84" font-size="6.6" font-weight="700" fill="#C93D1F">6061-T6 Al (no floor)</text>
+          <text x="172" y="75" font-size="6.4" fill="#C93D1F">150 MPa @ 10&#8310;</text>
+        </svg>
+      </div>
+      <p>Because aluminum aircraft fuselages accumulate fatigue every pressurization cycle, engineers schedule mandatory crack inspections and replace square window corners with smooth rounded fillets.</p>
+      <div class="rule-box">
+        <div class="rule-tag">Rule</div>
+        <p>Eliminate sharp notches and scratches on cyclic parts. Give every aluminum structure a finite cycle budget and an inspection schedule.</p>
+      </div>
+      <div class="note"><b>Fatigue</b>August W&ouml;hler mapped S-N fatigue curves on railway axles from 1858 to 1870. The 1954 de Havilland Comet 1 investigation traced fuselage failure to fatigue cracks at square cabin corners.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== PAGE 7 ==================== -->
+<section class="page" data-page="7">
+  <div class="runhead"><span>Why Things Bend, Stretch, and Snap: Materials from Atoms to Failure</span><span>7</span></div>
+  <div class="cols">
+    <div class="col">
+      <div class="sec-label">Section 13</div>
+      <h2 class="sec-head">Why Do Jet Turbine Blades Slowly Stretch in Flight?</h2>
+      <p>A nickel-base superalloy turbine blade melts at 1,350&nbsp;&deg;C. Inside a jet engine, hot gas bathes that blade at 1,000&nbsp;&deg;C, fully 350 degrees below melting. Centrifugal stress stays well below room-temperature yield strength. Yet over thousands of flight hours, the blade stretches steadily until its tip risks scraping the engine casing.</p>
+      <p>Slow, permanent stretch under steady load at high temperature is creep. Heat gives atoms enough energy to diffuse and climb around obstacles, letting dislocations glide and grain boundaries slide. Creep activates once service temperature exceeds four-tenths of absolute melting temperature in kelvin.</p>
+      <div class="eq">T<sub>h</sub> = T<sub>service</sub> (K) / T<sub>m</sub> (K) &ge; 0.4</div>
+      <p>Convert every temperature to kelvin before testing this rule. At 20&nbsp;&deg;C, a steel bridge sits at 293&nbsp;K divided by 1,811&nbsp;K, giving <em>T</em><sub>h</sub> = 0.16 with zero creep. At 20&nbsp;&deg;C, lead sits at 293&nbsp;K divided by 600&nbsp;K, giving <em>T</em><sub>h</sub> = 0.49, so old lead pipes sag under their own weight. At 1,000&nbsp;&deg;C, a superalloy blade runs at 1,273&nbsp;K divided by 1,623&nbsp;K, reaching <em>T</em><sub>h</sub> = 0.78.</p>
+      <div class="fig">
+        <svg viewBox="0 0 280 104" xmlns="http://www.w3.org/2000/svg" font-family="Helvetica Neue,Arial,sans-serif">
+          <text x="0" y="10" font-size="7.2" font-weight="700" fill="#1A1E1C">HOMOLOGOUS TEMPERATURE T / Tm (KELVIN)</text>
+          <line x1="78" y1="90" x2="256" y2="90" stroke="#1A1E1C" stroke-width="0.8"/>
+          <line x1="78" y1="24" x2="78" y2="90" stroke="#E2E2E2" stroke-width="0.6"/>
+          <line x1="114" y1="24" x2="114" y2="90" stroke="#E2E2E2" stroke-width="0.6"/>
+          <line x1="185" y1="24" x2="185" y2="90" stroke="#E2E2E2" stroke-width="0.6"/>
+          <line x1="220" y1="24" x2="220" y2="90" stroke="#E2E2E2" stroke-width="0.6"/>
+          <line x1="256" y1="24" x2="256" y2="90" stroke="#E2E2E2" stroke-width="0.6"/>
+          <line x1="149" y1="22" x2="149" y2="90" stroke="#C93D1F" stroke-width="1.2" stroke-dasharray="3,2"/>
+          <text x="149" y="20" font-size="6.4" font-weight="700" fill="#C93D1F" text-anchor="middle">Creep onset 0.4</text>
+          <text x="78" y="100" font-size="6.4" fill="#5C6460" text-anchor="middle">0.0</text>
+          <text x="114" y="100" font-size="6.4" fill="#5C6460" text-anchor="middle">0.2</text>
+          <text x="149" y="100" font-size="6.4" fill="#5C6460" text-anchor="middle">0.4</text>
+          <text x="185" y="100" font-size="6.4" fill="#5C6460" text-anchor="middle">0.6</text>
+          <text x="220" y="100" font-size="6.4" fill="#5C6460" text-anchor="middle">0.8</text>
+          <text x="256" y="100" font-size="6.4" fill="#5C6460" text-anchor="middle">1.0</text>
+
+          <text x="0" y="36" font-size="6.8" fill="#1A1E1C">Steel (20&deg;C)</text>
+          <rect x="78" y="28" width="28.5" height="9" fill="#1E4D7B" opacity="0.88"/>
+          <text x="110" y="35" font-size="6.5" fill="#1E4D7B">0.16</text>
+
+          <text x="0" y="52" font-size="6.8" fill="#1A1E1C">Lead (20&deg;C)</text>
+          <rect x="78" y="44" width="87.2" height="9" fill="#D4881C" opacity="0.85"/>
+          <text x="169" y="51" font-size="6.5" fill="#D4881C">0.49 (creeps)</text>
+
+          <text x="0" y="68" font-size="6.8" fill="#1A1E1C">Al (200&deg;C)</text>
+          <rect x="78" y="60" width="90.8" height="9" fill="#D4881C"/>
+          <text x="173" y="67" font-size="6.5" fill="#D4881C">0.51 (creeps)</text>
+
+          <text x="0" y="84" font-size="6.8" fill="#1A1E1C">Ni blade (1000&deg;)</text>
+          <rect x="78" y="76" width="138.8" height="9" fill="#C93D1F" opacity="0.9"/>
+          <text x="221" y="83" font-size="6.6" font-weight="700" fill="#C93D1F">0.78</text>
+        </svg>
+      </div>
+      <p>At room temperature, fine grains strengthen metals. Above 0.4&nbsp;<em>T</em><sub>m</sub>, grain boundaries become weak sliding paths. Engine makers cast modern turbine blades as single crystals with zero grain boundaries.</p>
+      <p>Time also attacks metals chemically. Corrosion returns refined metal toward its ore. In salt water, two dissimilar metals form a galvanic cell, so steel hulls bolt on sacrificial zinc blocks.</p>
+      <div class="rule-box">
+        <div class="rule-tag">Rule</div>
+        <p>Compute <em>T</em> / <em>T</em><sub>m</sub> in kelvin for any hot load-bearing part. Above 0.4, switch from fine grains to coarse or single-crystal alloys.</p>
+      </div>
+    </div>
+
+    <div class="col">
+      <div class="sec-label">Section 14</div>
+      <h2 class="sec-head">How Do You Pick the Lightest Stiff Beam Without Guessing?</h2>
+      <p>Compare 1045 steel at <em>E</em> = 205&nbsp;GPa and density 7.85&nbsp;g/cm&sup3; with 6061-T6 aluminum at 69&nbsp;GPa and 2.70&nbsp;g/cm&sup3;. For a tension tie rod, mass is minimized by maximizing specific stiffness <em>E</em> / &rho;. Steel scores 26.1 and aluminum scores 25.6, an almost dead heat.</p>
+      <p>Switch the part from a tie rod to a flat bending panel. Panel stiffness scales with thickness cubed while mass scales with thickness. Now the winning index shifts to <em>E</em><sup>1/3</sup> / &rho;. Steel drops to 0.75 while aluminum doubles it at 1.52. Spruce wood at 11&nbsp;GPa and 0.45&nbsp;g/cm&sup3; jumps to 4.94, beating both metals.</p>
+      <div class="fig">
+        <svg viewBox="0 0 280 124" xmlns="http://www.w3.org/2000/svg" font-family="Helvetica Neue,Arial,sans-serif">
+          <text x="0" y="10" font-size="7.2" font-weight="700" fill="#1A1E1C">ASHBY MAP: STIFFNESS E vs. DENSITY &rho; (LOG-LOG)</text>
+          <line x1="32" y1="102" x2="266" y2="102" stroke="#1A1E1C" stroke-width="0.9"/>
+          <line x1="32" y1="102" x2="32" y2="18" stroke="#1A1E1C" stroke-width="0.9"/>
+          <text x="36" y="23" font-size="6.4" fill="#5C6460">E (GPa)</text>
+          <text x="150" y="121" font-size="6.5" fill="#5C6460" text-anchor="middle">Density &rho; (g/cm&sup3;)</text>
+          <line x1="29" y1="74" x2="260" y2="74" stroke="#E2E2E2" stroke-width="0.6"/>
+          <line x1="29" y1="46" x2="260" y2="46" stroke="#E2E2E2" stroke-width="0.6"/>
+          <line x1="29" y1="18" x2="260" y2="18" stroke="#E2E2E2" stroke-width="0.6"/>
+          <text x="26" y="104" font-size="6.3" fill="#5C6460" text-anchor="end">1</text>
+          <text x="26" y="76" font-size="6.3" fill="#5C6460" text-anchor="end">10</text>
+          <text x="26" y="48" font-size="6.3" fill="#5C6460" text-anchor="end">100</text>
+          <text x="26" y="20" font-size="6.3" fill="#5C6460" text-anchor="end">1000</text>
+          <text x="62" y="111" font-size="6.3" fill="#5C6460" text-anchor="middle">0.5</text>
+          <text x="107" y="111" font-size="6.3" fill="#5C6460" text-anchor="middle">1</text>
+          <text x="152" y="111" font-size="6.3" fill="#5C6460" text-anchor="middle">2</text>
+          <text x="212" y="111" font-size="6.3" fill="#5C6460" text-anchor="middle">5</text>
+          <text x="257" y="111" font-size="6.3" fill="#5C6460" text-anchor="middle">10</text>
+          <!-- Guide lines -->
+          <line x1="62" y1="71" x2="257" y2="35" stroke="#3A7BBF" stroke-width="0.9" stroke-dasharray="4,2"/>
+          <text x="256" y="31" font-size="6.3" fill="#3A7BBF" text-anchor="end">E/&rho; tie</text>
+          <line x1="55" y1="91" x2="145" y2="41" stroke="#1F6E4A" stroke-width="0.9" stroke-dasharray="4,2"/>
+          <text x="115" y="35" font-size="6.3" fill="#1F6E4A" text-anchor="middle">E&#185;&#8260;&sup3;/&rho; panel</text>
+          <!-- Points -->
+          <circle cx="55" cy="73" r="2.8" fill="#1F6E4A"/><text x="55" y="67" font-size="6.4" font-weight="700" fill="#1F6E4A" text-anchor="middle">Spruce</text>
+          <circle cx="104" cy="100" r="2.8" fill="#D4881C"/><text x="110" y="99" font-size="6.4" fill="#D4881C">HDPE</text>
+          <circle cx="136" cy="42" r="3.0" fill="#1F6E4A"/><text x="130" y="40" font-size="6.6" font-weight="700" fill="#1F6E4A" text-anchor="end">CFRP</text>
+          <circle cx="172" cy="51" r="2.8" fill="#3A7BBF"/><text x="172" y="60" font-size="6.4" fill="#3A7BBF" text-anchor="middle">Al</text>
+          <circle cx="204" cy="44" r="2.8" fill="#1E4D7B"/><text x="204" y="53" font-size="6.4" fill="#1E4D7B" text-anchor="middle">Ti</text>
+          <circle cx="197" cy="30" r="2.8" fill="#C93D1F"/><text x="191" y="29" font-size="6.4" fill="#C93D1F" text-anchor="end">Alumina</text>
+          <circle cx="241" cy="37" r="3.0" fill="#1E4D7B"/><text x="241" y="46" font-size="6.5" font-weight="700" fill="#1E4D7B" text-anchor="middle">Steel</text>
+        </svg>
+      </div>
+      <p>Mike Ashby mapped these tradeoffs onto log-log property charts. Guide lines of fixed slope cut straight across families so unexpected winners stand out immediately.</p>
+      <p>Material choice also governs energy and reuse. Smelting primary aluminum from bauxite ore consumes roughly 200&nbsp;MJ per kilogram. Remelting recycled aluminum scrap requires roughly 10&nbsp;MJ per kilogram, saving 95 percent of the production energy. Mixed plastics degrade on each remelt, making single-polymer design essential for circularity.</p>
+      <div class="rule-box">
+        <div class="rule-tag">Rule</div>
+        <p>Write the exact performance index for the load geometry before comparing candidates. Favor recyclable alloys when lifecycle energy counts.</p>
+      </div>
+      <div class="note"><b>Design</b>Material selection indices and property charts follow M.&nbsp;F.&nbsp;Ashby, <em>Materials Selection in Mechanical Design</em> (5th ed., 2016). Primary vs. recycled aluminum energy data follow the International Aluminium Institute.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== PAGE 8 ==================== -->
+<section class="page" data-page="8">
+  <div class="runhead"><span>Why Things Bend, Stretch, and Snap: Materials from Atoms to Failure</span><span>8</span></div>
+  <div class="cols">
+    <div class="col">
+      <div class="sec-label">Section 15</div>
+      <h2 class="sec-head">Five Steps to Choose Any Material Without Guessing</h2>
+      <p>Walk through this short sequence whenever you design a bracket, shaft, housing, or structural beam.</p>
+      <p><strong>1. Define function and load mode.</strong> State whether the part pulls in tension, bends as a beam, twists as a shaft, or insulates heat.</p>
+      <p><strong>2. Screen hard limits.</strong> Eliminate any family that fails service temperature below <em>T</em><sub>g</sub> for elastomers or above 0.4&nbsp;<em>T</em><sub>m</sub> for metals, corrosion exposure, or electrical isolation.</p>
+      <p><strong>3. Rank by Ashby index.</strong> Maximize <em>E</em> / &rho; for light stiff ties, <em>E</em><sup>1/2</sup> / &rho; for light stiff beams, and <em>E</em><sup>1/3</sup> / &rho; for light stiff panels.</p>
+      <p><strong>4. Check fracture and fatigue.</strong> Compute critical crack length <em>a</em><sub>c</sub> from <em>K</em><sub>Ic</sub> for brittle candidates. Check S-N cycle life for vibrating or rotating parts.</p>
+      <p><strong>5. Audit process and end of life.</strong> Verify that the winning alloy can be formed, joined, inspected, and recycled at acceptable cost.</p>
+
+      <div class="rule-box" style="border-left-color:#1E4D7B">
+        <div class="rule-tag" style="color:#1E4D7B">Core Equations at a Glance</div>
+        <table class="eq-table">
+          <tr><td>Stiffness</td><td>E = &sigma; / &varepsilon;</td><td>slope of elastic line</td></tr>
+          <tr><td>Crack limit</td><td>a<sub>c</sub> = (1/&pi;)(K<sub>Ic</sub>/Y&sigma;)<sup>2</sup></td><td>brittle fracture onset</td></tr>
+          <tr><td>Grain size</td><td>&sigma;<sub>y</sub> = &sigma;<sub>0</sub> + k<sub>y</sub>d<sup>&minus;1/2</sup></td><td>Hall-Petch law</td></tr>
+          <tr><td>Creep check</td><td>T<sub>h</sub> = T / T<sub>m</sub> &ge; 0.4</td><td>use kelvin</td></tr>
+          <tr><td>Stiff beam</td><td>M = E<sup>1/2</sup> / &rho;</td><td>maximize to cut mass</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="col">
+      <div class="sec-label">Section 16</div>
+      <h2 class="sec-head">Four Mistakes That Break Real Parts</h2>
+      <p>Even experienced designers repeat four costly material errors. Catching them early prevents sudden field failures.</p>
+      <p><strong>Buying stronger steel to stop sagging.</strong> Swapping mild 1018 steel for hardened 1080 steel raises yield strength sixfold, yet leaves elastic modulus pinned near 205&nbsp;GPa. A shelf that sagged elastically will sag by the exact same millimeter. Increase section depth to stiffen the beam.</p>
+      <p><strong>Leaving sharp inside corners.</strong> Square cutouts and deep tool scratches multiply local stress at the root. Fatigue cracks and brittle glass fractures almost always start at geometric notches. Add generous fillets and smooth surface finishes.</p>
+      <p><strong>Assuming aluminum has an endurance limit.</strong> Designing an aluminum suspension arm below half its static strength still ends in fracture after millions of road bumps. Size aluminum parts for a specific cycle count and inspect them regularly.</p>
+      <p><strong>Checking creep or rubber limits in Celsius.</strong> Homologous temperature <em>T</em> / <em>T</em><sub>m</sub> requires absolute kelvin. A 20&nbsp;&deg;C room already pushes lead to 0.49&nbsp;<em>T</em><sub>m</sub>, and freezing air can push an elastomer dangerously close to <em>T</em><sub>g</sub>.</p>
+
+      <div class="audit-box">
+        <div class="rule-tag">Try It on One Real Part Today</div>
+        <p style="font-size:8.6pt;margin-bottom:6pt;text-align:left">Pick one everyday load-bearing object near you: a bicycle frame, kitchen knife, mug, or shelf bracket.</p>
+        <div class="audit-line"><strong>Object &amp; material:</strong><span></span></div>
+        <div class="audit-line"><strong>Primary load (tension / bend / impact):</strong><span></span></div>
+        <div class="audit-line"><strong>Likely failure (yield / crack / fatigue / creep):</strong><span></span></div>
+        <div class="audit-line"><strong>Service temp vs. <em>T</em><sub>g</sub> or 0.4&nbsp;<em>T</em><sub>m</sub>:</strong><span></span></div>
+        <div class="audit-line"><strong>One geometry or alloy upgrade:</strong><span></span></div>
+      </div>
+
+      <div class="note"><b>Numbers Worth Knowing</b>Steel: <em>E</em> &approx; 205&nbsp;GPa, &rho; = 7.85&nbsp;g/cm&sup3;, <em>T</em><sub>m</sub> = 1,538&nbsp;&deg;C. Aluminum: <em>E</em> &approx; 69&nbsp;GPa, &rho; = 2.70&nbsp;g/cm&sup3;, <em>T</em><sub>m</sub> = 660&nbsp;&deg;C. Stainless Cr floor: 10.5%. Ceramic tension/compression: &approx; 1/10. Recycled Al energy: &approx; 5% of primary smelting.</div>
+    </div>
+  </div>
+</section>
+
+<script src="../progress.js"></script>
+</body>
+</html>
