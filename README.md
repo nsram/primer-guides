@@ -4,7 +4,7 @@ A static library of 24 illustrated field guides (256 pages) with self-contained 
 
 ## Structure
 
-- `index.html` — Card/list matrix with topic filters (`Thinking`, `Strategy`, `Behavior`, `Health`, `Software`, `Engineering`) and direct Read + PDF links
+- `index.html` — Card/list matrix with topic filters (`Thinking`, `Strategy`, `Behavior`, `Health`, `Software`, `Engineering`) and direct Read + PDF links. Guides appear in a random order on each page load, across All guides and every topic filter; the toolbar control shuffles them again or sorts them by title (A–Z ↑, Z–A ↓)
 - `HTML/` — 24 inline-SVG HTML guides (no external network resources or raster images)
 - `PDF/` — 24 true-vector PDFs, 116–811 KB each (US Letter, except the eight Engineering guides, which are 7.2 × 9 in)
 - `progress.js` — Browser-local reading progress, Done marks, and Level and Quality ratings

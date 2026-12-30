@@ -91,6 +91,23 @@ article:has(.read:focus-visible){outline:2px solid var(--verm);outline-offset:6p
  .shelf .cover,#list:checked~.shelf .cover{width:102px;flex-shrink:0}
  .meta{margin:0 0 3px;font-size:8pt}.shelf h2,#list:checked~.shelf h2{font-size:17pt}
 }
+
+.display-controls{display:flex;align-items:center;gap:10px;flex:none;margin-left:auto}
+.sorting{display:flex;align-items:center;gap:3px;padding:3px;background:#eaece4;border-radius:9px}
+.sorting button{display:flex;align-items:center;justify-content:center;gap:5px;border:0;background:transparent;border-radius:6px;min-height:31px;width:34px;padding:5px;color:#555e54;font:500 13px/1 Arial,"Helvetica Neue",sans-serif;letter-spacing:-.01em;cursor:pointer;white-space:nowrap}
+.sorting button[data-sort=shuffle]{width:auto;padding:5px 10px}
+.sorting button svg{width:15px;height:15px;flex:none}
+.sorting button[data-sort=shuffle] svg{display:block}
+.sorting button[data-sort=asc] svg,.sorting button[data-sort=desc] svg{width:17px;height:17px}
+.sorting button:hover{background:#dfe2d7;color:var(--ink)}
+.sorting button[aria-pressed=true],.sorting button[aria-pressed=true]:hover{color:var(--ink);background:white;box-shadow:0 1px 4px #14232018}
+.sorting button:focus-visible{outline:3px solid #ad3d21;outline-offset:2px;position:relative;z-index:1}
+.tools{flex-wrap:wrap;row-gap:12px}
+@media(max-width:720px){
+ .display-controls{position:static;width:100%;justify-content:flex-end;gap:8px}
+ .tools .views{position:static;transform:none}
+}
+@media(max-width:320px){.display-controls{flex-wrap:wrap}}
 </style>
 </head>
 <body>
@@ -314,9 +331,16 @@ article:has(.read:focus-visible){outline:2px solid var(--verm);outline-offset:6p
  <nav aria-label="Filter by topic" class="tabs">
   <label for="all">All guides</label><label for="thinking">Thinking</label><label for="strategy">Strategy</label><label for="behavior">Behavior</label><label for="health">Health</label><label for="software">Software</label><label for="engineering">Engineering</label><label for="more" style="display:none">More</label>
  </nav>
- <div class="views" role="group" aria-label="Layout">
+<div class="display-controls">
+ <div class="sorting" role="group" aria-label="Sort guides">
+  <button type="button" id="sort-shuffle" data-sort="shuffle" aria-pressed="true" aria-label="Shuffle guides" title="Shuffle guides into a new random order"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5h3c4 0 6 10 10 10h3M15 12l3 3-3 3M2 15h3c1.5 0 2.7-1 3.8-2.5M11.3 7.4C12.4 6 13.5 5 15 5h3M15 2l3 3-3 3"/></svg>Shuffle</button>
+  <button type="button" data-sort="asc" aria-pressed="false" aria-label="Sort by title, A to Z" title="Sort by title: A–Z"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 16V4M5 9l5-5 5 5"/></svg></button>
+  <button type="button" data-sort="desc" aria-pressed="false" aria-label="Sort by title, Z to A" title="Sort by title: Z–A"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 4v12M5 11l5 5 5-5"/></svg></button>
+ </div>
+  <div class="views" role="group" aria-label="Layout">
   <label for="grid" title="Grid view"><span class="hide">Grid view</span><svg viewBox="0 0 20 20" aria-hidden="true" fill="currentColor"><rect x="1" y="1" width="7.6" height="7.6" rx="1"/><rect x="11.4" y="1" width="7.6" height="7.6" rx="1"/><rect x="1" y="11.4" width="7.6" height="7.6" rx="1"/><rect x="11.4" y="11.4" width="7.6" height="7.6" rx="1"/></svg></label>
   <label for="list" title="List view"><span class="hide">List view</span><svg viewBox="0 0 20 20" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M1 4H4M1 10H4M1 16H4M7 4H19M7 10H19M7 16H19"/></svg></label>
+ </div>
  </div>
 </div>
 <section class="shelf" aria-label="Guides">
@@ -443,6 +467,40 @@ article:has(.read:focus-visible){outline:2px solid var(--verm);outline-offset:6p
 </article>
 <!-- guides end -->
 </section>
+<span class="hide" id="sort-status" aria-live="polite"></span>
+<script>
+(function () {
+  var shelf = document.querySelector('.shelf');
+  var buttons = Array.prototype.slice.call(document.querySelectorAll('.sorting button'));
+  var status = document.getElementById('sort-status');
+  var end = Array.prototype.find.call(shelf.childNodes, function (n) {
+    return n.nodeType === 8 && n.data.trim() === 'guides end';
+  });
+  var collator = new Intl.Collator('en', {sensitivity: 'base', numeric: true});
+  function title(card) { return card.querySelector('h2').textContent.trim().toLowerCase(); }
+  function apply(mode, announce) {
+    var cards = Array.prototype.slice.call(shelf.querySelectorAll(':scope > article'));
+    if (mode === 'shuffle') {
+      for (var i = cards.length - 1; i > 0; i--) {
+        var j = Math.floor(Math.random() * (i + 1));
+        var t = cards[i]; cards[i] = cards[j]; cards[j] = t;
+      }
+    } else {
+      cards.sort(function (a, b) {
+        var c = collator.compare(title(a), title(b));
+        return mode === 'desc' ? -c : c;
+      });
+    }
+    cards.forEach(function (card) { shelf.insertBefore(card, end); });
+    buttons.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.sort === mode)); });
+    if (announce) status.textContent = mode === 'shuffle' ? 'Guides shuffled' : mode === 'asc' ? 'Guides sorted A to Z' : 'Guides sorted Z to A';
+  }
+  buttons.forEach(function (b) {
+    b.addEventListener('click', function () { apply(b.dataset.sort, true); });
+  });
+  apply('shuffle', false);
+})();
+</script>
 <footer class="bottom"><span>The Reading Room</span><a href="#top">Back to top ↑</a></footer>
 </main>
 <script src="progress.js"></script>
