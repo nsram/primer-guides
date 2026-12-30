@@ -30,6 +30,7 @@ GUIDES = [
     ("system-design-playbook", "The System Design Playbook 2027", "engineering", 12),
     ("dsa-roadmap", "The DSA Roadmap: From Zero to OA Ready for 2027", "engineering", 12),
     ("fde-interview-playbook", "The FDE Interview Playbook 2027", "engineering", 12),
+    ("how-heat-moves", "How Heat Moves: Three Paths from a Mug to a Spacecraft", "engineering", 12),
 ]
 TOPICS = {"thinking", "strategy", "behavior", "health", "engineering", "more"}
 

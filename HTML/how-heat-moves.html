@@ -1,0 +1,588 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How Heat Moves: Three Paths from a Mug to a Spacecraft</title>
+<style>
+@page{size:7.2in 9.0in;margin:0}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:#ececeb;color:#1A1E1C;font-family:"EB Garamond",Georgia,"Liberation Serif","Times New Roman",serif;font-size:10pt;line-height:1.42;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+.guide-nav{position:sticky;top:0;z-index:100;background:rgba(249,248,242,.95);backdrop-filter:blur(6px);border-bottom:1px solid #c9cdc2;padding:10px 16px;margin-bottom:20px;font-family:Arial,"Helvetica Neue",sans-serif}
+.guide-nav-inner{max-width:7.2in;margin:0 auto;display:flex;align-items:center;justify-content:space-between}
+.guide-back{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border-radius:99px;background:#152520;color:#f9f8f2;text-decoration:none;font-size:13px;font-weight:600;letter-spacing:.02em}
+.guide-back:hover{background:#e34a26}
+.guide-tag{font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#566059}
+.page{position:relative;background:#fff;width:7.2in;min-height:9.0in;margin:0 auto 20px;padding:0.52in 0.52in 0.50in;box-shadow:0 1px 10px rgba(0,0,0,.12);break-after:page;break-inside:avoid}
+.page:last-of-type{break-after:auto}
+.runhead{display:flex;justify-content:space-between;align-items:center;font-family:"Helvetica Neue",Arial,sans-serif;font-size:6.8pt;letter-spacing:.09em;text-transform:uppercase;color:#555;border-bottom:0.5pt solid #ccc;padding-bottom:5pt;margin-bottom:12pt}
+.title-bar{height:2.6pt;background:linear-gradient(90deg,#1E4D7B 0%,#E5A93B 52%,#C93D1F 100%);margin-bottom:7pt}
+h1.primer-title{margin:0;font-weight:400;font-size:24pt;line-height:1.15;color:#141414}
+h1.primer-title em{font-style:italic}
+.title-rule{height:0.6pt;background:#C8CDC6;margin:8pt 0 11pt}
+.cols{display:grid;grid-template-columns:1fr 1fr;column-gap:0.34in;position:relative}
+.cols::after{content:"";position:absolute;top:0;bottom:0;left:50%;width:0.5pt;background:#C8CDC6;transform:translateX(-0.25pt)}
+.col{min-width:0}
+.dropcap::first-letter{float:left;font-size:34pt;line-height:0.82;padding-right:5pt;padding-top:3pt;font-weight:400;color:#141414}
+p{margin:0 0 6pt;text-align:justify;hyphens:auto}
+.sec-label{font-family:"Helvetica Neue",Arial,sans-serif;font-size:6.8pt;letter-spacing:.12em;text-transform:uppercase;color:#555;margin:8pt 0 2pt}
+.col > .sec-label:first-child{margin-top:0}
+h2.sec-head{margin:0 0 5pt;font-size:11.4pt;line-height:1.18;font-weight:700;color:#141414;text-align:left}
+.eq{text-align:center;font-style:italic;font-size:10.5pt;margin:5pt 0 6pt}
+.eq sub,.eq sup{font-style:normal;font-size:74%}
+.fig{margin:6pt 0 7pt;text-align:center}
+.fig svg{width:100%;height:auto;display:block}
+.rule-box{background:#F7F6F1;border:0.6pt solid #C8CDC6;border-left:2.2pt solid #C93D1F;padding:6pt 8pt;margin:6pt 0 7pt}
+.rule-tag{font-family:"Helvetica Neue",Arial,sans-serif;font-size:6.4pt;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#C93D1F;margin-bottom:2pt}
+.rule-box p{margin:0;font-style:italic;font-size:9.1pt;line-height:1.34;text-align:left}
+.note{border-top:0.5pt solid #ccc;padding-top:4pt;margin-top:8pt;font-size:7.8pt;line-height:1.32;color:#555;text-align:left}
+.note b{font-family:"Helvetica Neue",Arial,sans-serif;font-size:6.2pt;letter-spacing:.1em;text-transform:uppercase;margin-right:4pt;color:#555}
+.eq-table{width:100%;border-collapse:collapse;font-family:"Helvetica Neue",Arial,sans-serif;font-size:6.8pt;margin-top:3pt}
+.eq-table td{padding:2.5pt 3pt 2.5pt 0;vertical-align:top}
+.eq-table td:first-child{font-weight:700;white-space:nowrap}
+.eq-table td:nth-child(2){font-family:"EB Garamond",Georgia,serif;font-style:italic;font-size:8.4pt;white-space:nowrap}
+.eq-table td:last-child{color:#444}
+.audit-box{background:#F7F6F1;border:0.6pt solid #C8CDC6;border-left:2.2pt solid #3A7BBF;padding:7pt 8pt;margin:7pt 0}
+.audit-line{display:flex;align-items:flex-end;gap:5pt;margin:7pt 0;font-size:8.8pt}
+.audit-line span{flex:1;border-bottom:0.6pt solid #777;min-height:11pt}
+@media (max-width:720px){
+  .page{width:100%;min-height:auto;padding:22px 18px;margin-bottom:14px}
+  .cols{grid-template-columns:1fr;row-gap:16px}
+  .cols::after{display:none}
+}
+@media print{
+  body{background:#fff}
+  .guide-nav{display:none!important}
+  .page{margin:0;box-shadow:none;width:7.2in;height:9.0in;overflow:hidden}
+}
+@media screen{
+  .guide-nav .guide-nav-inner{max-width:1100px;flex-wrap:wrap;justify-content:flex-start;gap:8px 16px}
+  .guide-nav .guide-back,.guide-nav .guide-tag{flex:0 0 auto;white-space:nowrap}
+  .guide-nav .pg-guide{min-width:0;max-width:100%;gap:6px 8px}
+  body .pg-page-controls{width:7.2in;max-width:100%}
+}
+@media screen and (max-width:1000px){
+  .guide-nav .guide-tag{display:none}
+}
+@media screen and (max-width:720px){
+  .guide-nav{padding:8px 12px}
+  .guide-nav .guide-nav-inner{gap:6px 10px}
+  .guide-nav .pg-guide{flex:1 1 100%;margin-left:0;justify-content:flex-start;font-size:12px}
+}
+</style>
+</head>
+<body>
+<nav class="guide-nav" aria-label="Guide navigation">
+  <div class="guide-nav-inner">
+    <a class="guide-back" href="../">&larr; All Field Guides</a>
+    <span class="guide-tag">Engineering &middot; 8 Pages</span>
+  </div>
+</nav>
+
+<!-- ==================== PAGE 1 ==================== -->
+<section class="page" data-page="1">
+  <div class="title-bar"></div>
+  <h1 class="primer-title">How Heat Moves<br><em>Three Paths</em> from a Mug<br>to a Spacecraft</h1>
+  <div class="title-rule"></div>
+  <div class="cols">
+    <div class="col">
+      <p class="dropcap">You pour 250 grams of black coffee at 85&nbsp;&deg;C into a lidded ceramic mug. You set the mug on a dry oak table in a 20&nbsp;&deg;C room. Twenty minutes later the coffee has cooled to 61&nbsp;&deg;C. No fan is running. No ice sits nearby. Yet 25.1 kilojoules of thermal energy have vanished from the cup.</p>
+      <p>Temperature measures how fast molecules jiggle inside an object. Heat is the energy that flows when two regions sit at different temperatures. Left alone, heat always travels from hotter to colder. Cold never enters a room or a cup. Heat leaves.</p>
+      <p>Every cooling mug, insulated house, laptop fan, vacuum flask, and orbital radiator obeys the same three physical paths. Once you learn to score all three paths in watts, thermal problems stop looking mysterious.</p>
+
+      <div class="sec-label">Section 01</div>
+      <h2 class="sec-head">Which Path Drains Your Coffee Fastest?</h2>
+      <p>Picture that covered ceramic mug right after pouring, when its outer wall sits at 72&nbsp;&deg;C in a 20&nbsp;&deg;C room. The exposed sides and lid span 0.029 square meters. The base touches 0.005 square meters of dry oak. Most people guess that the table or rising air steals nearly all the warmth.</p>
+      <p>Measuring each path tells a sharper story. Warm air rising off the sides and lid carries 11.3 watts by <strong>convection</strong>. Invisible infrared waves leaving the glazed ceramic carry 10.1 watts by <strong>radiation</strong>. Direct <strong>conduction</strong> downward through the base into the oak table carries just 0.9 watts. Together those three paths drain 22.3 watts.</p>
+    </div>
+    <div class="col">
+      <div class="fig">
+        <svg viewBox="0 0 280 105" xmlns="http://www.w3.org/2000/svg" font-family="Arial,Helvetica,sans-serif">
+          <text x="0" y="11" font-size="8.2" font-weight="700" fill="#141414">Covered mug at 72 &deg;C in 20 &deg;C still air (total 22.3 W)</text>
+          <text x="64" y="34" font-size="8" text-anchor="end" fill="#141414">Convection</text>
+          <rect x="70" y="24" width="144" height="13" fill="#C93D1F"/>
+          <text x="219" y="34" font-size="8" font-weight="700" fill="#141414">11.3 W (51%)</text>
+          <text x="64" y="56" font-size="8" text-anchor="end" fill="#141414">Radiation</text>
+          <rect x="70" y="46" width="129" height="13" fill="#E07A22"/>
+          <text x="204" y="56" font-size="8" font-weight="700" fill="#141414">10.1 W (45%)</text>
+          <text x="64" y="78" font-size="8" text-anchor="end" fill="#141414">Conduction</text>
+          <rect x="70" y="68" width="12" height="13" fill="#3A7BBF"/>
+          <text x="87" y="78" font-size="8" fill="#141414">0.9 W (4%)</text>
+          <line x1="70" y1="88" x2="265" y2="88" stroke="#cccccc" stroke-width="0.8"/>
+          <text x="70" y="100" font-size="7.3" fill="#555555">Putting a cork coaster under the mug cuts at most 0.9 W.</text>
+        </svg>
+      </div>
+      <p>Putting a thick cork coaster under that mug feels clever. The numbers expose the flaw. Conduction into dry wood accounts for only 4 percent of the loss. Even cutting base conduction to zero leaves 21.4 watts streaming into the room through rising air and infrared light. An open mug adds a fourth exit, evaporation, which drains faster still until you add a lid.</p>
+      <div class="rule-box">
+        <div class="rule-tag">Rule</div>
+        <p>List all three paths and estimate the wattage on each one before changing a design. Blocking a 4 percent path barely moves the temperature.</p>
+      </div>
+
+      <div class="sec-label">Section 02</div>
+      <h2 class="sec-head">Why Does Brass Feel Colder Than Wood?</h2>
+      <p>Walk into a 20&nbsp;&deg;C hallway in the morning and press one palm on the oak door and the other on the brass doorknob. A thermometer reads 20.0&nbsp;&deg;C on both objects. Yet the brass feels icy while the oak feels almost warm.</p>
+      <p>Heat moves through a solid by <strong>conduction</strong>, passing from one vibrating atom or free electron to its neighbor without bulk motion. Joseph Fourier wrote the steady rule in 1822.</p>
+      <div class="eq">q = k &Delta;T / L</div>
+      <p>Here <em>q</em> is heat flux in watts per square meter and &Delta;<em>T</em> is the temperature gap. Wall thickness is <em>L</em> in meters, and <em>k</em> is <strong>thermal conductivity</strong> in W/(m&middot;K). Copper conducts at 401, aluminum at 237, brass at 109, steel at 50, glass at 1.0, oak at 0.17, and still air at 0.026.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== PAGE 2 ==================== -->
+<section class="page" data-page="2">
+  <div class="runhead"><span>How Heat Moves: Three Paths from a Mug to a Spacecraft</span><span>2</span></div>
+  <div class="cols">
+    <div class="col">
+      <div class="fig">
+        <svg viewBox="0 0 280 142" xmlns="http://www.w3.org/2000/svg" font-family="Arial,Helvetica,sans-serif">
+          <text x="0" y="10" font-size="8.2" font-weight="700" fill="#141414">Conductivity k in W/(m&middot;K), log scale</text>
+          <text x="58" y="27" font-size="7.8" text-anchor="end">Copper</text><rect x="64" y="19" width="168" height="9" fill="#C93D1F"/><text x="237" y="27" font-size="7.8">401</text>
+          <text x="58" y="41" font-size="7.8" text-anchor="end">Aluminum</text><rect x="64" y="33" width="159" height="9" fill="#D94826"/><text x="228" y="41" font-size="7.8">237</text>
+          <text x="58" y="55" font-size="7.8" text-anchor="end">Brass</text><rect x="64" y="47" width="146" height="9" fill="#E07A22"/><text x="215" y="55" font-size="7.8">109</text>
+          <text x="58" y="69" font-size="7.8" text-anchor="end">Steel</text><rect x="64" y="61" width="132" height="9" fill="#E5A93B"/><text x="201" y="69" font-size="7.8">50</text>
+          <text x="58" y="83" font-size="7.8" text-anchor="end">Glass</text><rect x="64" y="75" width="66" height="9" fill="#E5A93B"/><text x="135" y="83" font-size="7.8">1.0</text>
+          <text x="58" y="97" font-size="7.8" text-anchor="end">Oak wood</text><rect x="64" y="89" width="36" height="9" fill="#3A7BBF"/><text x="105" y="97" font-size="7.8">0.17</text>
+          <text x="58" y="111" font-size="7.8" text-anchor="end">Still air</text><rect x="64" y="103" width="5" height="9" fill="#1E4D7B"/><text x="74" y="111" font-size="7.8">0.026</text>
+          <line x1="0" y1="118" x2="275" y2="118" stroke="#cccccc" stroke-width="0.8"/>
+          <text x="0" y="129" font-size="7.4" font-weight="700" fill="#141414">33 &deg;C palm touching 20 &deg;C solid (contact temp):</text>
+          <text x="0" y="140" font-size="7.4" fill="#141414">Oak door &rarr; 28.8 &deg;C (gentle) &#160;&#160; Brass knob &rarr; 20.8 &deg;C (rapid)</text>
+        </svg>
+      </div>
+      <p>When your 33&nbsp;&deg;C skin meets a solid, the touch-plane temperature depends on <strong>thermal effusivity</strong>, &radic;(<em>k&rho;c</em>). Effusivity blends conductivity <em>k</em>, density &rho;, and heat capacity <em>c</em>. Brass has an effusivity 34 times higher than oak. The instant you grip brass, your skin surface plunges to 20.8&nbsp;&deg;C. On oak, the contact plane stays at 28.8&nbsp;&deg;C. Nerve endings report the surge of heat leaving your palm as cold.</p>
+      <div class="rule-box">
+        <div class="rule-tag">Rule</div>
+        <p>Your skin measures heat flux leaving your hand, never true temperature. When solids meet, check conductivity <em>k</em> and thickness <em>L</em> first.</p>
+      </div>
+
+      <div class="sec-label">Section 03</div>
+      <h2 class="sec-head">How Much Heat Leaks Through a Window Pane?</h2>
+      <p>A single 4-millimeter pane of glass covers one square meter between a 20&nbsp;&deg;C living room and 0&nbsp;&deg;C winter air. Plug those numbers straight into Fourier&rsquo;s law with <em>k</em>&nbsp;=&nbsp;1.0&nbsp;W/(m&middot;K). The formula predicts 5,000 watts per square meter, equal to three electric space heaters roaring through one small pane.</p>
+      <p>A real single-glazed window loses about 118 watts per square meter. Nearly 4,900 watts of predicted heat loss never happen. Thin layers of slow-moving air cling to both faces of the glass and block almost the entire flow.</p>
+    </div>
+    <div class="col">
+      <div class="fig">
+        <svg viewBox="0 0 280 108" xmlns="http://www.w3.org/2000/svg" font-family="Arial,Helvetica,sans-serif">
+          <rect x="12" y="10" width="78" height="80" fill="#F8EBE3"/>
+          <rect x="90" y="10" width="26" height="80" fill="#F3E6C8"/>
+          <rect x="116" y="10" width="88" height="80" fill="#E7EEF5"/>
+          <line x1="90" y1="10" x2="90" y2="90" stroke="#141414" stroke-width="0.9"/>
+          <line x1="116" y1="10" x2="116" y2="90" stroke="#141414" stroke-width="0.9"/>
+          <line x1="12" y1="90" x2="204" y2="90" stroke="#cccccc" stroke-width="0.8"/>
+          <polyline points="12,20 40,20 90,69" fill="none" stroke="#C93D1F" stroke-width="1.8"/><polyline points="90,69 116,71" fill="none" stroke="#E07A22" stroke-width="1.8"/><polyline points="116,71 164,86 204,86" fill="none" stroke="#1E4D7B" stroke-width="1.8"/>
+          <circle cx="90" cy="69" r="2.4" fill="#C93D1F"/>
+          <circle cx="116" cy="71" r="2.4" fill="#1E4D7B"/>
+          <text x="16" y="16" font-size="7.6" fill="#141414">20.0 &deg;C room</text>
+          <text x="85" y="65" font-size="7.4" text-anchor="end" fill="#141414">5.2 &deg;C</text>
+          <text x="121" y="67" font-size="7.4" fill="#141414">4.7 &deg;C</text>
+          <text x="200" y="81" font-size="7.4" text-anchor="end" fill="#141414">0.0 &deg;C</text>
+          <text x="51" y="102" font-size="7" text-anchor="middle" fill="#555">Inner air film</text>
+          <text x="103" y="102" font-size="7" font-weight="700" text-anchor="middle" fill="#141414">4 mm</text>
+          <text x="160" y="102" font-size="7" text-anchor="middle" fill="#555">Outer air film</text>
+          <text x="212" y="34" font-size="7.4" fill="#141414">Glass drop:</text>
+          <text x="212" y="45" font-size="7.6" font-weight="700" fill="#141414">0.47 &deg;C (2%)</text>
+          <text x="212" y="66" font-size="7.4" fill="#555">Air films:</text>
+          <text x="212" y="77" font-size="7.6" font-weight="700" fill="#555">19.5 &deg;C (98%)</text>
+        </svg>
+      </div>
+      <p>Across the inner air film, temperature plunges from 20.0&nbsp;&deg;C to 5.2&nbsp;&deg;C. Across the glass itself, temperature drops only 0.47&nbsp;&deg;C, to 4.7&nbsp;&deg;C. Across the outer air film, temperature falls the remaining 4.7&nbsp;&deg;C to zero. The solid glass provides just 2 percent of the thermal barrier. The stagnant air films provide 98 percent.</p>
+      <div class="rule-box">
+        <div class="rule-tag">Rule</div>
+        <p>Never apply Fourier&rsquo;s law to a thin solid pane alone. Include the clinging fluid films on both sides or your estimate can be off by a factor of forty.</p>
+      </div>
+      <div class="note"><b>Physics</b>Joseph Fourier, <em>Th&eacute;orie analytique de la chaleur</em> (1822). Room-temperature thermal conductivities from Bergman, Lavine, Incropera, and DeWitt, <em>Fundamentals of Heat and Mass Transfer</em> (8th ed.).</div>
+
+      <div class="sec-label">Section 04</div>
+      <h2 class="sec-head">Why Does a 10&nbsp;&deg;C Breeze Feel Like Freezing Air?</h2>
+      <p>Step onto a porch on a calm 10&nbsp;&deg;C morning and your cheek feels mildly cool. A 30 kilometer per hour breeze starts blowing while the thermometer stays fixed at 10.0&nbsp;&deg;C. Your bare skin suddenly feels bitter cold.</p>
+      <p>Moving air or liquid carries warmth away from a solid surface by <strong>convection</strong>. Engineers write the convective flux as</p>
+      <div class="eq">q = h (T<sub>s</sub> &minus; T<sub>&infin;</sub>)</div>
+      <p>Here <em>T</em><sub>s</sub> is surface temperature, <em>T</em><sub>&infin;</sub> is the fluid temperature far from the surface, and <em>h</em> is the <strong>heat transfer coefficient</strong> in W/(m&sup2;&middot;K). Calm room air forms a thick warm boundary layer around your face, giving <em>h</em>&nbsp;&approx;&nbsp;8. A brisk 30 kilometer per hour breeze strips that warm cushion thin, lifting <em>h</em> to roughly 35.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== PAGE 3 ==================== -->
+<section class="page" data-page="3">
+  <div class="runhead"><span>How Heat Moves: Three Paths from a Mug to a Spacecraft</span><span>3</span></div>
+  <div class="cols">
+    <div class="col">
+      <div class="fig">
+        <svg viewBox="0 0 280 112" xmlns="http://www.w3.org/2000/svg" font-family="Arial,Helvetica,sans-serif">
+          <text x="0" y="10" font-size="8.1" font-weight="700" fill="#141414">Heat transfer coefficient h in W/(m&sup2;&middot;K), log scale</text>
+          <text x="68" y="29" font-size="7.6" text-anchor="end">Still air</text><rect x="74" y="20" width="13" height="10" fill="#3A7BBF"/><text x="92" y="29" font-size="7.5">8 (184 W/m&sup2; on cheek)</text>
+          <text x="68" y="45" font-size="7.6" text-anchor="end">Brisk breeze</text><rect x="74" y="36" width="40" height="10" fill="#E5A93B"/><text x="119" y="45" font-size="7.5">35 (805 W/m&sup2;, 4.4&times;)</text>
+          <text x="68" y="61" font-size="7.6" text-anchor="end">Fan-blown air</text><rect x="74" y="52" width="56" height="10" fill="#E07A22"/><text x="135" y="61" font-size="7.5">80</text>
+          <text x="68" y="77" font-size="7.6" text-anchor="end">Pumped water</text><rect x="74" y="68" width="124" height="10" fill="#D94826"/><text x="203" y="77" font-size="7.5">3,000</text>
+          <text x="68" y="93" font-size="7.6" text-anchor="end">Boiling water</text><rect x="74" y="84" width="154" height="10" fill="#C93D1F"/><text x="233" y="93" font-size="7.5">15,000</text>
+          <text x="0" y="109" font-size="7.1" fill="#555">Cheek flux computed for 33 &deg;C skin in 10 &deg;C air (&Delta;T = 23 K).</text>
+        </svg>
+      </div>
+      <p>At <em>T</em><sub>s</sub>&nbsp;=&nbsp;33&nbsp;&deg;C and <em>T</em><sub>&infin;</sub>&nbsp;=&nbsp;10&nbsp;&deg;C, still air pulls 184 watts per square meter from your cheek. The 30 kilometer per hour breeze pulls 805 watts per square meter, 4.4 times as much, at the exact same air temperature. Blowing on hot soup uses the same trick. Pumped water pushes <em>h</em> into the thousands because water is dense and conducts far better than air.</p>
+      <div class="rule-box">
+        <div class="rule-tag">Rule</div>
+        <p>Wind chill is a larger <em>h</em> at the same air temperature. To remove heat faster without colder fluid, raise fluid speed or switch from gas to liquid.</p>
+      </div>
+
+      <div class="sec-label">Section 05</div>
+      <h2 class="sec-head">Why Does a Fan Save a Laptop in a Warm Room?</h2>
+      <p>A modern laptop processor generates 35 watts inside a 25&nbsp;&deg;C room. Silicon chips throttle or fail above 100&nbsp;&deg;C. Suppose you mount the chip on a flat 10 by 10 centimeter aluminum plate with area 0.010 square meters and rely on still room air at <em>h</em>&nbsp;=&nbsp;8&nbsp;W/(m&sup2;&middot;K).</p>
+      <p>Rearranging the convection rule gives the required temperature rise: &Delta;<em>T</em>&nbsp;=&nbsp;<em>Q</em>/(<em>hA</em>). Dividing 35 watts by 8&nbsp;&times;&nbsp;0.010 yields a rise of 437.5&nbsp;&deg;C. The plate would need to reach 462.5&nbsp;&deg;C to shed 35 watts into still air, melting lead-free solder long before reaching steady state.</p>
+      <div class="fig">
+        <svg viewBox="0 0 280 112" xmlns="http://www.w3.org/2000/svg" font-family="Arial,Helvetica,sans-serif">
+          <text x="0" y="10" font-size="8.1" font-weight="700" fill="#141414">Surface temperature to shed 35 W in 25 &deg;C room</text>
+          <line x1="104" y1="22" x2="104" y2="92" stroke="#C93D1F" stroke-width="0.9" stroke-dasharray="3,2"/>
+          <text x="108" y="27" font-size="7.2" fill="#333">100 &deg;C chip limit</text>
+          <text x="62" y="45" font-size="7.6" text-anchor="end">Still air</text><rect x="68" y="35" width="168" height="12" fill="#C93D1F"/><text x="241" y="45" font-size="7.6" font-weight="700">463 &deg;C</text>
+          <text x="62" y="66" font-size="7.6" text-anchor="end">Fan + fins</text><rect x="68" y="56" width="23" height="12" fill="#E5A93B"/><line x1="92" y1="62" x2="107" y2="62" stroke="#141414" stroke-width="0.7"/><text x="109" y="66" font-size="7.6" font-weight="700">64 &deg;C (safe)</text>
+          <text x="62" y="86" font-size="7.6" text-anchor="end">Liquid plate</text><rect x="68" y="76" width="10" height="12" fill="#1E4D7B"/><text x="83" y="86" font-size="7.6">27 &deg;C</text>
+          <text x="0" y="107" font-size="7.1" fill="#555">Fan: h = 60, A = 0.015 m&sup2;. Liquid: h = 2,000, A = 0.010 m&sup2;.</text>
+        </svg>
+      </div>
+    </div>
+    <div class="col">
+      <p>Switching on a small fan raises <em>h</em> to 60, and compact fins lift area <em>A</em> to 0.015 square meters. The temperature rise collapses to 38.9&nbsp;&deg;C, holding the sink at a safe 63.9&nbsp;&deg;C. A liquid cold plate at <em>h</em>&nbsp;=&nbsp;2,000 holds the plate at 26.8&nbsp;&deg;C, barely above room temperature. Convection has one hard floor: a fan blowing 25&nbsp;&deg;C air can never cool any chip below 25&nbsp;&deg;C.</p>
+      <div class="rule-box">
+        <div class="rule-tag">Rule</div>
+        <p>Compute &Delta;<em>T</em> = <em>Q</em>/(<em>hA</em>) before trusting passive cooling. When the answer exceeds your safe temperature limit, raise <em>h</em>, raise area <em>A</em>, or both.</p>
+      </div>
+
+      <div class="sec-label">Section 06</div>
+      <h2 class="sec-head">Why Do You Feel Cold Beside a Closed Window?</h2>
+      <p>Sit in an armchair in a 21&nbsp;&deg;C living room next to a tightly sealed winter window whose inner glass sits at 4&nbsp;&deg;C. No draft crosses the sill. Yet the cheek facing the glass feels distinctly cold within seconds.</p>
+      <p>Every object above absolute zero emits electromagnetic waves across space by <strong>thermal radiation</strong>. No air or contact is needed. Josef Stefan and Ludwig Boltzmann proved that net radiative flux follows the fourth power of absolute temperature.</p>
+      <div class="eq">q = &varepsilon;&sigma; (T<sub>s</sub><sup>4</sup> &minus; T<sub>sur</sub><sup>4</sup>)</div>
+      <p>Here &varepsilon; is surface <strong>emissivity</strong> between 0 and 1, and &sigma; equals 5.670374419&nbsp;&times;&nbsp;10<sup>&minus;8</sup>&nbsp;W/(m&sup2;&middot;K<sup>4</sup>). Every temperature must be in <strong>kelvin</strong>, found by adding 273.15 to degrees Celsius.</p>
+      <div class="fig">
+        <svg viewBox="0 0 280 120" xmlns="http://www.w3.org/2000/svg" font-family="Arial,Helvetica,sans-serif">
+          <text x="0" y="10" font-size="8.0" font-weight="700" fill="#141414">Net radiation from 33 &deg;C skin (&varepsilon; = 0.98)</text>
+          <text x="78" y="29" font-size="7.6" text-anchor="end">To 21 &deg;C wall</text><rect x="84" y="20" width="67" height="11" fill="#E5A93B"/><text x="156" y="29" font-size="7.6">72 W/m&sup2;</text>
+          <text x="78" y="48" font-size="7.6" text-anchor="end">To 4 &deg;C glass</text><rect x="84" y="39" width="149" height="11" fill="#3A7BBF"/><text x="238" y="48" font-size="7.6" font-weight="700">160 W/m&sup2;</text>
+          <line x1="0" y1="60" x2="275" y2="60" stroke="#ccc" stroke-width="0.8"/>
+          <text x="0" y="73" font-size="8.0" font-weight="700" fill="#141414">Fourth-power jump (blackbody, &varepsilon; = 1)</text>
+          <text x="78" y="89" font-size="7.5" text-anchor="end">300 K (27 &deg;C)</text><rect x="84" y="80" width="11" height="10" fill="#E07A22"/><text x="100" y="89" font-size="7.5">459 W/m&sup2;</text>
+          <text x="78" y="104" font-size="7.5" text-anchor="end">600 K (327 &deg;C)</text><rect x="84" y="95" width="182" height="10" fill="#C93D1F"/>
+          <text x="86" y="117" font-size="7.5" font-weight="700" fill="#141414">7,349 W/m&sup2; (exact 2&#8308; = 16&times; power)</text>
+        </svg>
+      </div>
+      <p>Human skin has &varepsilon;&nbsp;=&nbsp;0.98. Facing a 21&nbsp;&deg;C interior wall, your 33&nbsp;&deg;C cheek loses 72 watts per square meter by radiation. Turning toward the 4&nbsp;&deg;C glass raises your radiative loss to 160 watts per square meter, more than double, even in dead-calm air.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== PAGE 4 ==================== -->
+<section class="page" data-page="4">
+  <div class="runhead"><span>How Heat Moves: Three Paths from a Mug to a Spacecraft</span><span>4</span></div>
+  <div class="cols">
+    <div class="col">
+      <p>Using Celsius in the formula produces nonsense. Doubling kelvin temperature from 300&nbsp;K to 600&nbsp;K multiplies emitted power by 2<sup>4</sup>&nbsp;=&nbsp;16, jumping from 459 to 7,349 watts per square meter.</p>
+      <div class="rule-box">
+        <div class="rule-tag">Rule</div>
+        <p>Convert every temperature to kelvin before computing radiation. In still air, check radiation alongside convection because both carry similar watts near room temperature.</p>
+      </div>
+
+      <div class="sec-label">Section 07</div>
+      <h2 class="sec-head">How Does a Thin Foil Blanket Keep a Runner Warm?</h2>
+      <p>At the finish line of a cold marathon, medics wrap shivering runners in a shiny Mylar sheet only 12 micrometers thick. Plastic that thin has almost zero conductive resistance. Yet the sheet stops hypothermia quickly.</p>
+      <p>Two effects do the work. First, the airtight film blocks wind, collapsing convective <em>h</em>. Second, the vapor-deposited aluminum coat drops surface emissivity &varepsilon; from 0.95 for damp cloth down to 0.05 for polished metal. A poor emitter is also a strong mirror for infrared waves, bouncing the runner&rsquo;s own body radiation straight back.</p>
+      <div class="fig">
+        <svg viewBox="0 0 280 78" xmlns="http://www.w3.org/2000/svg" font-family="Arial,Helvetica,sans-serif">
+          <text x="0" y="10" font-size="8.0" font-weight="700" fill="#141414">Radiative loss from 33 &deg;C surface to 15 &deg;C air</text>
+          <text x="76" y="32" font-size="7.6" text-anchor="end">Matte (&varepsilon;=0.95)</text><rect x="82" y="22" width="152" height="12" fill="#C93D1F"/><text x="239" y="32" font-size="7.6" font-weight="700">102 W/m&sup2;</text>
+          <text x="76" y="54" font-size="7.6" text-anchor="end">Foil (&varepsilon;=0.05)</text><rect x="82" y="44" width="8" height="12" fill="#3A7BBF"/><text x="95" y="54" font-size="7.6" font-weight="700">5.4 W/m&sup2; (95% cut)</text>
+          <text x="0" y="73" font-size="7.1" fill="#555">Low-emissivity coatings on modern windows use the same principle.</text>
+        </svg>
+      </div>
+      <p>Facing 15&nbsp;&deg;C surroundings, a matte 33&nbsp;&deg;C surface radiates 101.9 watts per square meter. A polished foil surface at the same temperature radiates only 5.4 watts per square meter, a 95 percent reduction. Shiny foil only works when facing an air gap or vacuum. Pressing foil tightly between two solid bricks eliminates the radiative gap and turns the metal into a conductor.</p>
+      <div class="rule-box">
+        <div class="rule-tag">Rule</div>
+        <p>Across an air gap or vacuum, a low-emissivity shiny face cuts radiation by up to 95 percent. Keep an air gap beside the shiny surface so conduction cannot bypass the mirror.</p>
+      </div>
+      <div class="note"><b>Physics</b>Josef Stefan (1879) and Ludwig Boltzmann (1884). Exact constant &sigma; = 5.670374419 &times; 10<sup>&minus;8</sup> W&middot;m<sup>&minus;2</sup>&middot;K<sup>&minus;4</sup> from NIST CODATA 2022.</div>
+    </div>
+    <div class="col">
+      <div class="sec-label">Section 08</div>
+      <h2 class="sec-head">Why Does Doubling Brick Barely Lower Heating Bills?</h2>
+      <p>A winter house wall separates a 20&nbsp;&deg;C room from 0&nbsp;&deg;C outdoors. From inside to outside, the wall contains 12 millimeters of plasterboard, 100 millimeters of fiberglass batt, and 100 millimeters of brick. A homeowner considers doubling the brick to 200 millimeters to cut heat loss in half.</p>
+      <p>Steady heat moving through stacked layers behaves like electric current flowing through resistors in series. Each solid layer adds conductive resistance <em>R</em>&nbsp;=&nbsp;<em>L</em>/<em>k</em>. Each fluid boundary adds convective resistance <em>R</em>&nbsp;=&nbsp;1/<em>h</em>. Total flux equals the temperature gap divided by the sum of resistances.</p>
+      <div class="eq">q = &Delta;T / &Sigma;R</div>
+      <p>Add all five resistors in m&sup2;&middot;K/W: inner air film 0.125, plasterboard 0.075, fiberglass 2.632, brick 0.139, and outer air film 0.040. The sum is 3.010, giving a gentle heat loss of 6.64 watts per square meter.</p>
+      <div class="fig">
+        <svg viewBox="0 0 280 108" xmlns="http://www.w3.org/2000/svg" font-family="Arial,Helvetica,sans-serif">
+          <text x="0" y="10" font-size="8.0" font-weight="700" fill="#141414">Series thermal resistance R in m&sup2;&middot;K/W (sum = 3.01)</text>
+          <text x="60" y="27" font-size="7.5" text-anchor="end">Air (in)</text><rect x="66" y="19" width="7" height="9" fill="#3A7BBF"/><text x="78" y="27" font-size="7.5">0.125</text>
+          <text x="60" y="42" font-size="7.5" text-anchor="end">Plaster</text><rect x="66" y="34" width="4" height="9" fill="#E5A93B"/><text x="75" y="42" font-size="7.5">0.075</text>
+          <text x="60" y="57" font-size="7.5" font-weight="700" text-anchor="end">Fiberglass</text><rect x="66" y="49" width="155" height="9" fill="#1E4D7B"/><text x="225" y="57" font-size="7.5" font-weight="700">2.632 (87%)</text>
+          <text x="60" y="72" font-size="7.5" text-anchor="end">Brick</text><rect x="66" y="64" width="8" height="9" fill="#E07A22"/><text x="79" y="72" font-size="7.5">0.139</text>
+          <text x="60" y="87" font-size="7.5" text-anchor="end">Air (out)</text><rect x="66" y="79" width="3" height="9" fill="#1E4D7B"/><text x="74" y="87" font-size="7.5">0.040</text>
+          <text x="0" y="103" font-size="7.0" fill="#555">Base: 6.64 W/m&sup2; &#160; 2&times; brick: 6.35 (-4%) &#160; No wool: 52.8 (8&times;)</text>
+        </svg>
+      </div>
+      <p>Fiberglass carries 87 percent of the total resistance because tangled glass fibers trap pockets of still air. Doubling the brick raises total resistance from 3.010 to 3.149, trimming heat loss to 6.35 watts per square meter, a tiny 4.4 percent savings. Removing the fiberglass drops resistance to 0.379 and spikes heat loss nearly eightfold to 52.8 watts per square meter.</p>
+      <div class="rule-box">
+        <div class="rule-tag">Rule</div>
+        <p>In a series stack, the largest thermal resistor governs the flow. Spend your budget upgrading the dominant resistor and ignore layers that contribute less than 5 percent.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== PAGE 5 ==================== -->
+<section class="page" data-page="5">
+  <div class="runhead"><span>How Heat Moves: Three Paths from a Mug to a Spacecraft</span><span>5</span></div>
+  <div class="cols">
+    <div class="col">
+      <div class="sec-label">Section 09</div>
+      <h2 class="sec-head">How Can One Steel Stud Ruin an Insulated Wall?</h2>
+      <p>Now frame a 10 square meter section of that same insulated wall with steel studs that occupy just 3 percent of the wall area. Every stud bridges the 100 millimeter fiberglass cavity from plasterboard to brick. A tiny 3 percent metal strip sounds harmless.</p>
+      <p>Parallel heat paths follow the opposite rule from series layers. Current floods through the easiest shortcut. Carbon steel conducts at 50&nbsp;W/(m&middot;K), over 1,300 times faster than fiberglass. Along the steel stud path, the 100 millimeter metal web adds only 0.002 of resistance. Total path resistance falls to 0.381 versus 3.010 through the insulated cavity.</p>
+      <div class="fig">
+        <svg viewBox="0 0 280 105" xmlns="http://www.w3.org/2000/svg" font-family="Arial,Helvetica,sans-serif">
+          <text x="4" y="50" font-size="8.2" font-weight="700" fill="#C93D1F">20 &deg;C</text>
+          <text x="276" y="50" font-size="8.2" font-weight="700" text-anchor="end" fill="#1E4D7B">0 &deg;C</text>
+          <line x1="32" y1="47" x2="54" y2="47" stroke="#141414" stroke-width="1.2"/>
+          <line x1="226" y1="47" x2="250" y2="47" stroke="#141414" stroke-width="1.2"/>
+          <polyline points="54,47 54,20 82,20" fill="none" stroke="#1E4D7B" stroke-width="1.1"/>
+          <polyline points="198,20 226,20 226,47" fill="none" stroke="#1E4D7B" stroke-width="1.1"/>
+          <rect x="82" y="6" width="116" height="28" fill="#E7EEF5" stroke="#1E4D7B" stroke-width="1"/>
+          <text x="140" y="18" font-size="7.4" text-anchor="middle">97% Fiberglass (R = 3.01)</text>
+          <text x="140" y="29" font-size="7.5" font-weight="700" text-anchor="middle">64.4 W (80% of heat)</text>
+          <polyline points="54,47 54,74 82,74" fill="none" stroke="#C93D1F" stroke-width="1.8"/>
+          <polyline points="198,74 226,74 226,47" fill="none" stroke="#C93D1F" stroke-width="1.8"/>
+          <rect x="82" y="60" width="116" height="28" fill="#F8EBE3" stroke="#C93D1F" stroke-width="1.5"/>
+          <text x="140" y="72" font-size="7.4" text-anchor="middle">3% Steel stud (R = 0.38)</text>
+          <text x="140" y="83" font-size="7.5" font-weight="700" text-anchor="middle">15.8 W (20% of heat)</text>
+          <text x="140" y="101" font-size="7.2" text-anchor="middle" fill="#555">Total jumps from 66.4 W to 80.2 W (+21%) from 3% metal.</text>
+        </svg>
+      </div>
+      <p>Across 10 square meters without studs, the wall loses 66.4 watts. Adding 3 percent steel area drops the insulated path to 64.4 watts while the steel studs leak 15.8 watts by themselves. Total wall loss jumps 21 percent to 80.2 watts. Engineers call such a shortcut a <strong>thermal bridge</strong>. Adding a thin continuous foam board across the face of the studs breaks the bridge.</p>
+      <div class="rule-box">
+        <div class="rule-tag">Rule</div>
+        <p>Hunt for metal bolts, window frames, and steel studs that cross an insulated barrier. Even 3 percent of wall area can carry 20 percent of the heat.</p>
+      </div>
+    </div>
+    <div class="col">
+      <div class="sec-label">Section 10</div>
+      <h2 class="sec-head">Why Do Heat-Sink Fins Stop Helping When Too Tall?</h2>
+      <p>Return to a flat 10 by 10 centimeter metal plate held at 80&nbsp;&deg;C in 25&nbsp;&deg;C air with <em>h</em>&nbsp;=&nbsp;25&nbsp;W/(m&sup2;&middot;K). Bare, that plate removes only 25&nbsp;&times;&nbsp;0.010&nbsp;&times;&nbsp;55&nbsp;=&nbsp;13.75 watts. You bolt ten straight fins onto the plate, each 4 centimeters tall and 1 millimeter thick, expanding total wet area nearly ninefold to 0.089 square meters.</p>
+      <p>If the entire fin stayed at 80&nbsp;&deg;C, heat rejection would rise ninefold to 122 watts. Real fins always cool toward their tips because heat must conduct up the thin metal blade before escaping into air. The ratio of real fin output to ideal output is <strong>fin efficiency</strong> &eta;<sub>f</sub>&nbsp;=&nbsp;tanh(<em>mL</em>)/(<em>mL</em>), where <em>m</em>&nbsp;=&nbsp;&radic;(2<em>h</em>/(<em>kt</em>)).</p>
+      <div class="fig">
+        <svg viewBox="0 0 280 96" xmlns="http://www.w3.org/2000/svg" font-family="Arial,Helvetica,sans-serif">
+          <line x1="34" y1="78" x2="205" y2="78" stroke="#141414" stroke-width="0.9"/>
+          <line x1="34" y1="10" x2="34" y2="78" stroke="#141414" stroke-width="0.9"/>
+          <text x="30" y="80" font-size="7.2" text-anchor="end">25 &deg;C</text>
+          <text x="30" y="48" font-size="7.2" text-anchor="end">55 &deg;C</text>
+          <text x="30" y="18" font-size="7.2" text-anchor="end">80 &deg;C</text>
+          <text x="34" y="90" font-size="7.2" text-anchor="middle">0</text>
+          <text x="118" y="90" font-size="7.2" text-anchor="middle">2 cm</text>
+          <text x="202" y="90" font-size="7.2" text-anchor="middle">4 cm tip</text>
+          <polyline points="34,16 76,21 118,24 160,26 202,27" fill="none" stroke="#C93D1F" stroke-width="1.8"/>
+          <circle cx="202" cy="27" r="2.4" fill="#C93D1F"/>
+          <text x="208" y="25" font-size="7.4" font-weight="700">Al: 71 &deg;C</text>
+          <text x="208" y="35" font-size="7.0" fill="#555">&eta;=89%, 110 W</text>
+          <polyline points="34,16 76,43 118,57 160,64 202,66" fill="none" stroke="#1E4D7B" stroke-width="1.5" stroke-dasharray="4,3"/>
+          <circle cx="202" cy="66" r="2.4" fill="#1E4D7B"/>
+          <text x="208" y="64" font-size="7.4" font-weight="700" fill="#555">Steel: 36 &deg;C</text>
+          <text x="208" y="74" font-size="7.0" fill="#555">&eta;=43%, 59 W</text>
+        </svg>
+      </div>
+      <p>Made from aluminum at <em>k</em>&nbsp;=&nbsp;205, the tip stays hot at 70.8&nbsp;&deg;C, fin efficiency reaches 89 percent, and the sink removes 110 watts, an eightfold gain. Made from stainless steel at <em>k</em>&nbsp;=&nbsp;15, the tip cools to 35.8&nbsp;&deg;C, efficiency falls to 43 percent, and output drops to 59 watts. Packing fins too tightly also backfires because boundary layers merge and choke airflow.</p>
+      <div class="rule-box">
+        <div class="rule-tag">Rule</div>
+        <p>Place fins on the low-<em>h</em> gas side, make them from high-<em>k</em> metal, and stop extending fin height once the tip approaches the fluid temperature.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== PAGE 6 ==================== -->
+<section class="page" data-page="6">
+  <div class="runhead"><span>How Heat Moves: Three Paths from a Mug to a Spacecraft</span><span>6</span></div>
+  <div class="cols">
+    <div class="col">
+      <div class="sec-label">Section 11</div>
+      <h2 class="sec-head">When Does Adding Insulation Speed Up Heat Loss?</h2>
+      <p>A bare copper wire of 2 millimeter radius runs at 60&nbsp;&deg;C inside 20&nbsp;&deg;C still air at <em>h</em>&nbsp;=&nbsp;10&nbsp;W/(m&sup2;&middot;K). You coat the wire in rubber insulation with <em>k</em>&nbsp;=&nbsp;0.15&nbsp;W/(m&middot;K). Common sense says rubber must trap heat inside the wire and make the copper run hotter.</p>
+      <p>The calculation reveals a surprise. Bare, the wire sheds 5.0 watts per meter. Wrapped to a 5 millimeter outer radius, heat loss jumps to 9.6 watts per meter. Wrapped to 15 millimeters, heat loss peaks at 12.5 watts per meter, two and a half times higher than the bare wire.</p>
+      <div class="fig">
+        <svg viewBox="0 0 280 96" xmlns="http://www.w3.org/2000/svg" font-family="Arial,Helvetica,sans-serif">
+          <line x1="36" y1="78" x2="248" y2="78" stroke="#141414" stroke-width="0.9"/>
+          <line x1="36" y1="10" x2="36" y2="78" stroke="#141414" stroke-width="0.9"/>
+          <text x="32" y="54" font-size="7.2" text-anchor="end">5 W/m</text>
+          <text x="32" y="21" font-size="7.2" text-anchor="end">12.5</text>
+          <text x="46" y="90" font-size="7.2" text-anchor="middle">2</text>
+          <text x="111" y="90" font-size="7.2" text-anchor="middle">15 mm</text>
+          <text x="236" y="90" font-size="7.2" text-anchor="middle">40 mm</text>
+          <line x1="111" y1="18" x2="111" y2="78" stroke="#3A7BBF" stroke-width="0.9" stroke-dasharray="3,2"/>
+          <path d="M 46,54 Q 68,26 111,18 Q 165,20 236,24" fill="none" stroke="#C93D1F" stroke-width="1.8"/>
+          <circle cx="46" cy="54" r="2.4" fill="#3A7BBF"/>
+          <circle cx="111" cy="18" r="2.6" fill="#C93D1F"/>
+          <text x="116" y="13" font-size="7.4" font-weight="700">Peak at r_cr = k/h = 15 mm</text>
+          <text x="53" y="65" font-size="7.1" fill="#555">Bare: 5.0 W/m</text>
+        </svg>
+      </div>
+      <p>Wrapping a cylinder creates two competing changes. Thicker rubber adds conductive resistance, while a larger outer perimeter lowers convective resistance. Heat loss peaks at the <strong>critical radius of insulation</strong>, <em>r</em><sub>cr</sub>&nbsp;=&nbsp;<em>k</em>/<em>h</em>. For rubber in still air, <em>r</em><sub>cr</sub> equals 15 millimeters. Below 15 millimeters, rubber acts as a cooling fin for electrical wires. Large steam pipes already exceed 15 millimeters, so insulating them always cuts heat loss.</p>
+      <div class="rule-box">
+        <div class="rule-tag">Rule</div>
+        <p>Compare a wire or small tube&rsquo;s radius against <em>r</em><sub>cr</sub> = <em>k</em>/<em>h</em> before wrapping it. Below <em>r</em><sub>cr</sub>, insulation increases heat loss.</p>
+      </div>
+      <div class="note"><b>Engineering</b>John H. Lienhard IV and John H. Lienhard V, <em>A Heat Transfer Textbook</em> (5th ed., MIT). Fin efficiency and cylindrical critical radius follow standard steady conduction-convection balances.</div>
+    </div>
+    <div class="col">
+      <div class="sec-label">Section 12</div>
+      <h2 class="sec-head">Pour Cold Milk Now or Ten Minutes Later?</h2>
+      <p>You pour 200 grams of 90&nbsp;&deg;C black coffee in a 20&nbsp;&deg;C room and set aside 40 grams of 5&nbsp;&deg;C milk. A phone call forces you to wait ten minutes before taking a sip. You want the hottest possible cup at minute ten. You can pour the milk immediately or wait until minute ten.</p>
+      <p>A well-mixed cup cools at a rate proportional to its temperature gap above room air, tracing an exponential decay.</p>
+      <div class="eq">T(t) = T<sub>&infin;</sub> + (T<sub>0</sub> &minus; T<sub>&infin;</sub>) e<sup>&minus;t/&tau;</sup>, &#160;&#160; &tau; = mc / (UA)</div>
+      <p>The <strong>time constant</strong> &tau; measures how long the cup takes to lose 63 percent of its starting gap. For this 200-gram mug, &tau; equals 30 minutes. After two time constants, 86 percent of the gap is gone. After five time constants, 99 percent is gone.</p>
+      <div class="fig">
+        <svg viewBox="0 0 280 96" xmlns="http://www.w3.org/2000/svg" font-family="Arial,Helvetica,sans-serif">
+          <line x1="34" y1="78" x2="188" y2="78" stroke="#141414" stroke-width="0.9"/>
+          <line x1="34" y1="10" x2="34" y2="78" stroke="#141414" stroke-width="0.9"/>
+          <line x1="176" y1="14" x2="176" y2="78" stroke="#ccc" stroke-width="0.8"/>
+          <text x="30" y="64" font-size="7.2" text-anchor="end">60 &deg;C</text>
+          <text x="30" y="40" font-size="7.2" text-anchor="end">75 &deg;C</text>
+          <text x="30" y="18" font-size="7.2" text-anchor="end">90 &deg;C</text>
+          <text x="34" y="90" font-size="7.2" text-anchor="middle">0</text>
+          <text x="105" y="90" font-size="7.2" text-anchor="middle">5 min</text>
+          <text x="176" y="90" font-size="7.2" text-anchor="middle">10 min</text>
+          <polyline points="34,39 105,50 176,60" fill="none" stroke="#C93D1F" stroke-width="1.8"/>
+          <circle cx="176" cy="60" r="2.5" fill="#C93D1F"/>
+          <polyline points="34,16 105,33 176,47" fill="none" stroke="#E07A22" stroke-width="1.4" stroke-dasharray="4,3"/>
+          <line x1="176" y1="47" x2="176" y2="65" stroke="#1E4D7B" stroke-width="1.4"/>
+          <circle cx="176" cy="66" r="2.5" fill="#1E4D7B"/>
+          <text x="183" y="57" font-size="7.4" font-weight="700">Milk now: 62.3 &deg;C</text>
+          <text x="183" y="70" font-size="7.3" fill="#555">Milk at 10m: 59.3 &deg;C</text>
+          <text x="68" y="18" font-size="7.0" fill="#555">Black cools faster</text>
+        </svg>
+      </div>
+      <p>Pouring the milk at minute zero drops the cup to 75.8&nbsp;&deg;C and raises its mass from 200 to 240 grams, stretching &tau; to 36 minutes. Ten minutes later the cup sits at 62.3&nbsp;&deg;C. Waiting until minute ten lets black coffee cool from 90&nbsp;&deg;C down to 70.2&nbsp;&deg;C. Adding cold milk then drops the cup to 59.3&nbsp;&deg;C. Pouring immediately wins by 3.0&nbsp;&deg;C.</p>
+      <div class="rule-box">
+        <div class="rule-tag">Rule</div>
+        <p>Hotter objects lose heat faster because flux scales with &Delta;<em>T</em>. Narrow the temperature gap early and add thermal mass when you want warmth to last.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== PAGE 7 ==================== -->
+<section class="page" data-page="7">
+  <div class="runhead"><span>How Heat Moves: Three Paths from a Mug to a Spacecraft</span><span>7</span></div>
+  <div class="cols">
+    <div class="col">
+      <div class="sec-label">Section 13</div>
+      <h2 class="sec-head">When Does One Temperature Describe a Whole Object?</h2>
+      <p>Drop a 4-centimeter steel ball bearing and a 4-centimeter raw potato, both at 20&nbsp;&deg;C, into a pot of gently simmering 100&nbsp;&deg;C water with <em>h</em>&nbsp;=&nbsp;500&nbsp;W/(m&sup2;&middot;K). Three minutes later, slice both open. The steel ball is nearly uniform from rim to core. The potato skin is scalding while its center remains raw and firm.</p>
+      <p>The exponential curve in Section 12 assumes the entire object shares one uniform temperature at every instant. That <strong>lumped capacitance</strong> assumption holds only when internal conduction moves heat far faster than the outer fluid delivers it. The ratio of those two resistances is the <strong>Biot number</strong>.</p>
+      <div class="eq">Bi = h L<sub>c</sub> / k</div>
+      <p>For a sphere of radius <em>r</em>, the characteristic length <em>L</em><sub>c</sub> equals volume divided by surface area, or <em>r</em>/3. Here <em>r</em>&nbsp;=&nbsp;20 millimeters, so <em>L</em><sub>c</sub>&nbsp;=&nbsp;6.67 millimeters.</p>
+      <div class="fig">
+        <svg viewBox="0 0 280 96" xmlns="http://www.w3.org/2000/svg" font-family="Arial,Helvetica,sans-serif">
+          <text x="66" y="11" font-size="7.8" font-weight="700" text-anchor="middle">Steel (Bi = 0.067)</text>
+          <polyline points="18,20 18,78 114,78 114,20" fill="none" stroke="#141414" stroke-width="0.9"/>
+          <path d="M 18,32 Q 66,35 114,32" fill="none" stroke="#E07A22" stroke-width="1.8"/>
+          <text x="66" y="27" font-size="7.0" text-anchor="middle">nearly flat core</text>
+          <text x="66" y="90" font-size="6.9" text-anchor="middle" fill="#555">edge &#160;&#160; center &#160;&#160; edge</text>
+
+          <text x="210" y="11" font-size="7.8" font-weight="700" text-anchor="middle">Potato (Bi = 6.06)</text>
+          <polyline points="162,20 162,78 258,78 258,20" fill="none" stroke="#141414" stroke-width="0.9"/>
+          <path d="M 162,24 Q 210,82 258,24" fill="none" stroke="#1E4D7B" stroke-width="1.8"/>
+          <text x="210" y="47" font-size="7.0" text-anchor="middle">cool raw core</text>
+          <text x="210" y="90" font-size="6.9" text-anchor="middle" fill="#555">edge &#160;&#160; center &#160;&#160; edge</text>
+        </svg>
+      </div>
+      <p>For steel at <em>k</em>&nbsp;=&nbsp;50, Bi&nbsp;=&nbsp;0.067, safely below the engineering cutoff of 0.1. Internal conduction keeps pace, so one temperature describes the whole ball. For potato at <em>k</em>&nbsp;=&nbsp;0.55, Bi&nbsp;=&nbsp;6.06, sixty times above the cutoff. The skin cooks long before heat reaches the center.</p>
+      <div class="rule-box">
+        <div class="rule-tag">Rule</div>
+        <p>Check Bi = <em>hL</em><sub>c</sub>/<em>k</em> before using a single-temperature cooling formula. When Bi stays below 0.1, the lumped model works within about 5 percent.</p>
+      </div>
+    </div>
+    <div class="col">
+      <div class="sec-label">Section 14</div>
+      <h2 class="sec-head">How Do a Thermos and a Space Station Fight the Same Paths?</h2>
+      <p>Two machines sit at opposite extremes of thermal design. James Dewar&rsquo;s 1892 vacuum flask traps heat inside. The International Space Station&rsquo;s External Active Thermal Control System dumps 70 kilowatts of waste heat into orbit. Both machines confront the exact same three paths.</p>
+      <p>A Dewar flask shuts down all three paths at once. A narrow glass neck and foam stopper starve conduction. Pumping air out of the double wall eliminates convection completely. Coating the inner vacuum walls with silver drops emissivity to 0.03. Across an 85&nbsp;&deg;C to 20&nbsp;&deg;C gap, silvering slashes radiative transfer from 420.7 down to 7.8 watts per square meter, a 98 percent cut.</p>
+      <div class="fig">
+        <svg viewBox="0 0 280 112" xmlns="http://www.w3.org/2000/svg" font-family="Arial,Helvetica,sans-serif">
+          <text x="0" y="10" font-size="7.8" font-weight="700" fill="#141414">Dewar vacuum gap (85 &deg;C to 20 &deg;C, h = 0)</text>
+          <text x="74" y="27" font-size="7.3" text-anchor="end">Bare glass (&varepsilon;=0.90)</text><rect x="78" y="19" width="154" height="9" fill="#C93D1F"/><text x="236" y="27" font-size="7.3">421 W/m&sup2;</text>
+          <text x="74" y="42" font-size="7.3" text-anchor="end">Silvered (&varepsilon;=0.03)</text><rect x="78" y="34" width="4" height="9" fill="#3A7BBF"/><text x="86" y="42" font-size="7.3" font-weight="700">7.8 W/m&sup2; (&minus;98%)</text>
+          <line x1="0" y1="53" x2="278" y2="53" stroke="#ccc" stroke-width="0.8"/>
+          <text x="0" y="65" font-size="7.8" font-weight="700" fill="#141414">ISS radiator path in orbit (vacuum outside, h = 0)</text>
+          <rect x="0" y="72" width="72" height="26" fill="#F8EBE3" stroke="#C93D1F" stroke-width="0.9"/>
+          <text x="36" y="83" font-size="7.3" font-weight="700" text-anchor="middle">Cabin load</text>
+          <text x="36" y="93" font-size="7.2" text-anchor="middle">70 kW</text>
+          <line x1="72" y1="85" x2="92" y2="85" stroke="#141414" stroke-width="1"/>
+          <polygon points="92,85 87,82.5 87,87.5" fill="#141414"/>
+          <rect x="92" y="72" width="84" height="26" fill="#F3E6C8" stroke="#E07A22" stroke-width="0.9"/>
+          <text x="134" y="83" font-size="7.3" font-weight="700" text-anchor="middle">Ammonia loops</text>
+          <text x="134" y="93" font-size="7.2" text-anchor="middle">high-h liquid</text>
+          <line x1="176" y1="85" x2="196" y2="85" stroke="#141414" stroke-width="1"/>
+          <polygon points="196,85 191,82.5 191,87.5" fill="#141414"/>
+          <rect x="196" y="72" width="82" height="26" fill="#E7EEF5" stroke="#1E4D7B" stroke-width="0.9"/>
+          <text x="237" y="83" font-size="7.3" font-weight="700" text-anchor="middle">White panels</text>
+          <text x="237" y="93" font-size="7.0" text-anchor="middle">194 W/m&sup2; (~361 m&sup2;)</text>
+          <text x="0" y="109" font-size="6.9" fill="#555">Panels at 280 K facing 220 K orbital sink with infrared &varepsilon; = 0.90.</text>
+        </svg>
+      </div>
+      <p>In low Earth orbit, space is cold, yet a spacecraft overheats from its own crew and electronics because vacuum removes conduction and convection. The ISS collects internal heat with two closed loops of mechanically pumped liquid ammonia, exploiting high-<em>h</em> liquid convection. The loops carry heat out to large white radiator panels with high infrared emissivity near 0.90 and low visible absorptivity. Sunlight bounces off while infrared heat radiates away. At 280&nbsp;K facing a 220&nbsp;K orbital sink, each square meter rejects 194 watts, requiring roughly 361 square meters of radiating surface for 70 kilowatts.</p>
+      <div class="rule-box">
+        <div class="rule-tag">Rule</div>
+        <p>In a vacuum, infrared radiation is the only exit. Trap heat by silvering a vacuum gap. Reject heat in space by maximizing area and infrared emissivity.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== PAGE 8 ==================== -->
+<section class="page" data-page="8">
+  <div class="runhead"><span>How Heat Moves: Three Paths from a Mug to a Spacecraft</span><span>8</span></div>
+  <div class="cols">
+    <div class="col">
+      <div class="sec-label">Section 15</div>
+      <h2 class="sec-head">Five Steps to Diagnose Any Heat Problem</h2>
+      <p>Use this short sequence whenever a device runs too hot, a room loses warmth, or a drink cools too fast.</p>
+      <p><strong>1. Map the gap.</strong> Record <em>T</em><sub>hot</sub> and <em>T</em><sub>cold</sub>. Convert both to kelvin before touching radiation.</p>
+      <p><strong>2. Score all three paths.</strong> Estimate watts for conduction, convection, and radiation. Never skip radiation in still air.</p>
+      <p><strong>3. Locate the controlling resistor.</strong> In series stacks, target the largest <em>R</em>. In parallel paths, break metal bridges first.</p>
+      <p><strong>4. Pull the matching lever.</strong> Raise speed or add high-<em>k</em> fins on the low-<em>h</em> side. Trap still air to slow conduction. Add a shiny face beside an air gap to cut radiation.</p>
+      <p><strong>5. Check time and geometry.</strong> Compute Bi&nbsp;=&nbsp;<em>hL</em><sub>c</sub>/<em>k</em> before trusting &tau;&nbsp;=&nbsp;<em>mc</em>/(<em>UA</em>). Check <em>r</em><sub>cr</sub>&nbsp;=&nbsp;<em>k</em>/<em>h</em> before insulating thin wires.</p>
+
+      <div class="rule-box" style="border-left-color:#1E4D7B">
+        <div class="rule-tag" style="color:#1E4D7B">Core Equations at a Glance</div>
+        <table class="eq-table">
+          <tr><td>Conduction</td><td>q = k &Delta;T / L</td><td>solid or still fluid</td></tr>
+          <tr><td>Convection</td><td>q = h (T<sub>s</sub> &minus; T<sub>&infin;</sub>)</td><td>moving fluid</td></tr>
+          <tr><td>Radiation</td><td>q = &varepsilon;&sigma;(T<sub>s</sub><sup>4</sup> &minus; T<sub>sur</sub><sup>4</sup>)</td><td>use kelvin</td></tr>
+          <tr><td>Layers</td><td>q = &Delta;T / &Sigma;R</td><td>R = L/k or 1/h</td></tr>
+          <tr><td>Cooling</td><td>&tau; = mc / (UA)</td><td>valid if Bi &lt; 0.1</td></tr>
+        </table>
+      </div>
+    </div>
+    <div class="col">
+      <div class="sec-label">Section 16</div>
+      <h2 class="sec-head">Four Mistakes That Skew Thermal Estimates</h2>
+      <p>Even careful engineers stumble over four recurring habits. Catching them early saves hours of wasted redesign.</p>
+      <p><strong>Treating cold as a substance.</strong> Cold never flows through a door crack or a glass pane. Ask where thermal energy is leaving and which barrier slows the exit.</p>
+      <p><strong>Confusing heat with temperature.</strong> A spark from a grinder reaches 1,500&nbsp;&deg;C yet carries almost no joules because its mass is tiny. A full bathtub at 45&nbsp;&deg;C holds megajoules.</p>
+      <p><strong>Using Celsius in the radiation law.</strong> Absolute temperature starts at &minus;273.15&nbsp;&deg;C. Raising 20&nbsp;&deg;C to the fourth power understates real emission by a factor of over forty thousand.</p>
+      <p><strong>Ignoring radiation in still air.</strong> Near room temperature, a matte surface radiates at an effective <em>h</em><sub>rad</sub>&nbsp;&approx;&nbsp;5 to 6&nbsp;W/(m&sup2;&middot;K), matching natural convection watt for watt.</p>
+
+      <div class="audit-box">
+        <div class="rule-tag">Try It on One Real Object Today</div>
+        <p style="font-size:8.6pt;margin-bottom:6pt;text-align:left">Pick one warm object near you: a mug, router, charger, or winter window.</p>
+        <div class="audit-line"><strong>Object:</strong><span></span></div>
+        <div class="audit-line"><strong><em>T</em><sub>hot</sub> and <em>T</em><sub>cold</sub>:</strong><span></span></div>
+        <div class="audit-line"><strong>Largest path (cond / conv / rad):</strong><span></span></div>
+        <div class="audit-line"><strong>One change to double or halve <em>Q</em>:</strong><span></span></div>
+      </div>
+
+      <div class="note"><b>Spaceflight &amp; History</b>James Dewar introduced the silvered vacuum flask at the Royal Institution in 1892. ISS External Active Thermal Control System (EATCS) specifications: NASA, dual mechanically pumped ammonia loops rated to 70&nbsp;kW.</div>
+    </div>
+  </div>
+</section>
+
+<script src="../progress.js"></script>
+</body>
+</html>
